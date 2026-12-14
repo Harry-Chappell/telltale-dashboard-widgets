@@ -68,7 +68,7 @@ The widgets are only shown to users who can manage options, and every action che
 
 == External services ==
 
-This plugin can connect to the following third-party services. **The optional services are all turned off by default** and can be turned on under Settings → Dashboard Widgets. Nothing is sent until a dashboard widget needs the data, and results are cached for 12 hours.
+This plugin can connect to the following third-party services. **The optional services are all turned off by default** and can be turned on under Settings → Telltale Widgets. Nothing is sent until a dashboard widget needs the data, and results are cached for 12 hours.
 
 = ipinfo.io (optional, off by default) =
 
@@ -110,7 +110,7 @@ To check whether your SSL certificate is valid and whether your debug.log file i
 
 1. Upload the `telltale-widgets` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
 2. Activate the plugin through the Plugins screen.
-3. Visit your Dashboard. WordPress's default widgets are hidden automatically. Use the welcome banner (or Settings → Dashboard Widgets) to bring them back or enable the external lookups, then click Save and close.
+3. Visit your Dashboard. WordPress's default widgets are hidden automatically. Use the welcome banner (or Settings → Telltale Widgets) to bring them back or enable the external lookups, then click Save and close.
 
 You can rearrange, collapse or hide any widget using the dashboard's Screen Options, just like WordPress's own widgets.
 

@@ -313,7 +313,7 @@ class ADVDW_Settings {
 	public static function register_page() {
 		add_options_page(
 			__( 'Telltale Widgets', 'telltale-widgets' ),
-			__( 'Dashboard Widgets', 'telltale-widgets' ),
+			__( 'Telltale Widgets', 'telltale-widgets' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
