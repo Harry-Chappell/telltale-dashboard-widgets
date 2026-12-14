@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Telltale Widgets
- * Plugin URI:        https://wordpress.org/plugins/advanced-dashboard-widgets/
- * Description:       Dashboard widgets for updates, plugins, themes, content, server, database, domain, email delivery, health checks and the PHP error log — with one-click update, activate, deactivate and delete actions, a de-bloat widget, and one tidy place for admin notices.
+ * Plugin Name:       Telltale Widgets – Better Dashboard Widgets
+ * Plugin URI:        https://wordpress.org/plugins/telltale-widgets/
+ * Description:       Better dashboard widgets for updates, plugins, themes, content, server, database, domain, email delivery, health checks and the PHP error log — with one-click update, activate, deactivate and delete actions, a de-bloat widget, and one tidy place for admin notices.
  * Version:           1.1.0
  * Requires at least: 5.9
  * Requires PHP:      7.4
@@ -10,7 +10,7 @@
  * Author URI:        https://harrych.app/ell/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       advanced-dashboard-widgets
+ * Text Domain:       telltale-widgets
  *
  * @package TelltaleWidgets
  */

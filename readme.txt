@@ -1,4 +1,4 @@
-=== Telltale Widgets ===
+=== Telltale Widgets – Better Dashboard Widgets ===
 Contributors: HarryChapp
 Tags: dashboard, updates, site health, error log, email
 Requires at least: 5.9
@@ -8,11 +8,11 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A complete site overview on your dashboard: updates, plugins, themes, content, server, domain, email delivery, health checks and the PHP error log.
+Better dashboard widgets: updates, plugins, themes, content, server, domain, email delivery, health checks and the PHP error log, all at a glance.
 
 == Description ==
 
-Telltale Widgets replaces guesswork with a clear, at-a-glance picture of your WordPress site, built entirely with native WordPress admin styling.
+Most dashboard widgets aren't much use. Telltale Widgets replaces them with better ones: a clear, at-a-glance picture of your WordPress site, with the actions to fix what you see right there on the dashboard. It's built entirely with native WordPress admin styling.
 
 **System Overview**
 
@@ -128,7 +128,7 @@ To check whether your SSL certificate is valid and whether your debug.log file i
 
 == Installation ==
 
-1. Upload the `advanced-dashboard-widgets` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
+1. Upload the `telltale-widgets` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
 2. Activate the plugin through the Plugins screen.
 3. Visit your Dashboard. WordPress's default widgets are hidden automatically. Use the welcome banner (or Settings → Telltale Widgets) to bring them back or enable the external lookups, then click Save and close.
 
