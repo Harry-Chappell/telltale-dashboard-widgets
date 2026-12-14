@@ -2,7 +2,7 @@
 /**
  * Collects all the information displayed by the widgets.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -446,9 +446,9 @@ class ADVDW_Data {
 				// File editing.
 				$file_edit = ! ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) && ! ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS );
 				$checks[]  = array(
-					'label'  => __( 'Theme/plugin file editor', 'advanced-dashboard-widgets' ),
+					'label'  => __( 'Theme/plugin file editor', 'telltale-widgets' ),
 					'status' => $file_edit ? 'recommended' : 'good',
-					'value'  => $file_edit ? __( 'Enabled (consider DISALLOW_FILE_EDIT)', 'advanced-dashboard-widgets' ) : __( 'Disabled', 'advanced-dashboard-widgets' ),
+					'value'  => $file_edit ? __( 'Enabled (consider DISALLOW_FILE_EDIT)', 'telltale-widgets' ) : __( 'Disabled', 'telltale-widgets' ),
 				);
 
 				// Administrator accounts.
@@ -460,9 +460,9 @@ class ADVDW_Data {
 				);
 				$has_user = in_array( 'admin', $admins, true );
 				$checks[] = array(
-					'label'  => __( 'Administrator accounts', 'advanced-dashboard-widgets' ),
+					'label'  => __( 'Administrator accounts', 'telltale-widgets' ),
 					'status' => $has_user ? 'recommended' : 'good',
-					'value'  => number_format_i18n( count( $admins ) ) . ( $has_user ? ' · ' . __( 'an account named "admin" exists', 'advanced-dashboard-widgets' ) : '' ),
+					'value'  => number_format_i18n( count( $admins ) ) . ( $has_user ? ' · ' . __( 'an account named "admin" exists', 'telltale-widgets' ) : '' ),
 					'link'   => admin_url( 'users.php?role=administrator' ),
 				);
 
@@ -471,11 +471,11 @@ class ADVDW_Data {
 				$themes   = self::themes();
 				$inactive = $themes['total'] - 1 - ( wp_get_theme()->parent() ? 1 : 0 );
 				$checks[] = array(
-					'label'  => __( 'Unused code', 'advanced-dashboard-widgets' ),
+					'label'  => __( 'Unused code', 'telltale-widgets' ),
 					'status' => ( $plugins['inactive'] > 0 || $inactive > 1 ) ? 'recommended' : 'good',
 					'value'  => sprintf(
 						/* translators: 1: inactive plugins, 2: inactive themes */
-						__( '%1$s inactive plugins, %2$s inactive themes', 'advanced-dashboard-widgets' ),
+						__( '%1$s inactive plugins, %2$s inactive themes', 'telltale-widgets' ),
 						number_format_i18n( $plugins['inactive'] ),
 						number_format_i18n( max( 0, $inactive ) )
 					),
@@ -486,10 +486,10 @@ class ADVDW_Data {
 				if ( $server['disk_free'] && $server['disk_total'] ) {
 					$ratio    = $server['disk_free'] / $server['disk_total'];
 					$checks[] = array(
-						'label'  => __( 'Disk space', 'advanced-dashboard-widgets' ),
+						'label'  => __( 'Disk space', 'telltale-widgets' ),
 						'status' => $ratio < 0.05 ? 'critical' : ( $ratio < 0.15 ? 'recommended' : 'good' ),
 						/* translators: 1: free space, 2: total space */
-						'value'  => sprintf( __( '%1$s free of %2$s', 'advanced-dashboard-widgets' ), size_format( $server['disk_free'], 1 ), size_format( $server['disk_total'], 1 ) ),
+						'value'  => sprintf( __( '%1$s free of %2$s', 'telltale-widgets' ), size_format( $server['disk_free'], 1 ), size_format( $server['disk_total'], 1 ) ),
 					);
 				}
 
@@ -738,7 +738,7 @@ class ADVDW_Data {
 	 */
 	public static function geo( $force = false ) {
 		if ( ! ADVDW_Settings::enabled( 'ip_lookup' ) ) {
-			return new WP_Error( 'disabled', __( 'Hosting location lookup is turned off.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'disabled', __( 'Hosting location lookup is turned off.', 'telltale-widgets' ) );
 		}
 
 		$cached = get_site_transient( 'advdw_geo' );
@@ -760,7 +760,7 @@ class ADVDW_Data {
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== wp_remote_retrieve_response_code( $response ) || ! is_array( $body ) || empty( $body['ip'] ) ) {
-			return new WP_Error( 'lookup_failed', __( 'The location service did not return a valid response.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'lookup_failed', __( 'The location service did not return a valid response.', 'telltale-widgets' ) );
 		}
 
 		$host        = wp_parse_url( home_url(), PHP_URL_HOST );
@@ -938,7 +938,7 @@ class ADVDW_Data {
 						'groups'     => $groups,
 						'unattached' => $unattached,
 						'latest'     => $latest ? array(
-							'title' => $latest->post_title ? $latest->post_title : __( '(no title)', 'advanced-dashboard-widgets' ),
+							'title' => $latest->post_title ? $latest->post_title : __( '(no title)', 'telltale-widgets' ),
 							'time'  => strtotime( $latest->post_date_gmt . ' UTC' ),
 							'url'   => get_edit_post_link( $latest->ID, 'raw' ),
 						) : null,
@@ -1063,7 +1063,7 @@ class ADVDW_Data {
 		$editor    = get_userdata( $editor_id ? $editor_id : (int) $row->post_author );
 
 		return array(
-			'title'  => '' !== $row->post_title ? $row->post_title : __( '(no title)', 'advanced-dashboard-widgets' ),
+			'title'  => '' !== $row->post_title ? $row->post_title : __( '(no title)', 'telltale-widgets' ),
 			'time'   => strtotime( $row->post_modified_gmt . ' UTC' ),
 			'url'    => get_edit_post_link( $row->ID, 'raw' ),
 			'editor' => $editor ? $editor->display_name : '',

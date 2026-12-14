@@ -3,7 +3,7 @@
  * De-bloat: finds unused plugins, themes and comments, removes them in bulk,
  * and can switch comments off site-wide.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -194,12 +194,12 @@ class ADVDW_Cleanup {
 	public static function unused_reason( $file ) {
 		$slug = false === strpos( $file, '/' ) ? basename( $file, '.php' ) : dirname( $file );
 
-		$one_off = __( 'A one-off tool. It only needs to be active while you\'re using it.', 'advanced-dashboard-widgets' );
-		$dev     = __( 'A developer tool. It adds overhead and isn\'t needed on a live site.', 'advanced-dashboard-widgets' );
+		$one_off = __( 'A one-off tool. It only needs to be active while you\'re using it.', 'telltale-widgets' );
+		$dev     = __( 'A developer tool. It adds overhead and isn\'t needed on a live site.', 'telltale-widgets' );
 
 		$known = array(
-			'hello'                       => __( 'Shows song lyrics in the admin. It doesn\'t do anything else.', 'advanced-dashboard-widgets' ),
-			'hello-dolly'                 => __( 'Shows song lyrics in the admin. It doesn\'t do anything else.', 'advanced-dashboard-widgets' ),
+			'hello'                       => __( 'Shows song lyrics in the admin. It doesn\'t do anything else.', 'telltale-widgets' ),
+			'hello-dolly'                 => __( 'Shows song lyrics in the admin. It doesn\'t do anything else.', 'telltale-widgets' ),
 			'wordpress-importer'          => $one_off,
 			'blogger-importer'            => $one_off,
 			'tumblr-importer'             => $one_off,
@@ -228,9 +228,9 @@ class ADVDW_Cleanup {
 
 		if ( in_array( $slug, array( 'akismet', 'antispam-bee' ), true ) ) {
 			if ( ADVDW_Settings::enabled( 'disable_comments' ) ) {
-				$reason = __( 'Filters comment spam, but comments are turned off.', 'advanced-dashboard-widgets' );
+				$reason = __( 'Filters comment spam, but comments are turned off.', 'telltale-widgets' );
 			} elseif ( 'akismet' === $slug && ! get_option( 'wordpress_api_key' ) && ! defined( 'WPCOM_API_KEY' ) ) {
-				$reason = __( 'Not connected to an Akismet account, so it isn\'t filtering spam.', 'advanced-dashboard-widgets' );
+				$reason = __( 'Not connected to an Akismet account, so it isn\'t filtering spam.', 'telltale-widgets' );
 			}
 		}
 
@@ -258,11 +258,11 @@ class ADVDW_Cleanup {
 			)
 		);
 		if ( ! $files ) {
-			return new WP_Error( 'none', __( 'Nothing selected.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'none', __( 'Nothing selected.', 'telltale-widgets' ) );
 		}
 		deactivate_plugins( $files );
 		/* translators: %s: count */
-		return sprintf( _n( 'Deactivated %s plugin.', 'Deactivated %s plugins.', count( $files ), 'advanced-dashboard-widgets' ), number_format_i18n( count( $files ) ) );
+		return sprintf( _n( 'Deactivated %s plugin.', 'Deactivated %s plugins.', count( $files ), 'telltale-widgets' ), number_format_i18n( count( $files ) ) );
 	}
 
 	/** @return string|WP_Error */
@@ -270,10 +270,10 @@ class ADVDW_Cleanup {
 		$data  = self::data();
 		$files = array_keys( $data['inactive_plugins'] );
 		if ( $data['multisite'] ) {
-			return new WP_Error( 'multisite', __( 'On a multisite network, delete plugins from the Network Admin.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'multisite', __( 'On a multisite network, delete plugins from the Network Admin.', 'telltale-widgets' ) );
 		}
 		if ( ! $files ) {
-			return new WP_Error( 'none', __( 'There are no inactive plugins.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'none', __( 'There are no inactive plugins.', 'telltale-widgets' ) );
 		}
 		$fs = self::filesystem();
 		if ( is_wp_error( $fs ) ) {
@@ -284,20 +284,20 @@ class ADVDW_Cleanup {
 			return $result;
 		}
 		if ( ! $result ) {
-			return new WP_Error( 'failed', __( 'The plugins could not be deleted.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'failed', __( 'The plugins could not be deleted.', 'telltale-widgets' ) );
 		}
 		/* translators: %s: count */
-		return sprintf( _n( 'Deleted %s plugin.', 'Deleted %s plugins.', count( $files ), 'advanced-dashboard-widgets' ), number_format_i18n( count( $files ) ) );
+		return sprintf( _n( 'Deleted %s plugin.', 'Deleted %s plugins.', count( $files ), 'telltale-widgets' ), number_format_i18n( count( $files ) ) );
 	}
 
 	/** @return string|WP_Error */
 	public static function delete_inactive_themes() {
 		$data = self::data();
 		if ( $data['multisite'] ) {
-			return new WP_Error( 'multisite', __( 'On a multisite network, delete themes from the Network Admin.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'multisite', __( 'On a multisite network, delete themes from the Network Admin.', 'telltale-widgets' ) );
 		}
 		if ( ! $data['inactive_themes'] ) {
-			return new WP_Error( 'none', __( 'There are no inactive themes.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'none', __( 'There are no inactive themes.', 'telltale-widgets' ) );
 		}
 		$fs = self::filesystem();
 		if ( is_wp_error( $fs ) ) {
@@ -315,10 +315,10 @@ class ADVDW_Cleanup {
 		}
 		if ( $errors ) {
 			/* translators: %s: theme names */
-			return new WP_Error( 'failed', sprintf( __( 'Couldn\'t delete: %s.', 'advanced-dashboard-widgets' ), implode( ', ', $errors ) ) );
+			return new WP_Error( 'failed', sprintf( __( 'Couldn\'t delete: %s.', 'telltale-widgets' ), implode( ', ', $errors ) ) );
 		}
 		/* translators: %s: count */
-		return sprintf( _n( 'Deleted %s theme.', 'Deleted %s themes.', $deleted, 'advanced-dashboard-widgets' ), number_format_i18n( $deleted ) );
+		return sprintf( _n( 'Deleted %s theme.', 'Deleted %s themes.', $deleted, 'telltale-widgets' ), number_format_i18n( $deleted ) );
 	}
 
 	/**
@@ -334,7 +334,7 @@ class ADVDW_Cleanup {
 			'all'   => 'any',
 		);
 		if ( ! isset( $statuses[ $scope ] ) ) {
-			return new WP_Error( 'invalid', __( 'Invalid request.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'invalid', __( 'Invalid request.', 'telltale-widgets' ) );
 		}
 
 		$deleted = 0;
@@ -357,9 +357,9 @@ class ADVDW_Cleanup {
 		} while ( count( $ids ) === self::BATCH && microtime( true ) - $start < 20 );
 
 		/* translators: %s: count */
-		$message = sprintf( _n( 'Deleted %s comment.', 'Deleted %s comments.', $deleted, 'advanced-dashboard-widgets' ), number_format_i18n( $deleted ) );
+		$message = sprintf( _n( 'Deleted %s comment.', 'Deleted %s comments.', $deleted, 'telltale-widgets' ), number_format_i18n( $deleted ) );
 		if ( count( $ids ) === self::BATCH ) {
-			$message .= ' ' . __( 'Some are left. Click the button again to carry on.', 'advanced-dashboard-widgets' );
+			$message .= ' ' . __( 'Some are left. Click the button again to carry on.', 'telltale-widgets' );
 		}
 		return $message;
 	}
@@ -373,8 +373,8 @@ class ADVDW_Cleanup {
 		$settings['disable_comments'] = (bool) $off;
 		update_option( ADVDW_Settings::OPTION, $settings );
 		return $off
-			? __( 'Comments are now turned off across the site.', 'advanced-dashboard-widgets' )
-			: __( 'Comments are turned back on.', 'advanced-dashboard-widgets' );
+			? __( 'Comments are now turned off across the site.', 'telltale-widgets' )
+			: __( 'Comments are turned back on.', 'telltale-widgets' );
 	}
 
 	/**
@@ -391,7 +391,7 @@ class ADVDW_Cleanup {
 		$credentials = request_filesystem_credentials( '', '', false, false, null );
 		ob_end_clean();
 		if ( false === $credentials || ! WP_Filesystem( $credentials ) ) {
-			return new WP_Error( 'fs', __( 'WordPress needs FTP/SSH credentials to delete files on this server. Use the Plugins or Themes screen instead.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'fs', __( 'WordPress needs FTP/SSH credentials to delete files on this server. Use the Plugins or Themes screen instead.', 'telltale-widgets' ) );
 		}
 		return true;
 	}

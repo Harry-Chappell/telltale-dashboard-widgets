@@ -3,7 +3,7 @@
  * Email delivery: which plugin handles wp_mail(), its configuration,
  * recent failures, and sending a diagnostic test email.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -110,12 +110,12 @@ class ADVDW_Mail {
 		} catch ( ReflectionException $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
 		}
 		if ( $override ) {
-			$handlers[ $override['name'] ] = array_merge( $override, array( 'how' => __( 'replaces wp_mail()', 'advanced-dashboard-widgets' ) ) );
+			$handlers[ $override['name'] ] = array_merge( $override, array( 'how' => __( 'replaces wp_mail()', 'telltale-widgets' ) ) );
 		}
 
 		// 2. Hooks that intercept (pre_wp_mail) or reconfigure (phpmailer_init) sending.
 		foreach ( array(
-			'pre_wp_mail'    => __( 'sends via its own API', 'advanced-dashboard-widgets' ),
+			'pre_wp_mail'    => __( 'sends via its own API', 'telltale-widgets' ),
 			'phpmailer_init' => 'configures PHPMailer',
 		) as $hook => $how ) {
 			foreach ( self::hook_owners( $hook ) as $owner ) {
@@ -135,7 +135,7 @@ class ADVDW_Mail {
 						'name' => $name,
 						'type' => 'plugin',
 						'file' => $basename,
-						'how'  => __( 'email plugin active', 'advanced-dashboard-widgets' ),
+						'how'  => __( 'email plugin active', 'telltale-widgets' ),
 					);
 				}
 			}
@@ -166,14 +166,14 @@ class ADVDW_Mail {
 		if ( ! $primary ) {
 			$sendmail = ini_get( 'sendmail_path' );
 			$config   = array(
-				'mailer' => __( 'PHP mail()', 'advanced-dashboard-widgets' ),
+				'mailer' => __( 'PHP mail()', 'telltale-widgets' ),
 				'host'   => $sendmail ? $sendmail : ini_get( 'SMTP' ) . ':' . ini_get( 'smtp_port' ),
 			);
-			$notes[]  = __( 'No SMTP or email-service plugin detected. WordPress is using PHP mail(), which is often rejected or sent to spam. An SMTP plugin with an authenticated mail service is strongly recommended.', 'advanced-dashboard-widgets' );
+			$notes[]  = __( 'No SMTP or email-service plugin detected. WordPress is using PHP mail(), which is often rejected or sent to spam. An SMTP plugin with an authenticated mail service is strongly recommended.', 'telltale-widgets' );
 		}
 
 		if ( count( $delivers ) > 1 ) {
-			$notes[] = __( 'More than one plugin is modifying outgoing email. If you see problems, check they aren\'t conflicting.', 'advanced-dashboard-widgets' );
+			$notes[] = __( 'More than one plugin is modifying outgoing email. If you see problems, check they aren\'t conflicting.', 'telltale-widgets' );
 		}
 
 		// From address after all filters have run.
@@ -193,7 +193,7 @@ class ADVDW_Mail {
 		if ( $from_domain && ! ADVDW_DNS::is_local( $site_host ) && ADVDW_DNS::registrable( $from_domain ) !== ADVDW_DNS::registrable( $site_host ) ) {
 			$notes[] = sprintf(
 				/* translators: 1: from domain, 2: site domain */
-				__( 'The From address uses %1$s but the site is on %2$s. That\'s fine if %1$s is set up to authorise your mail service.', 'advanced-dashboard-widgets' ),
+				__( 'The From address uses %1$s but the site is on %2$s. That\'s fine if %1$s is set up to authorise your mail service.', 'telltale-widgets' ),
 				$from_domain,
 				$site_host
 			);
@@ -364,7 +364,7 @@ class ADVDW_Mail {
 			$config['settings_url'] = admin_url( 'options-general.php?page=fluent-mail#/connections' );
 			if ( count( $connections ) > 1 ) {
 				/* translators: %d: count */
-				$config['extra'] = sprintf( __( '%d connections configured', 'advanced-dashboard-widgets' ), count( $connections ) );
+				$config['extra'] = sprintf( __( '%d connections configured', 'telltale-widgets' ), count( $connections ) );
 			}
 
 			global $wpdb;
@@ -374,7 +374,7 @@ class ADVDW_Mail {
 				$failed = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE status = 'failed' AND created_at > %s", gmdate( 'Y-m-d H:i:s', time() - WEEK_IN_SECONDS ) ) );
 				if ( $failed ) {
 					/* translators: %d: count */
-					$config['errors'][] = sprintf( _n( 'FluentSMTP logged %d failed email in the last 7 days.', 'FluentSMTP logged %d failed emails in the last 7 days.', $failed, 'advanced-dashboard-widgets' ), $failed );
+					$config['errors'][] = sprintf( _n( 'FluentSMTP logged %d failed email in the last 7 days.', 'FluentSMTP logged %d failed emails in the last 7 days.', $failed, 'telltale-widgets' ), $failed );
 				}
 			}
 			// phpcs:enable
@@ -438,18 +438,18 @@ class ADVDW_Mail {
 		add_action( 'wp_mail_failed', $fail );
 
 		$detect  = self::detect();
-		$handler = $detect['primary'] ? $detect['primary']['name'] : __( 'WordPress default (PHP mail)', 'advanced-dashboard-widgets' );
+		$handler = $detect['primary'] ? $detect['primary']['name'] : __( 'WordPress default (PHP mail)', 'telltale-widgets' );
 		$site    = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		$time    = wp_date( 'Y-m-d H:i:s T' );
 
-		$body  = '<p>' . esc_html__( 'This is a test email from the Advanced Dashboard Widgets plugin. If you are reading this, email delivery is working.', 'advanced-dashboard-widgets' ) . '</p>';
+		$body  = '<p>' . esc_html__( 'This is a test email from the Telltale Widgets plugin. If you are reading this, email delivery is working.', 'telltale-widgets' ) . '</p>';
 		$body .= '<table cellpadding="4" style="border-collapse:collapse;font-family:sans-serif;font-size:13px">';
 		foreach ( array(
-			__( 'Site', 'advanced-dashboard-widgets' )       => home_url(),
-			__( 'Sent', 'advanced-dashboard-widgets' )       => $time,
-			__( 'Handled by', 'advanced-dashboard-widgets' ) => $handler,
-			__( 'From', 'advanced-dashboard-widgets' )       => $detect['from'],
-			__( 'Server', 'advanced-dashboard-widgets' )     => function_exists( 'gethostname' ) ? gethostname() : '',
+			__( 'Site', 'telltale-widgets' )       => home_url(),
+			__( 'Sent', 'telltale-widgets' )       => $time,
+			__( 'Handled by', 'telltale-widgets' ) => $handler,
+			__( 'From', 'telltale-widgets' )       => $detect['from'],
+			__( 'Server', 'telltale-widgets' )     => function_exists( 'gethostname' ) ? gethostname() : '',
 		) as $label => $value ) {
 			$body .= '<tr><th align="left">' . esc_html( $label ) . '</th><td>' . esc_html( $value ) . '</td></tr>';
 		}
@@ -459,7 +459,7 @@ class ADVDW_Mail {
 		$sent  = wp_mail(
 			$to,
 			/* translators: 1: site name, 2: time */
-			sprintf( __( '[%1$s] Test email — %2$s', 'advanced-dashboard-widgets' ), $site, $time ),
+			sprintf( __( '[%1$s] Test email — %2$s', 'telltale-widgets' ), $site, $time ),
 			$body,
 			array( 'Content-Type: text/html; charset=UTF-8' )
 		);
