@@ -8,11 +8,11 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Better dashboard widgets: updates, plugins, themes, content, server, domain, email delivery, health checks and the PHP error log, all at a glance.
+Dashboard widgets for updates, plugins, themes, content, server, domain, email delivery, health checks and the PHP error log, all at a glance.
 
 == Description ==
 
-Most dashboard widgets aren't much use. Telltale Widgets replaces them with better ones: a clear, at-a-glance picture of your WordPress site, with the actions to fix what you see right there on the dashboard. It's built entirely with native WordPress admin styling.
+Telltale Widgets adds a set of dashboard widgets that give you a clear, at-a-glance picture of your WordPress site, with the actions to deal with what you see right there on the dashboard. It's built entirely with native WordPress admin styling.
 
 **System Overview**
 
