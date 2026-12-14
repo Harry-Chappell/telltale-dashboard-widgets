@@ -2,7 +2,7 @@
 /**
  * Removes the plugin's settings, logs and cached lookups when it is deleted.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

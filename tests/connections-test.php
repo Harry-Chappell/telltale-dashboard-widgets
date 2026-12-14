@@ -5,7 +5,7 @@
  *
  * Minimal WordPress stubs below; excluded from the plugin zip by .distignore.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 // phpcs:disable

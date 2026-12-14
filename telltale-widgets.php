@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Advanced Dashboard Widgets
+ * Plugin Name:       Telltale Widgets
  * Plugin URI:        https://wordpress.org/plugins/advanced-dashboard-widgets/
  * Description:       Dashboard widgets for updates, plugins, themes, content, server, database, domain, email delivery, health checks and the PHP error log — with one-click update, activate, deactivate and delete actions, a de-bloat widget, and one tidy place for admin notices.
  * Version:           1.1.0
@@ -12,7 +12,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       advanced-dashboard-widgets
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -63,7 +63,7 @@ ADVDW_Mail::init();
 ADVDW_Cleanup::init();
 ADVDW_Data::init();
 
-// Connections to Advanced Dashboard Dashboard (inactive until an administrator approves one).
+// Connections to Telltale Console (inactive until an administrator approves one).
 ADVDW_Rest::init();
 
 if ( is_admin() ) {

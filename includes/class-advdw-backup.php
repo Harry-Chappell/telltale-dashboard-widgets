@@ -3,7 +3,7 @@
  * Which backup plugin a site uses, and when it last finished a backup,
  * for the plugins that record it somewhere we can read. Read-only.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;

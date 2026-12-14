@@ -2,7 +2,7 @@
 /**
  * Dashboard widget registration and rendering.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -48,11 +48,11 @@ class ADVDW_Dashboard {
 			return;
 		}
 		$features = array(
-			'heart'     => __( 'Site health', 'advanced-dashboard-widgets' ),
-			'update'    => __( 'One-click updates', 'advanced-dashboard-widgets' ),
-			'database'  => __( 'Server & database', 'advanced-dashboard-widgets' ),
-			'email-alt' => __( 'Email delivery', 'advanced-dashboard-widgets' ),
-			'warning'   => __( 'Error log', 'advanced-dashboard-widgets' ),
+			'heart'     => __( 'Site health', 'telltale-widgets' ),
+			'update'    => __( 'One-click updates', 'telltale-widgets' ),
+			'database'  => __( 'Server & database', 'telltale-widgets' ),
+			'email-alt' => __( 'Email delivery', 'telltale-widgets' ),
+			'warning'   => __( 'Error log', 'telltale-widgets' ),
 		);
 		?>
 		<div id="advdw-welcome" class="advdw-welcome-banner" hidden>
@@ -60,9 +60,9 @@ class ADVDW_Dashboard {
 				<div class="advdw-welcome-intro">
 					<span class="advdw-welcome-badge dashicons dashicons-dashboard" aria-hidden="true"></span>
 					<div class="advdw-welcome-copy">
-						<p class="advdw-welcome-eyebrow"><?php esc_html_e( 'Advanced Dashboard Widgets', 'advanced-dashboard-widgets' ); ?></p>
-						<h2 class="advdw-welcome-heading"><?php esc_html_e( 'Welcome! Your whole site, at a glance.', 'advanced-dashboard-widgets' ); ?></h2>
-						<p class="advdw-welcome-lead"><?php esc_html_e( 'Everything you need to keep this site healthy, up to date and running smoothly, right here on your dashboard. We\'ve improved on the WordPress defaults and cleared out the bloat, replacing the stock widgets with tools that tell you what\'s actually going on.', 'advanced-dashboard-widgets' ); ?></p>
+						<p class="advdw-welcome-eyebrow"><?php esc_html_e( 'Telltale Widgets', 'telltale-widgets' ); ?></p>
+						<h2 class="advdw-welcome-heading"><?php esc_html_e( 'Welcome! Your whole site, at a glance.', 'telltale-widgets' ); ?></h2>
+						<p class="advdw-welcome-lead"><?php esc_html_e( 'Everything you need to keep this site healthy, up to date and running smoothly, right here on your dashboard. We\'ve improved on the WordPress defaults and cleared out the bloat, replacing the stock widgets with tools that tell you what\'s actually going on.', 'telltale-widgets' ); ?></p>
 						<ul class="advdw-welcome-features">
 							<?php foreach ( $features as $icon => $label ) : ?>
 								<li><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span><?php echo esc_html( $label ); ?></li>
@@ -89,16 +89,16 @@ class ADVDW_Dashboard {
 		// above the columns (see admin.js). Users who have dragged widgets
 		// around keep their own layout.
 		$widgets = array(
-			'advdw_overview' => array( __( 'System Overview', 'advanced-dashboard-widgets' ), 'render_overview', 'normal', 'high' ),
-			'advdw_debloat'  => array( __( 'De-bloat', 'advanced-dashboard-widgets' ), 'render_debloat', 'normal', 'high' ),
-			'advdw_health'   => array( __( 'Health Checks', 'advanced-dashboard-widgets' ), 'render_health', 'normal', 'high' ),
-			'advdw_notices'  => array( __( 'Notices', 'advanced-dashboard-widgets' ), 'render_notices', 'side', 'high' ),
-			'advdw_email'    => array( __( 'Email Delivery', 'advanced-dashboard-widgets' ), 'render_email', 'side', 'high' ),
-			'advdw_server'   => array( __( 'Server, PHP & Database', 'advanced-dashboard-widgets' ), 'render_server', 'column3', 'high' ),
-			'advdw_plugins'  => array( __( 'Plugins', 'advanced-dashboard-widgets' ), 'render_plugins', 'column3', 'high' ),
-			'advdw_debug'    => array( __( 'Debugging & Error Log', 'advanced-dashboard-widgets' ), 'render_debug', 'column4', 'high' ),
-			'advdw_content'  => array( __( 'Content', 'advanced-dashboard-widgets' ), 'render_content', 'column4', 'high' ),
-			'advdw_themes'   => array( __( 'Themes', 'advanced-dashboard-widgets' ), 'render_themes', 'column4', 'high' ),
+			'advdw_overview' => array( __( 'System Overview', 'telltale-widgets' ), 'render_overview', 'normal', 'high' ),
+			'advdw_debloat'  => array( __( 'De-bloat', 'telltale-widgets' ), 'render_debloat', 'normal', 'high' ),
+			'advdw_health'   => array( __( 'Health Checks', 'telltale-widgets' ), 'render_health', 'normal', 'high' ),
+			'advdw_notices'  => array( __( 'Notices', 'telltale-widgets' ), 'render_notices', 'side', 'high' ),
+			'advdw_email'    => array( __( 'Email Delivery', 'telltale-widgets' ), 'render_email', 'side', 'high' ),
+			'advdw_server'   => array( __( 'Server, PHP & Database', 'telltale-widgets' ), 'render_server', 'column3', 'high' ),
+			'advdw_plugins'  => array( __( 'Plugins', 'telltale-widgets' ), 'render_plugins', 'column3', 'high' ),
+			'advdw_debug'    => array( __( 'Debugging & Error Log', 'telltale-widgets' ), 'render_debug', 'column4', 'high' ),
+			'advdw_content'  => array( __( 'Content', 'telltale-widgets' ), 'render_content', 'column4', 'high' ),
+			'advdw_themes'   => array( __( 'Themes', 'telltale-widgets' ), 'render_themes', 'column4', 'high' ),
 		);
 
 		// De-bloat only shows when there's something to clean up.
@@ -132,7 +132,7 @@ class ADVDW_Dashboard {
 	}
 
 	/**
-	 * Prefix this plugin's widgets with "ADW" in Screen Options only. Core uses
+	 * Prefix this plugin's widgets with "Telltale" in Screen Options only. Core uses
 	 * the '__widget_basename' arg for that list, and the title for the heading.
 	 *
 	 * @param array $widgets Widget definitions keyed by ID.
@@ -151,7 +151,7 @@ class ADVDW_Dashboard {
 						continue;
 					}
 					/* translators: %s: widget title */
-					$wp_meta_boxes['dashboard'][ $context ][ $priority ][ $id ]['args']['__widget_basename'] = sprintf( __( 'ADW %s', 'advanced-dashboard-widgets' ), $widgets[ $id ][0] );
+					$wp_meta_boxes['dashboard'][ $context ][ $priority ][ $id ]['args']['__widget_basename'] = sprintf( __( 'Telltale %s', 'telltale-widgets' ), $widgets[ $id ][0] );
 				}
 			}
 		}
@@ -242,95 +242,95 @@ class ADVDW_Dashboard {
 					'updateThemes'  => current_user_can( 'update_themes' ),
 				),
 				'i18n'         => array(
-					'updating'         => __( 'Updating…', 'advanced-dashboard-widgets' ),
-					'updated'          => __( 'Updated!', 'advanced-dashboard-widgets' ),
-					'updateFailed'     => __( 'Update failed', 'advanced-dashboard-widgets' ),
-					'retry'            => __( 'Retry', 'advanced-dashboard-widgets' ),
-					'deactivating'     => __( 'Deactivating…', 'advanced-dashboard-widgets' ),
-					'activating'       => __( 'Activating…', 'advanced-dashboard-widgets' ),
-					'deleting'         => __( 'Deleting…', 'advanced-dashboard-widgets' ),
-					'activate'         => __( 'Activate', 'advanced-dashboard-widgets' ),
-					'deactivate'       => __( 'Deactivate', 'advanced-dashboard-widgets' ),
-					'active'           => __( 'Active', 'advanced-dashboard-widgets' ),
-					'inactive'         => __( 'Inactive', 'advanced-dashboard-widgets' ),
-					'enableAuto'       => __( 'Enable auto-updates', 'advanced-dashboard-widgets' ),
-					'disableAuto'      => __( 'Disable auto-updates', 'advanced-dashboard-widgets' ),
-					'autoOn'           => __( 'Auto-updates on', 'advanced-dashboard-widgets' ),
+					'updating'         => __( 'Updating…', 'telltale-widgets' ),
+					'updated'          => __( 'Updated!', 'telltale-widgets' ),
+					'updateFailed'     => __( 'Update failed', 'telltale-widgets' ),
+					'retry'            => __( 'Retry', 'telltale-widgets' ),
+					'deactivating'     => __( 'Deactivating…', 'telltale-widgets' ),
+					'activating'       => __( 'Activating…', 'telltale-widgets' ),
+					'deleting'         => __( 'Deleting…', 'telltale-widgets' ),
+					'activate'         => __( 'Activate', 'telltale-widgets' ),
+					'deactivate'       => __( 'Deactivate', 'telltale-widgets' ),
+					'active'           => __( 'Active', 'telltale-widgets' ),
+					'inactive'         => __( 'Inactive', 'telltale-widgets' ),
+					'enableAuto'       => __( 'Enable auto-updates', 'telltale-widgets' ),
+					'disableAuto'      => __( 'Disable auto-updates', 'telltale-widgets' ),
+					'autoOn'           => __( 'Auto-updates on', 'telltale-widgets' ),
 					/* translators: %s: plugin name */
-					'confirmDeactivate' => __( 'Deactivate "%s"?', 'advanced-dashboard-widgets' ),
+					'confirmDeactivate' => __( 'Deactivate "%s"?', 'telltale-widgets' ),
 					/* translators: %s: plugin name */
-					'confirmDeactivateSelf' => __( 'Deactivate "%s"? These dashboard widgets will disappear.', 'advanced-dashboard-widgets' ),
+					'confirmDeactivateSelf' => __( 'Deactivate "%s"? These dashboard widgets will disappear.', 'telltale-widgets' ),
 					/* translators: %s: plugin name */
-					'confirmActivate'  => __( 'Activate "%s"?', 'advanced-dashboard-widgets' ),
+					'confirmActivate'  => __( 'Activate "%s"?', 'telltale-widgets' ),
 					/* translators: %s: plugin name */
-					'confirmDelete'    => __( "Permanently delete \"%s\" and all of its files?\n\nThis cannot be undone.", 'advanced-dashboard-widgets' ),
+					'confirmDelete'    => __( "Permanently delete \"%s\" and all of its files?\n\nThis cannot be undone.", 'telltale-widgets' ),
 					/* translators: %s: plugin name */
-					'confirmDeleteActive' => __( "\"%s\" is active. It will be deactivated and then permanently deleted along with all of its files.\n\nThis cannot be undone. Continue?", 'advanced-dashboard-widgets' ),
+					'confirmDeleteActive' => __( "\"%s\" is active. It will be deactivated and then permanently deleted along with all of its files.\n\nThis cannot be undone. Continue?", 'telltale-widgets' ),
 					/* translators: %s: theme name */
-					'confirmActivateTheme' => __( 'Switch the site\'s theme to "%s"? Visitors will see the change immediately.', 'advanced-dashboard-widgets' ),
-					'genericError'     => __( 'Something went wrong. Please try again.', 'advanced-dashboard-widgets' ),
-					'errHandlerMissing' => __( 'The server didn\'t recognise this request. This usually means Advanced Dashboard Widgets has been deactivated (for example by a database migration) or this page is out of date. Reload the dashboard and try again.', 'advanced-dashboard-widgets' ),
-					'errSession'       => __( 'Your login session or security token has expired. Reload the dashboard and try again.', 'advanced-dashboard-widgets' ),
-					'errTimeout'       => __( 'The server took too long to respond. The update may still finish in the background — reload the dashboard to check.', 'advanced-dashboard-widgets' ),
-					'errNetwork'       => __( 'Couldn\'t reach the server. Check your connection and try again.', 'advanced-dashboard-widgets' ),
+					'confirmActivateTheme' => __( 'Switch the site\'s theme to "%s"? Visitors will see the change immediately.', 'telltale-widgets' ),
+					'genericError'     => __( 'Something went wrong. Please try again.', 'telltale-widgets' ),
+					'errHandlerMissing' => __( 'The server didn\'t recognise this request. This usually means Telltale Widgets has been deactivated (for example by a database migration) or this page is out of date. Reload the dashboard and try again.', 'telltale-widgets' ),
+					'errSession'       => __( 'Your login session or security token has expired. Reload the dashboard and try again.', 'telltale-widgets' ),
+					'errTimeout'       => __( 'The server took too long to respond. The update may still finish in the background — reload the dashboard to check.', 'telltale-widgets' ),
+					'errNetwork'       => __( 'Couldn\'t reach the server. Check your connection and try again.', 'telltale-widgets' ),
 					/* translators: %s: HTTP status code */
-					'errServer'        => __( 'The server returned an error (HTTP %s). Check the error log for details.', 'advanced-dashboard-widgets' ),
+					'errServer'        => __( 'The server returned an error (HTTP %s). Check the error log for details.', 'telltale-widgets' ),
 					/* translators: %s: HTTP status code */
-					'errUnexpected'    => __( 'Unexpected response from the server (HTTP %s).', 'advanced-dashboard-widgets' ),
-					'fsError'          => __( 'WordPress needs FTP/SSH credentials to modify files on this server. Please use the Plugins or Themes screen instead.', 'advanced-dashboard-widgets' ),
-					'activationFailed' => __( 'Activation failed. The plugin may have triggered a fatal error — check the error log.', 'advanced-dashboard-widgets' ),
-					'loading'          => __( 'Loading…', 'advanced-dashboard-widgets' ),
-					'copied'           => __( 'Copied!', 'advanced-dashboard-widgets' ),
-					'checking'         => __( 'Checking…', 'advanced-dashboard-widgets' ),
-					'noticeHide'       => __( 'Hide', 'advanced-dashboard-widgets' ),
-					'noticeRestore'    => __( 'Show again', 'advanced-dashboard-widgets' ),
-					'noticesDismissed' => __( 'All notices dismissed.', 'advanced-dashboard-widgets' ),
-					'confirmDeletePlugins' => __( "Permanently delete every inactive plugin and its files?\n\nThis cannot be undone.", 'advanced-dashboard-widgets' ),
-					'confirmDeleteThemes'  => __( "Permanently delete every inactive theme listed?\n\nThis cannot be undone.", 'advanced-dashboard-widgets' ),
-					'confirmDeleteSpam'    => __( 'Permanently delete all spam comments?', 'advanced-dashboard-widgets' ),
-					'confirmDeleteTrash'   => __( 'Permanently delete all comments in the trash?', 'advanced-dashboard-widgets' ),
-					'confirmDeleteAll'     => __( "Permanently delete EVERY comment on the site, including approved ones?\n\nThis cannot be undone.", 'advanced-dashboard-widgets' ),
-					'confirmCommentsOff'   => __( 'Turn comments off across the whole site? Comment forms close, existing comments are hidden, and Comments disappears from the admin. Nothing is deleted, and you can turn them back on here.', 'advanced-dashboard-widgets' ),
-					'confirmDeactivateSelected' => __( 'Deactivate the selected plugins?', 'advanced-dashboard-widgets' ),
-					'healthRunning'    => __( 'Running the WordPress Site Health tests…', 'advanced-dashboard-widgets' ),
-					'testUnavailable'  => __( 'A test is unavailable', 'advanced-dashboard-widgets' ),
-					'unavailable'      => __( 'Unavailable', 'advanced-dashboard-widgets' ),
-					'sending'          => __( 'Sending…', 'advanced-dashboard-widgets' ),
-					'testSent'         => __( 'Test email sent.', 'advanced-dashboard-widgets' ),
-					'testFailed'       => __( 'Test email failed.', 'advanced-dashboard-widgets' ),
-					'nothingSelected'  => __( 'Nothing selected.', 'advanced-dashboard-widgets' ),
+					'errUnexpected'    => __( 'Unexpected response from the server (HTTP %s).', 'telltale-widgets' ),
+					'fsError'          => __( 'WordPress needs FTP/SSH credentials to modify files on this server. Please use the Plugins or Themes screen instead.', 'telltale-widgets' ),
+					'activationFailed' => __( 'Activation failed. The plugin may have triggered a fatal error — check the error log.', 'telltale-widgets' ),
+					'loading'          => __( 'Loading…', 'telltale-widgets' ),
+					'copied'           => __( 'Copied!', 'telltale-widgets' ),
+					'checking'         => __( 'Checking…', 'telltale-widgets' ),
+					'noticeHide'       => __( 'Hide', 'telltale-widgets' ),
+					'noticeRestore'    => __( 'Show again', 'telltale-widgets' ),
+					'noticesDismissed' => __( 'All notices dismissed.', 'telltale-widgets' ),
+					'confirmDeletePlugins' => __( "Permanently delete every inactive plugin and its files?\n\nThis cannot be undone.", 'telltale-widgets' ),
+					'confirmDeleteThemes'  => __( "Permanently delete every inactive theme listed?\n\nThis cannot be undone.", 'telltale-widgets' ),
+					'confirmDeleteSpam'    => __( 'Permanently delete all spam comments?', 'telltale-widgets' ),
+					'confirmDeleteTrash'   => __( 'Permanently delete all comments in the trash?', 'telltale-widgets' ),
+					'confirmDeleteAll'     => __( "Permanently delete EVERY comment on the site, including approved ones?\n\nThis cannot be undone.", 'telltale-widgets' ),
+					'confirmCommentsOff'   => __( 'Turn comments off across the whole site? Comment forms close, existing comments are hidden, and Comments disappears from the admin. Nothing is deleted, and you can turn them back on here.', 'telltale-widgets' ),
+					'confirmDeactivateSelected' => __( 'Deactivate the selected plugins?', 'telltale-widgets' ),
+					'healthRunning'    => __( 'Running the WordPress Site Health tests…', 'telltale-widgets' ),
+					'testUnavailable'  => __( 'A test is unavailable', 'telltale-widgets' ),
+					'unavailable'      => __( 'Unavailable', 'telltale-widgets' ),
+					'sending'          => __( 'Sending…', 'telltale-widgets' ),
+					'testSent'         => __( 'Test email sent.', 'telltale-widgets' ),
+					'testFailed'       => __( 'Test email failed.', 'telltale-widgets' ),
+					'nothingSelected'  => __( 'Nothing selected.', 'telltale-widgets' ),
 					/* translators: %d: number of updates */
-					'updateSelected'   => __( 'Update selected (%d)', 'advanced-dashboard-widgets' ),
-					'reload'           => __( 'Reload dashboard', 'advanced-dashboard-widgets' ),
-					'done'             => __( 'Done', 'advanced-dashboard-widgets' ),
-					'coreReloadNote'   => __( 'WordPress was updated — reload the dashboard to load the new admin files.', 'advanced-dashboard-widgets' ),
-					'close'            => __( 'Close', 'advanced-dashboard-widgets' ),
-					'plugin'           => __( 'Plugin', 'advanced-dashboard-widgets' ),
-					'theme'            => __( 'Theme', 'advanced-dashboard-widgets' ),
-					'core'             => __( 'WordPress', 'advanced-dashboard-widgets' ),
-					'translationsLabel' => __( 'Translations', 'advanced-dashboard-widgets' ),
-					'incompatible'     => __( 'Not compatible with your PHP or WordPress version', 'advanced-dashboard-widgets' ),
-					'noPackage'        => __( 'Update package unavailable (licence may be required)', 'advanced-dashboard-widgets' ),
-					'coreNote'         => __( 'Runs last. The site briefly enters maintenance mode while files are replaced.', 'advanced-dashboard-widgets' ),
+					'updateSelected'   => __( 'Update selected (%d)', 'telltale-widgets' ),
+					'reload'           => __( 'Reload dashboard', 'telltale-widgets' ),
+					'done'             => __( 'Done', 'telltale-widgets' ),
+					'coreReloadNote'   => __( 'WordPress was updated — reload the dashboard to load the new admin files.', 'telltale-widgets' ),
+					'close'            => __( 'Close', 'telltale-widgets' ),
+					'plugin'           => __( 'Plugin', 'telltale-widgets' ),
+					'theme'            => __( 'Theme', 'telltale-widgets' ),
+					'core'             => __( 'WordPress', 'telltale-widgets' ),
+					'translationsLabel' => __( 'Translations', 'telltale-widgets' ),
+					'incompatible'     => __( 'Not compatible with your PHP or WordPress version', 'telltale-widgets' ),
+					'noPackage'        => __( 'Update package unavailable (licence may be required)', 'telltale-widgets' ),
+					'coreNote'         => __( 'Runs last. The site briefly enters maintenance mode while files are replaced.', 'telltale-widgets' ),
 					'translationsNote' => '',
 					/* translators: %s: version */
-					'confirmCore'      => __( "Update WordPress to %s now?\n\nThe site will be in maintenance mode for a few moments. Make sure you have a recent backup.", 'advanced-dashboard-widgets' ),
-					'coreFallback'     => __( 'Try the WordPress Updates screen', 'advanced-dashboard-widgets' ),
+					'confirmCore'      => __( "Update WordPress to %s now?\n\nThe site will be in maintenance mode for a few moments. Make sure you have a recent backup.", 'telltale-widgets' ),
+					'coreFallback'     => __( 'Try the WordPress Updates screen', 'telltale-widgets' ),
 					'coreFallbackUrl'  => admin_url( 'update-core.php' ),
 					/* translators: 1: number succeeded, 2: number failed */
-					'doneSummary'      => __( 'Finished: %1$d updated, %2$d failed.', 'advanced-dashboard-widgets' ),
-					'allUpToDate'      => __( 'Everything is up to date.', 'advanced-dashboard-widgets' ),
-					'upToDate'         => __( 'Up to date', 'advanced-dashboard-widgets' ),
-					'everythingUpToDate' => __( 'Everything is up to date', 'advanced-dashboard-widgets' ),
+					'doneSummary'      => __( 'Finished: %1$d updated, %2$d failed.', 'telltale-widgets' ),
+					'allUpToDate'      => __( 'Everything is up to date.', 'telltale-widgets' ),
+					'upToDate'         => __( 'Up to date', 'telltale-widgets' ),
+					'everythingUpToDate' => __( 'Everything is up to date', 'telltale-widgets' ),
 					/* translators: %s: count */
-					'nUpdateShort'     => __( '%s update', 'advanced-dashboard-widgets' ),
+					'nUpdateShort'     => __( '%s update', 'telltale-widgets' ),
 					/* translators: %s: count */
-					'nUpdatesShort'    => __( '%s updates', 'advanced-dashboard-widgets' ),
+					'nUpdatesShort'    => __( '%s updates', 'telltale-widgets' ),
 					/* translators: %s: count */
-					'nUpdate'          => __( '%s update available', 'advanced-dashboard-widgets' ),
+					'nUpdate'          => __( '%s update available', 'telltale-widgets' ),
 					/* translators: %s: count */
-					'nUpdates'         => __( '%s updates available', 'advanced-dashboard-widgets' ),
-					'active_theme'     => __( 'active', 'advanced-dashboard-widgets' ),
+					'nUpdates'         => __( '%s updates available', 'telltale-widgets' ),
+					'active_theme'     => __( 'active', 'telltale-widgets' ),
 				),
 			)
 		);
@@ -358,12 +358,12 @@ class ADVDW_Dashboard {
 		}
 		return '<span class="advdw-pill advdw-pill-update" data-pill="' . esc_attr( $key ) . '">' . esc_html(
 			/* translators: %s: number of updates */
-			sprintf( _n( '%s update', '%s updates', $count, 'advanced-dashboard-widgets' ), number_format_i18n( $count ) )
+			sprintf( _n( '%s update', '%s updates', $count, 'telltale-widgets' ), number_format_i18n( $count ) )
 		) . '</span>';
 	}
 
 	private static function up_to_date_pill() {
-		return '<span class="advdw-pill advdw-pill-good"><span class="dashicons dashicons-yes" aria-hidden="true"></span>' . esc_html__( 'Up to date', 'advanced-dashboard-widgets' ) . '</span>';
+		return '<span class="advdw-pill advdw-pill-good"><span class="dashicons dashicons-yes" aria-hidden="true"></span>' . esc_html__( 'Up to date', 'telltale-widgets' ) . '</span>';
 	}
 
 	/**
@@ -416,7 +416,7 @@ class ADVDW_Dashboard {
 			esc_attr( $from ),
 			esc_attr( $to ),
 			/* translators: 1: name, 2: version */
-			esc_attr( sprintf( __( 'What\'s new in %1$s %2$s', 'advanced-dashboard-widgets' ), $name, $to ) )
+			esc_attr( sprintf( __( 'What\'s new in %1$s %2$s', 'telltale-widgets' ), $name, $to ) )
 		);
 	}
 
@@ -460,9 +460,9 @@ class ADVDW_Dashboard {
 
 		$n_updates = function ( $n ) {
 			/* translators: %s: number of updates */
-			return sprintf( _n( '%s update available', '%s updates available', $n, 'advanced-dashboard-widgets' ), number_format_i18n( $n ) );
+			return sprintf( _n( '%s update available', '%s updates available', $n, 'telltale-widgets' ), number_format_i18n( $n ) );
 		};
-		$ok        = self::status_icon( 'good' ) . esc_html__( 'Up to date', 'advanced-dashboard-widgets' );
+		$ok        = self::status_icon( 'good' ) . esc_html__( 'Up to date', 'telltale-widgets' );
 		?>
 		<div class="advdw-widget advdw-overview">
 			<div class="advdw-cards">
@@ -487,7 +487,7 @@ class ADVDW_Dashboard {
 						<span class="advdw-item-meta"><?php echo wp_kses( self::status_icon( $php['status'] ) . esc_html( $php['summary'] ), self::allowed_html() ); ?></span>
 					</div>
 					<div class="advdw-item-actions">
-						<a class="button button-small advdw-jump" href="<?php echo esc_url( admin_url( 'site-health.php?tab=debug' ) ); ?>" data-widget="advdw_server"><?php esc_html_e( 'View details', 'advanced-dashboard-widgets' ); ?></a>
+						<a class="button button-small advdw-jump" href="<?php echo esc_url( admin_url( 'site-health.php?tab=debug' ) ); ?>" data-widget="advdw_server"><?php esc_html_e( 'View details', 'telltale-widgets' ); ?></a>
 					</div>
 				</div>
 
@@ -506,9 +506,9 @@ class ADVDW_Dashboard {
 								<?php
 								printf(
 									/* translators: 1: version, 2: minor or major */
-									esc_html__( '%1$s available (%2$s)', 'advanced-dashboard-widgets' ),
+									esc_html__( '%1$s available (%2$s)', 'telltale-widgets' ),
 									esc_html( $core['update']['version'] ),
-									$core['update']['major'] ? esc_html__( 'major release', 'advanced-dashboard-widgets' ) : esc_html__( 'maintenance release', 'advanced-dashboard-widgets' )
+									$core['update']['major'] ? esc_html__( 'major release', 'telltale-widgets' ) : esc_html__( 'maintenance release', 'telltale-widgets' )
 								);
 								echo wp_kses( self::info_button( 'core', 'wordpress', 'WordPress', $core['version'], $core['update']['version'] ), self::allowed_html() );
 								?>
@@ -521,12 +521,12 @@ class ADVDW_Dashboard {
 					<?php if ( $core['update'] && current_user_can( 'update_core' ) ) : ?>
 						<div class="advdw-item-actions">
 							<?php if ( $core['update']['compatible'] ) : ?>
-								<button type="button" class="button button-small advdw-core-update"><?php esc_html_e( 'Update WordPress', 'advanced-dashboard-widgets' ); ?></button>
+								<button type="button" class="button button-small advdw-core-update"><?php esc_html_e( 'Update WordPress', 'telltale-widgets' ); ?></button>
 							<?php else : ?>
 								<span class="advdw-text-error">
 									<?php
 									/* translators: %s: PHP version */
-									printf( esc_html__( 'Requires PHP %s', 'advanced-dashboard-widgets' ), esc_html( $core['update']['requires_php'] ) );
+									printf( esc_html__( 'Requires PHP %s', 'telltale-widgets' ), esc_html( $core['update']['requires_php'] ) );
 									?>
 								</span>
 							<?php endif; ?>
@@ -543,10 +543,10 @@ class ADVDW_Dashboard {
 							<span class="advdw-card-icon" aria-hidden="true"><span class="dashicons dashicons-admin-appearance"></span></span>
 						<?php endif; ?>
 						<div>
-							<span class="advdw-card-label"><?php esc_html_e( 'Theme', 'advanced-dashboard-widgets' ); ?></span>
+							<span class="advdw-card-label"><?php esc_html_e( 'Theme', 'telltale-widgets' ); ?></span>
 							<span class="advdw-card-value advdw-card-value-text"><?php echo esc_html( $active ? $active['name'] : '—' ); ?></span>
 							<?php if ( $active ) : ?>
-								<span class="advdw-item-meta"><?php echo esc_html( $active['version'] . ( $active['parent'] ? ' · ' . sprintf( /* translators: %s: parent theme */ __( 'child of %s', 'advanced-dashboard-widgets' ), $active['parent'] ) : '' ) ); ?></span>
+								<span class="advdw-item-meta"><?php echo esc_html( $active['version'] . ( $active['parent'] ? ' · ' . sprintf( /* translators: %s: parent theme */ __( 'child of %s', 'telltale-widgets' ), $active['parent'] ) : '' ) ); ?></span>
 							<?php endif; ?>
 						</div>
 					</div>
@@ -559,7 +559,7 @@ class ADVDW_Dashboard {
 					</div>
 					<?php if ( $t_update && current_user_can( 'update_themes' ) ) : ?>
 						<div class="advdw-item-actions">
-							<button type="button" class="button button-small advdw-update-all" data-scope="theme"><?php echo esc_html( _n( 'Update theme', 'Update themes', count( $t_update ), 'advanced-dashboard-widgets' ) ); ?></button>
+							<button type="button" class="button button-small advdw-update-all" data-scope="theme"><?php echo esc_html( _n( 'Update theme', 'Update themes', count( $t_update ), 'telltale-widgets' ) ); ?></button>
 						</div>
 					<?php endif; ?>
 				</div>
@@ -569,12 +569,12 @@ class ADVDW_Dashboard {
 					<div class="advdw-card-head">
 						<span class="advdw-card-icon" aria-hidden="true"><span class="dashicons dashicons-admin-plugins"></span></span>
 						<div>
-							<span class="advdw-card-label"><?php esc_html_e( 'Plugins', 'advanced-dashboard-widgets' ); ?></span>
+							<span class="advdw-card-label"><?php esc_html_e( 'Plugins', 'telltale-widgets' ); ?></span>
 							<span class="advdw-card-value" data-stat="plugins-total"><?php echo esc_html( number_format_i18n( $plugins['total'] ) ); ?></span>
 							<span class="advdw-item-meta">
 								<?php
 								/* translators: %s: count */
-								printf( esc_html__( '%s active', 'advanced-dashboard-widgets' ), '<span data-stat="plugins-active">' . esc_html( number_format_i18n( $plugins['active'] ) ) . '</span>' );
+								printf( esc_html__( '%s active', 'telltale-widgets' ), '<span data-stat="plugins-active">' . esc_html( number_format_i18n( $plugins['active'] ) ) . '</span>' );
 								?>
 							</span>
 						</div>
@@ -588,7 +588,7 @@ class ADVDW_Dashboard {
 					</div>
 					<?php if ( $p_update && current_user_can( 'update_plugins' ) ) : ?>
 						<div class="advdw-item-actions">
-							<button type="button" class="button button-small advdw-update-all" data-scope="plugin"><?php echo esc_html( _n( 'Update plugin', 'Update plugins', count( $p_update ), 'advanced-dashboard-widgets' ) ); ?></button>
+							<button type="button" class="button button-small advdw-update-all" data-scope="plugin"><?php echo esc_html( _n( 'Update plugin', 'Update plugins', count( $p_update ), 'telltale-widgets' ) ); ?></button>
 						</div>
 					<?php endif; ?>
 				</div>
@@ -598,7 +598,7 @@ class ADVDW_Dashboard {
 					<div class="advdw-card-head">
 						<span class="advdw-card-icon" aria-hidden="true"><span class="dashicons dashicons-translation"></span></span>
 						<div>
-							<span class="advdw-card-label"><?php esc_html_e( 'Translations', 'advanced-dashboard-widgets' ); ?></span>
+							<span class="advdw-card-label"><?php esc_html_e( 'Translations', 'telltale-widgets' ); ?></span>
 							<span class="advdw-card-value advdw-card-value-text"><?php echo esc_html( $core['locale'] ); ?></span>
 						</div>
 					</div>
@@ -612,7 +612,7 @@ class ADVDW_Dashboard {
 					</div>
 					<?php if ( $core['translations'] && current_user_can( 'update_languages' ) ) : ?>
 						<div class="advdw-item-actions">
-							<button type="button" class="button button-small advdw-translations-update"><?php esc_html_e( 'Update translations', 'advanced-dashboard-widgets' ); ?></button>
+							<button type="button" class="button button-small advdw-translations-update"><?php esc_html_e( 'Update translations', 'telltale-widgets' ); ?></button>
 						</div>
 					<?php endif; ?>
 				</div>
@@ -626,20 +626,20 @@ class ADVDW_Dashboard {
 				<div class="advdw-banner <?php echo $total ? 'is-update' : 'is-good'; ?>" data-banner>
 					<span class="advdw-banner-icon" aria-hidden="true"><span class="dashicons <?php echo $total ? 'dashicons-update' : 'dashicons-yes'; ?>"></span></span>
 					<div class="advdw-banner-text">
-						<strong data-banner-title><?php echo esc_html( $total ? $n_updates( $total ) : __( 'Everything is up to date', 'advanced-dashboard-widgets' ) ); ?></strong>
+						<strong data-banner-title><?php echo esc_html( $total ? $n_updates( $total ) : __( 'Everything is up to date', 'telltale-widgets' ) ); ?></strong>
 						<span class="advdw-footnote">
 							<?php
 							if ( $core['last_checked'] ) {
 								/* translators: %s: human time diff */
-								printf( esc_html__( 'Last checked %s ago', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $core['last_checked'] ) ) );
+								printf( esc_html__( 'Last checked %s ago', 'telltale-widgets' ), esc_html( human_time_diff( $core['last_checked'] ) ) );
 							} else {
-								esc_html_e( 'Not checked for updates yet', 'advanced-dashboard-widgets' );
+								esc_html_e( 'Not checked for updates yet', 'telltale-widgets' );
 							}
 							?>
 							<?php // A reload arrow, not the update icon: this only checks, it never installs anything. ?>
-							<button type="button" class="advdw-icon-button advdw-icon-button-text advdw-check-updates" title="<?php esc_attr_e( 'Check for updates now (nothing is installed)', 'advanced-dashboard-widgets' ); ?>">
+							<button type="button" class="advdw-icon-button advdw-icon-button-text advdw-check-updates" title="<?php esc_attr_e( 'Check for updates now (nothing is installed)', 'telltale-widgets' ); ?>">
 								<span class="dashicons dashicons-image-rotate" aria-hidden="true"></span>
-								<span><?php esc_html_e( 'Check now', 'advanced-dashboard-widgets' ); ?></span>
+								<span><?php esc_html_e( 'Check now', 'telltale-widgets' ); ?></span>
 							</button>
 						</span>
 					</div>
@@ -649,7 +649,7 @@ class ADVDW_Dashboard {
 							<span>
 								<?php
 								/* translators: %s: count */
-								printf( esc_html__( 'Update all (%s)', 'advanced-dashboard-widgets' ), '<span data-stat="updates-total">' . esc_html( number_format_i18n( $total ) ) . '</span>' );
+								printf( esc_html__( 'Update all (%s)', 'telltale-widgets' ), '<span data-stat="updates-total">' . esc_html( number_format_i18n( $total ) ) . '</span>' );
 								?>
 							</span>
 						</button>
@@ -659,33 +659,33 @@ class ADVDW_Dashboard {
 				<div class="advdw-fact <?php echo $public ? '' : ( 'production' === $core['environment'] ? 'is-critical' : 'is-warning' ); ?>">
 					<span class="dashicons <?php echo $public ? 'dashicons-visibility' : 'dashicons-hidden'; ?>" aria-hidden="true"></span>
 					<div>
-						<span class="advdw-card-label"><?php esc_html_e( 'Search engines', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-card-label"><?php esc_html_e( 'Search engines', 'telltale-widgets' ); ?></span>
 						<?php if ( $public ) : ?>
-							<span><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'Visible', 'advanced-dashboard-widgets' ); ?></span>
+							<span><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'Visible', 'telltale-widgets' ); ?></span>
 						<?php else : ?>
-							<span><?php echo wp_kses( self::status_icon( 'production' === $core['environment'] ? 'critical' : 'recommended' ), self::allowed_html() ); ?><?php esc_html_e( 'Hidden from search engines', 'advanced-dashboard-widgets' ); ?></span>
+							<span><?php echo wp_kses( self::status_icon( 'production' === $core['environment'] ? 'critical' : 'recommended' ), self::allowed_html() ); ?><?php esc_html_e( 'Hidden from search engines', 'telltale-widgets' ); ?></span>
 						<?php endif; ?>
 					</div>
 					<?php if ( current_user_can( 'manage_options' ) ) : ?>
-						<a class="advdw-fact-link" href="<?php echo esc_url( admin_url( 'options-reading.php' ) ); ?>"><?php esc_html_e( 'Change', 'advanced-dashboard-widgets' ); ?></a>
+						<a class="advdw-fact-link" href="<?php echo esc_url( admin_url( 'options-reading.php' ) ); ?>"><?php esc_html_e( 'Change', 'telltale-widgets' ); ?></a>
 					<?php endif; ?>
 				</div>
 				<div class="advdw-fact">
 					<span class="dashicons dashicons-email-alt" aria-hidden="true"></span>
 					<div>
-						<span class="advdw-card-label"><?php esc_html_e( 'Admin email', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-card-label"><?php esc_html_e( 'Admin email', 'telltale-widgets' ); ?></span>
 						<a href="mailto:<?php echo esc_attr( $core['admin_email'] ); ?>"><?php echo esc_html( $core['admin_email'] ); ?></a>
 						<?php if ( $new_mail && $new_mail !== $core['admin_email'] ) : ?>
 							<span class="advdw-item-meta">
 								<?php
 								/* translators: %s: email */
-								printf( esc_html__( 'Change to %s awaiting confirmation', 'advanced-dashboard-widgets' ), esc_html( $new_mail ) );
+								printf( esc_html__( 'Change to %s awaiting confirmation', 'telltale-widgets' ), esc_html( $new_mail ) );
 								?>
 							</span>
 						<?php endif; ?>
 					</div>
 					<?php if ( current_user_can( 'manage_options' ) ) : ?>
-						<a class="advdw-fact-link" href="<?php echo esc_url( admin_url( 'options-general.php#new_admin_email' ) ); ?>"><?php esc_html_e( 'Change', 'advanced-dashboard-widgets' ); ?></a>
+						<a class="advdw-fact-link" href="<?php echo esc_url( admin_url( 'options-general.php#new_admin_email' ) ); ?>"><?php esc_html_e( 'Change', 'telltale-widgets' ); ?></a>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -713,22 +713,22 @@ class ADVDW_Dashboard {
 			$status = 'critical';
 			$text   = $failures
 				/* translators: %s: count */
-				? sprintf( _n( '%s failed email in the last 7 days', '%s failed emails in the last 7 days', count( $failures ), 'advanced-dashboard-widgets' ), number_format_i18n( count( $failures ) ) )
+				? sprintf( _n( '%s failed email in the last 7 days', '%s failed emails in the last 7 days', count( $failures ), 'telltale-widgets' ), number_format_i18n( count( $failures ) ) )
 				/* translators: %s: plugin name */
-				: sprintf( __( '%s is reporting errors', 'advanced-dashboard-widgets' ), $mail['primary']['name'] );
+				: sprintf( __( '%s is reporting errors', 'telltale-widgets' ), $mail['primary']['name'] );
 		} elseif ( ! $mail['primary'] ) {
 			$status = 'recommended';
-			$text   = __( 'No SMTP plugin — using PHP mail()', 'advanced-dashboard-widgets' );
+			$text   = __( 'No SMTP plugin — using PHP mail()', 'telltale-widgets' );
 		} else {
 			$status = 'good';
-			$text   = __( 'No failed emails in the last 7 days', 'advanced-dashboard-widgets' );
+			$text   = __( 'No failed emails in the last 7 days', 'telltale-widgets' );
 		}
 		$cards[] = array(
 			'widget' => 'advdw_email',
 			'url'    => $mail['config']['settings_url'] ?? '',
 			'icon'   => 'dashicons-email-alt',
-			'label'  => __( 'Email delivery', 'advanced-dashboard-widgets' ),
-			'value'  => $mail['primary'] ? $mail['primary']['name'] : __( 'PHP mail()', 'advanced-dashboard-widgets' ),
+			'label'  => __( 'Email delivery', 'telltale-widgets' ),
+			'value'  => $mail['primary'] ? $mail['primary']['name'] : __( 'PHP mail()', 'telltale-widgets' ),
 			'text'   => $text,
 			'status' => $status,
 		);
@@ -740,34 +740,34 @@ class ADVDW_Dashboard {
 		$review   = $sh ? $sh['counts']['recommended'] : 0;
 		$passed   = $sh ? $sh['counts']['good'] : 0;
 		if ( ! $sh ) {
-			$value  = __( 'Not checked yet', 'advanced-dashboard-widgets' );
+			$value  = __( 'Not checked yet', 'telltale-widgets' );
 			$status = 'info';
 		} elseif ( $critical ) {
 			/* translators: %s: count */
-			$value  = sprintf( _n( '%s critical issue', '%s critical issues', $critical, 'advanced-dashboard-widgets' ), number_format_i18n( $critical ) );
+			$value  = sprintf( _n( '%s critical issue', '%s critical issues', $critical, 'telltale-widgets' ), number_format_i18n( $critical ) );
 			$status = 'critical';
 		} elseif ( $review ) {
 			/* translators: %s: count */
-			$value  = sprintf( _n( '%s to review', '%s to review', $review, 'advanced-dashboard-widgets' ), number_format_i18n( $review ) );
+			$value  = sprintf( _n( '%s to review', '%s to review', $review, 'telltale-widgets' ), number_format_i18n( $review ) );
 			$status = 'recommended';
 		} else {
-			$value  = __( 'All good', 'advanced-dashboard-widgets' );
+			$value  = __( 'All good', 'telltale-widgets' );
 			$status = 'good';
 		}
 		$cards[] = array(
 			'widget' => 'advdw_health',
 			'url'    => admin_url( 'site-health.php' ),
 			'icon'   => 'dashicons-heart',
-			'label'  => __( 'Health checks', 'advanced-dashboard-widgets' ),
+			'label'  => __( 'Health checks', 'telltale-widgets' ),
 			'value'  => $value,
 			'text'   => $sh
 				? sprintf(
 					/* translators: 1: passed count, 2: recommended count */
-					__( '%1$s passed · %2$s recommended', 'advanced-dashboard-widgets' ),
+					__( '%1$s passed · %2$s recommended', 'telltale-widgets' ),
 					number_format_i18n( $passed ),
 					number_format_i18n( $review )
 				)
-				: __( 'Site Health tests run in the Health widget', 'advanced-dashboard-widgets' ),
+				: __( 'Site Health tests run in the Health widget', 'telltale-widgets' ),
 			'status' => $status,
 		);
 
@@ -776,18 +776,18 @@ class ADVDW_Dashboard {
 		$summary = ADVDW_Error_Log::info() ? ADVDW_Error_Log::summary() : null;
 		$mode    = $debug['WP_DEBUG']
 			/* translators: %s: environment type */
-			? sprintf( __( 'Debug mode on (%s)', 'advanced-dashboard-widgets' ), $debug['environment'] )
-			: __( 'Debug mode off', 'advanced-dashboard-widgets' );
+			? sprintf( __( 'Debug mode on (%s)', 'telltale-widgets' ), $debug['environment'] )
+			: __( 'Debug mode off', 'telltale-widgets' );
 		if ( ! $summary ) {
-			$value  = __( 'No error log', 'advanced-dashboard-widgets' );
+			$value  = __( 'No error log', 'telltale-widgets' );
 			$status = $debug['WP_DEBUG'] && 'production' === $debug['environment'] ? 'recommended' : 'good';
 		} else {
 			/* translators: %s: count */
-			$value  = sprintf( _n( '%s error in 24h', '%s errors in 24h', $summary['day'], 'advanced-dashboard-widgets' ), number_format_i18n( $summary['day'] ) );
+			$value  = sprintf( _n( '%s error in 24h', '%s errors in 24h', $summary['day'], 'telltale-widgets' ), number_format_i18n( $summary['day'] ) );
 			$status = $summary['counts']['fatal'] ? 'critical' : ( $summary['day'] ? 'recommended' : 'good' );
 			if ( $summary['counts']['fatal'] ) {
 				/* translators: %s: count */
-				$mode = sprintf( _n( '%s fatal error in recent log', '%s fatal errors in recent log', $summary['counts']['fatal'], 'advanced-dashboard-widgets' ), number_format_i18n( $summary['counts']['fatal'] ) ) . ' · ' . $mode;
+				$mode = sprintf( _n( '%s fatal error in recent log', '%s fatal errors in recent log', $summary['counts']['fatal'], 'telltale-widgets' ), number_format_i18n( $summary['counts']['fatal'] ) ) . ' · ' . $mode;
 			}
 		}
 		if ( $debug['WP_DEBUG'] && $debug['WP_DEBUG_DISPLAY'] && 'production' === $debug['environment'] ) {
@@ -797,7 +797,7 @@ class ADVDW_Dashboard {
 			'widget' => 'advdw_debug',
 			'url'    => ADVDW_Error_Log::page_url(),
 			'icon'   => 'dashicons-code-standards',
-			'label'  => __( 'Debugging & error log', 'advanced-dashboard-widgets' ),
+			'label'  => __( 'Debugging & error log', 'telltale-widgets' ),
 			'value'  => $value,
 			'text'   => $mode,
 			'status' => $status,
@@ -824,7 +824,7 @@ class ADVDW_Dashboard {
 					<span class="advdw-item-meta"><?php echo wp_kses( self::status_icon( $card['status'] ) . esc_html( $card['text'] ), self::allowed_html() ); ?></span>
 				</div>
 				<div class="advdw-item-actions">
-					<a class="button button-small advdw-jump" href="<?php echo esc_url( $card['url'] ? $card['url'] : admin_url() ); ?>" data-widget="<?php echo esc_attr( $card['widget'] ); ?>"><?php esc_html_e( 'View details', 'advanced-dashboard-widgets' ); ?></a>
+					<a class="button button-small advdw-jump" href="<?php echo esc_url( $card['url'] ? $card['url'] : admin_url() ); ?>" data-widget="<?php echo esc_attr( $card['widget'] ); ?>"><?php esc_html_e( 'View details', 'telltale-widgets' ); ?></a>
 				</div>
 			</div>
 			<?php
@@ -841,10 +841,10 @@ class ADVDW_Dashboard {
 		<div class="advdw-widget advdw-plugins" data-list="plugin">
 			<div class="advdw-stats advdw-stats-compact">
 				<?php
-				self::stat( __( 'Installed', 'advanced-dashboard-widgets' ), $data['total'], '', '', 'plugins-total' );
-				self::stat( __( 'Active', 'advanced-dashboard-widgets' ), $data['active'], '', 'good', 'plugins-active' );
-				self::stat( __( 'Inactive', 'advanced-dashboard-widgets' ), $data['inactive'], '', $data['inactive'] ? 'recommended' : '', 'plugins-inactive' );
-				self::stat( __( 'Updates', 'advanced-dashboard-widgets' ), $data['updates'], '', $data['updates'] ? 'update' : 'good', 'plugins-updates' );
+				self::stat( __( 'Installed', 'telltale-widgets' ), $data['total'], '', '', 'plugins-total' );
+				self::stat( __( 'Active', 'telltale-widgets' ), $data['active'], '', 'good', 'plugins-active' );
+				self::stat( __( 'Inactive', 'telltale-widgets' ), $data['inactive'], '', $data['inactive'] ? 'recommended' : '', 'plugins-inactive' );
+				self::stat( __( 'Updates', 'telltale-widgets' ), $data['updates'], '', $data['updates'] ? 'update' : 'good', 'plugins-updates' );
 				?>
 			</div>
 
@@ -854,7 +854,7 @@ class ADVDW_Dashboard {
 						<span class="dashicons dashicons-update" aria-hidden="true"></span>
 						<?php
 						/* translators: %s: count */
-						printf( esc_html( _n( 'Update %s plugin', 'Update %s plugins', $data['updates'], 'advanced-dashboard-widgets' ) ), '<span data-stat="plugins-updates">' . esc_html( number_format_i18n( $data['updates'] ) ) . '</span>' );
+						printf( esc_html( _n( 'Update %s plugin', 'Update %s plugins', $data['updates'], 'telltale-widgets' ) ), '<span data-stat="plugins-updates">' . esc_html( number_format_i18n( $data['updates'] ) ) . '</span>' );
 						?>
 					</button>
 				</p>
@@ -862,15 +862,15 @@ class ADVDW_Dashboard {
 
 			<details class="advdw-accordion" data-advdw-key="plugins">
 				<summary>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Installed plugins', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Installed plugins', 'telltale-widgets' ); ?></span>
 					<span class="advdw-count" data-stat="plugins-total"><?php echo esc_html( number_format_i18n( $data['total'] ) ); ?></span>
 					<?php echo wp_kses( self::update_pill( $data['updates'], 'plugins-updates' ), self::allowed_html() ); ?>
 				</summary>
 				<div class="advdw-accordion-body">
 					<?php if ( $data['total'] > 6 ) : ?>
 						<p class="advdw-filter-wrap">
-							<label class="screen-reader-text" for="advdw-filter-plugins"><?php esc_html_e( 'Filter plugins', 'advanced-dashboard-widgets' ); ?></label>
-							<input type="search" id="advdw-filter-plugins" class="advdw-filter" placeholder="<?php esc_attr_e( 'Filter plugins…', 'advanced-dashboard-widgets' ); ?>">
+							<label class="screen-reader-text" for="advdw-filter-plugins"><?php esc_html_e( 'Filter plugins', 'telltale-widgets' ); ?></label>
+							<input type="search" id="advdw-filter-plugins" class="advdw-filter" placeholder="<?php esc_attr_e( 'Filter plugins…', 'telltale-widgets' ); ?>">
 						</p>
 					<?php endif; ?>
 					<ul class="advdw-items">
@@ -886,7 +886,7 @@ class ADVDW_Dashboard {
 			<?php if ( $data['mu'] || $data['dropins'] ) : ?>
 				<details class="advdw-accordion" data-advdw-key="mu-plugins">
 					<summary>
-						<span class="advdw-accordion-title"><?php esc_html_e( 'Must-use plugins & drop-ins', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-accordion-title"><?php esc_html_e( 'Must-use plugins & drop-ins', 'telltale-widgets' ); ?></span>
 						<span class="advdw-count"><?php echo esc_html( number_format_i18n( count( $data['mu'] ) + count( $data['dropins'] ) ) ); ?></span>
 					</summary>
 					<div class="advdw-accordion-body">
@@ -898,7 +898,7 @@ class ADVDW_Dashboard {
 										<?php if ( $mu['Version'] ) : ?>
 											<span class="advdw-item-version"><?php echo esc_html( $mu['Version'] ); ?></span>
 										<?php endif; ?>
-										<?php echo wp_kses( self::badge( __( 'Must-use', 'advanced-dashboard-widgets' ), 'advdw-badge-info' ), self::allowed_html() ); ?>
+										<?php echo wp_kses( self::badge( __( 'Must-use', 'telltale-widgets' ), 'advdw-badge-info' ), self::allowed_html() ); ?>
 									</div>
 								</li>
 							<?php endforeach; ?>
@@ -909,7 +909,7 @@ class ADVDW_Dashboard {
 										<?php if ( $dropin['Name'] ) : ?>
 											<span class="advdw-item-meta"><?php echo esc_html( $dropin['Name'] ); ?></span>
 										<?php endif; ?>
-										<?php echo wp_kses( self::badge( __( 'Drop-in', 'advanced-dashboard-widgets' ), 'advdw-badge-info' ), self::allowed_html() ); ?>
+										<?php echo wp_kses( self::badge( __( 'Drop-in', 'telltale-widgets' ), 'advdw-badge-info' ), self::allowed_html() ); ?>
 									</div>
 								</li>
 							<?php endforeach; ?>
@@ -919,9 +919,9 @@ class ADVDW_Dashboard {
 			<?php endif; ?>
 
 			<p class="advdw-footer-links">
-				<a href="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>"><?php esc_html_e( 'Manage plugins', 'advanced-dashboard-widgets' ); ?></a>
+				<a href="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>"><?php esc_html_e( 'Manage plugins', 'telltale-widgets' ); ?></a>
 				<?php if ( current_user_can( 'install_plugins' ) ) : ?>
-					| <a href="<?php echo esc_url( self_admin_url( 'plugin-install.php' ) ); ?>"><?php esc_html_e( 'Add new', 'advanced-dashboard-widgets' ); ?></a>
+					| <a href="<?php echo esc_url( self_admin_url( 'plugin-install.php' ) ); ?>"><?php esc_html_e( 'Add new', 'telltale-widgets' ); ?></a>
 				<?php endif; ?>
 			</p>
 		</div>
@@ -946,19 +946,19 @@ class ADVDW_Dashboard {
 				<span class="advdw-item-name" title="<?php echo esc_attr( $plugin['description'] ); ?>"><?php echo esc_html( $plugin['name'] ); ?></span>
 				<span class="advdw-item-version"><?php echo esc_html( $plugin['version'] ); ?></span>
 				<span class="advdw-badge advdw-state-badge <?php echo $plugin['active'] ? 'advdw-badge-good' : ''; ?>">
-					<?php $plugin['active'] ? esc_html_e( 'Active', 'advanced-dashboard-widgets' ) : esc_html_e( 'Inactive', 'advanced-dashboard-widgets' ); ?>
+					<?php $plugin['active'] ? esc_html_e( 'Active', 'telltale-widgets' ) : esc_html_e( 'Inactive', 'telltale-widgets' ); ?>
 				</span>
 				<?php
 				if ( $plugin['network'] ) {
-					echo wp_kses( self::badge( __( 'Network active', 'advanced-dashboard-widgets' ), 'advdw-badge-info' ), self::allowed_html() );
+					echo wp_kses( self::badge( __( 'Network active', 'telltale-widgets' ), 'advdw-badge-info' ), self::allowed_html() );
 				}
 				?>
-				<span class="advdw-badge advdw-badge-info advdw-auto-badge" <?php echo $plugin['auto_update'] ? '' : 'hidden'; ?>><?php esc_html_e( 'Auto-updates on', 'advanced-dashboard-widgets' ); ?></span>
+				<span class="advdw-badge advdw-badge-info advdw-auto-badge" <?php echo $plugin['auto_update'] ? '' : 'hidden'; ?>><?php esc_html_e( 'Auto-updates on', 'telltale-widgets' ); ?></span>
 				<?php if ( $plugin['author'] ) : ?>
 					<span class="advdw-item-meta">
 						<?php
 						/* translators: %s: author */
-						printf( esc_html__( 'by %s', 'advanced-dashboard-widgets' ), esc_html( $plugin['author'] ) );
+						printf( esc_html__( 'by %s', 'telltale-widgets' ), esc_html( $plugin['author'] ) );
 						?>
 					</span>
 				<?php endif; ?>
@@ -967,15 +967,15 @@ class ADVDW_Dashboard {
 						<?php echo wp_kses( self::status_icon( 'update' ), self::allowed_html() ); ?>
 						<?php
 						/* translators: %s: version */
-						printf( esc_html__( 'Version %s available', 'advanced-dashboard-widgets' ), esc_html( $update['version'] ) );
+						printf( esc_html__( 'Version %s available', 'telltale-widgets' ), esc_html( $update['version'] ) );
 						echo wp_kses( self::info_button( 'plugin', $plugin['slug'], $plugin['name'], $plugin['version'], $update['version'] ), self::allowed_html() );
 						if ( ! $update['compatible'] ) {
-							echo ' <span class="advdw-text-error">' . esc_html__( 'Not compatible with your PHP/WordPress version', 'advanced-dashboard-widgets' ) . '</span>';
+							echo ' <span class="advdw-text-error">' . esc_html__( 'Not compatible with your PHP/WordPress version', 'telltale-widgets' ) . '</span>';
 						} elseif ( $update['tested'] && ! is_wp_version_compatible( $update['tested'] ) ) {
 							// Tested-up-to is lower than the installed WP version.
 							echo ' <span class="advdw-item-meta">' . esc_html(
 								/* translators: %s: WP version */
-								sprintf( __( 'Tested up to WP %s', 'advanced-dashboard-widgets' ), $update['tested'] )
+								sprintf( __( 'Tested up to WP %s', 'telltale-widgets' ), $update['tested'] )
 							) . '</span>';
 						}
 						?>
@@ -989,12 +989,12 @@ class ADVDW_Dashboard {
 			<div class="advdw-item-actions">
 				<?php if ( $update && current_user_can( 'update_plugins' ) ) : ?>
 					<?php if ( ! $update['has_package'] ) : ?>
-						<span class="advdw-item-meta" title="<?php esc_attr_e( 'The update package is unavailable — a licence may be required.', 'advanced-dashboard-widgets' ); ?>"><?php esc_html_e( 'Update unavailable', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-item-meta" title="<?php esc_attr_e( 'The update package is unavailable — a licence may be required.', 'telltale-widgets' ); ?>"><?php esc_html_e( 'Update unavailable', 'telltale-widgets' ); ?></span>
 					<?php else : ?>
 						<button type="button" class="button button-primary button-small advdw-do-update" data-to="<?php echo esc_attr( $update['version'] ); ?>" <?php disabled( ! $update['compatible'] ); ?>>
 							<?php
 							/* translators: %s: version */
-							printf( esc_html__( 'Update to %s', 'advanced-dashboard-widgets' ), esc_html( $update['version'] ) );
+							printf( esc_html__( 'Update to %s', 'telltale-widgets' ), esc_html( $update['version'] ) );
 							?>
 						</button>
 					<?php endif; ?>
@@ -1002,18 +1002,18 @@ class ADVDW_Dashboard {
 				<span class="visible row-actions">
 					<?php if ( current_user_can( 'activate_plugins' ) && ! $plugin['network'] ) : ?>
 						<button type="button" class="button-link advdw-do-toggle" data-state="<?php echo $plugin['active'] ? 'deactivate' : 'activate'; ?>">
-							<?php $plugin['active'] ? esc_html_e( 'Deactivate', 'advanced-dashboard-widgets' ) : esc_html_e( 'Activate', 'advanced-dashboard-widgets' ); ?>
+							<?php $plugin['active'] ? esc_html_e( 'Deactivate', 'telltale-widgets' ) : esc_html_e( 'Activate', 'telltale-widgets' ); ?>
 						</button>
 					<?php endif; ?>
 					<?php if ( $auto_enabled && current_user_can( 'update_plugins' ) ) : ?>
 						<span class="advdw-sep">|</span>
 						<button type="button" class="button-link advdw-do-auto" data-state="<?php echo $plugin['auto_update'] ? 'disable' : 'enable'; ?>">
-							<?php $plugin['auto_update'] ? esc_html_e( 'Disable auto-updates', 'advanced-dashboard-widgets' ) : esc_html_e( 'Enable auto-updates', 'advanced-dashboard-widgets' ); ?>
+							<?php $plugin['auto_update'] ? esc_html_e( 'Disable auto-updates', 'telltale-widgets' ) : esc_html_e( 'Enable auto-updates', 'telltale-widgets' ); ?>
 						</button>
 					<?php endif; ?>
 					<?php if ( current_user_can( 'delete_plugins' ) && ! $plugin['network'] ) : ?>
 						<span class="advdw-sep">|</span>
-						<button type="button" class="button-link button-link-delete advdw-do-delete"><?php esc_html_e( 'Delete', 'advanced-dashboard-widgets' ); ?></button>
+						<button type="button" class="button-link button-link-delete advdw-do-delete"><?php esc_html_e( 'Delete', 'telltale-widgets' ); ?></button>
 					<?php endif; ?>
 				</span>
 			</div>
@@ -1036,7 +1036,7 @@ class ADVDW_Dashboard {
 						<span class="dashicons dashicons-update" aria-hidden="true"></span>
 						<?php
 						/* translators: %s: count */
-						printf( esc_html( _n( 'Update %s theme', 'Update %s themes', $data['updates'], 'advanced-dashboard-widgets' ) ), '<span data-stat="themes-updates">' . esc_html( number_format_i18n( $data['updates'] ) ) . '</span>' );
+						printf( esc_html( _n( 'Update %s theme', 'Update %s themes', $data['updates'], 'telltale-widgets' ) ), '<span data-stat="themes-updates">' . esc_html( number_format_i18n( $data['updates'] ) ) . '</span>' );
 						?>
 					</button>
 				</p>
@@ -1051,7 +1051,7 @@ class ADVDW_Dashboard {
 			<?php if ( $data['others'] ) : ?>
 				<details class="advdw-accordion" data-advdw-key="themes">
 					<summary>
-						<span class="advdw-accordion-title"><?php esc_html_e( 'Other installed themes', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-accordion-title"><?php esc_html_e( 'Other installed themes', 'telltale-widgets' ); ?></span>
 						<span class="advdw-count" data-stat="themes-others"><?php echo esc_html( number_format_i18n( count( $data['others'] ) ) ); ?></span>
 						<?php echo wp_kses( self::update_pill( count( array_filter( wp_list_pluck( $data['others'], 'update' ) ) ), 'themes-others-updates' ), self::allowed_html() ); ?>
 					</summary>
@@ -1068,10 +1068,10 @@ class ADVDW_Dashboard {
 			<?php endif; ?>
 
 			<p class="advdw-footer-links">
-				<a href="<?php echo esc_url( admin_url( 'themes.php' ) ); ?>"><?php esc_html_e( 'Manage themes', 'advanced-dashboard-widgets' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( 'themes.php' ) ); ?>"><?php esc_html_e( 'Manage themes', 'telltale-widgets' ); ?></a>
 				<?php if ( $active && current_user_can( 'edit_theme_options' ) ) : ?>
 					| <a href="<?php echo esc_url( $active['block'] ? admin_url( 'site-editor.php' ) : admin_url( 'customize.php' ) ); ?>">
-						<?php $active['block'] ? esc_html_e( 'Open Site Editor', 'advanced-dashboard-widgets' ) : esc_html_e( 'Customize', 'advanced-dashboard-widgets' ); ?>
+						<?php $active['block'] ? esc_html_e( 'Open Site Editor', 'telltale-widgets' ) : esc_html_e( 'Customize', 'telltale-widgets' ); ?>
 					</a>
 				<?php endif; ?>
 			</p>
@@ -1102,24 +1102,24 @@ class ADVDW_Dashboard {
 				<span class="advdw-item-version"><?php echo esc_html( $theme['version'] ); ?></span>
 				<?php
 				if ( $theme['active'] ) {
-					echo wp_kses( self::badge( __( 'Active theme', 'advanced-dashboard-widgets' ), 'advdw-badge-good' ), self::allowed_html() );
+					echo wp_kses( self::badge( __( 'Active theme', 'telltale-widgets' ), 'advdw-badge-good' ), self::allowed_html() );
 				}
 				if ( $theme['is_parent'] ) {
-					echo wp_kses( self::badge( __( 'Parent of active theme', 'advanced-dashboard-widgets' ), 'advdw-badge-info' ), self::allowed_html() );
+					echo wp_kses( self::badge( __( 'Parent of active theme', 'telltale-widgets' ), 'advdw-badge-info' ), self::allowed_html() );
 				}
-				echo wp_kses( self::badge( $theme['block'] ? __( 'Block theme', 'advanced-dashboard-widgets' ) : __( 'Classic theme', 'advanced-dashboard-widgets' ) ), self::allowed_html() );
+				echo wp_kses( self::badge( $theme['block'] ? __( 'Block theme', 'telltale-widgets' ) : __( 'Classic theme', 'telltale-widgets' ) ), self::allowed_html() );
 				?>
-				<span class="advdw-badge advdw-badge-info advdw-auto-badge" <?php echo $theme['auto_update'] ? '' : 'hidden'; ?>><?php esc_html_e( 'Auto-updates on', 'advanced-dashboard-widgets' ); ?></span>
+				<span class="advdw-badge advdw-badge-info advdw-auto-badge" <?php echo $theme['auto_update'] ? '' : 'hidden'; ?>><?php esc_html_e( 'Auto-updates on', 'telltale-widgets' ); ?></span>
 				<span class="advdw-item-meta">
 					<?php
 					if ( $theme['author'] ) {
 						/* translators: %s: author */
-						printf( esc_html__( 'by %s', 'advanced-dashboard-widgets' ), esc_html( $theme['author'] ) );
+						printf( esc_html__( 'by %s', 'telltale-widgets' ), esc_html( $theme['author'] ) );
 					}
 					if ( $theme['parent'] ) {
 						echo ' · ';
 						/* translators: %s: parent theme */
-						printf( esc_html__( 'child of %s', 'advanced-dashboard-widgets' ), esc_html( $theme['parent'] ) );
+						printf( esc_html__( 'child of %s', 'telltale-widgets' ), esc_html( $theme['parent'] ) );
 					}
 					?>
 				</span>
@@ -1128,10 +1128,10 @@ class ADVDW_Dashboard {
 						<?php echo wp_kses( self::status_icon( 'update' ), self::allowed_html() ); ?>
 						<?php
 						/* translators: %s: version */
-						printf( esc_html__( 'Version %s available', 'advanced-dashboard-widgets' ), esc_html( $update['version'] ) );
+						printf( esc_html__( 'Version %s available', 'telltale-widgets' ), esc_html( $update['version'] ) );
 						echo wp_kses( self::info_button( 'theme', $theme['stylesheet'], $theme['name'], $theme['version'], $update['version'] ), self::allowed_html() );
 						if ( ! $update['compatible'] ) {
-							echo ' <span class="advdw-text-error">' . esc_html__( 'Not compatible with your PHP/WordPress version', 'advanced-dashboard-widgets' ) . '</span>';
+							echo ' <span class="advdw-text-error">' . esc_html__( 'Not compatible with your PHP/WordPress version', 'telltale-widgets' ) . '</span>';
 						}
 						?>
 					</span>
@@ -1141,12 +1141,12 @@ class ADVDW_Dashboard {
 			<div class="advdw-item-actions">
 				<?php if ( $update && current_user_can( 'update_themes' ) ) : ?>
 					<?php if ( ! $update['has_package'] ) : ?>
-						<span class="advdw-item-meta"><?php esc_html_e( 'Update unavailable', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-item-meta"><?php esc_html_e( 'Update unavailable', 'telltale-widgets' ); ?></span>
 					<?php else : ?>
 						<button type="button" class="button button-primary button-small advdw-do-update" data-to="<?php echo esc_attr( $update['version'] ); ?>" <?php disabled( ! $update['compatible'] ); ?>>
 							<?php
 							/* translators: %s: version */
-							printf( esc_html__( 'Update to %s', 'advanced-dashboard-widgets' ), esc_html( $update['version'] ) );
+							printf( esc_html__( 'Update to %s', 'telltale-widgets' ), esc_html( $update['version'] ) );
 							?>
 						</button>
 					<?php endif; ?>
@@ -1155,10 +1155,10 @@ class ADVDW_Dashboard {
 					<?php
 					$links = array();
 					if ( ! $theme['active'] && current_user_can( 'switch_themes' ) ) {
-						$links[] = '<button type="button" class="button-link advdw-do-activate-theme">' . esc_html__( 'Activate', 'advanced-dashboard-widgets' ) . '</button>';
+						$links[] = '<button type="button" class="button-link advdw-do-activate-theme">' . esc_html__( 'Activate', 'telltale-widgets' ) . '</button>';
 					}
 					if ( ! $theme['active'] && ! $theme['is_parent'] && current_user_can( 'delete_themes' ) ) {
-						$links[] = '<button type="button" class="button-link button-link-delete advdw-do-delete">' . esc_html__( 'Delete', 'advanced-dashboard-widgets' ) . '</button>';
+						$links[] = '<button type="button" class="button-link button-link-delete advdw-do-delete">' . esc_html__( 'Delete', 'telltale-widgets' ) . '</button>';
 					}
 					echo wp_kses( implode( ' <span class="advdw-sep">|</span> ', $links ), self::allowed_html() );
 					?>
@@ -1182,7 +1182,7 @@ class ADVDW_Dashboard {
 	public static function php_state() {
 		$server     = ADVDW_Data::server();
 		$php_status = $server['php_secure'] ? ( $server['php_recommended'] && version_compare( $server['php'], $server['php_recommended'], '<' ) ? 'recommended' : 'good' ) : 'critical';
-		$summary    = 'good' === $php_status ? '' : __( 'Update recommended', 'advanced-dashboard-widgets' );
+		$summary    = 'good' === $php_status ? '' : __( 'Update recommended', 'telltale-widgets' );
 		$php_notes  = array();
 
 		// Patch releases and end-of-life dates for this branch, from php.net (opt-in).
@@ -1191,23 +1191,23 @@ class ADVDW_Dashboard {
 			if ( 'eol' === $php_rel['state'] ) {
 				$php_status  = 'critical';
 				/* translators: %s: PHP branch, e.g. 8.1 */
-				$php_notes[] = sprintf( __( 'PHP %s no longer receives security fixes.', 'advanced-dashboard-widgets' ), $php_rel['branch'] );
-				$summary     = __( 'No longer supported', 'advanced-dashboard-widgets' );
+				$php_notes[] = sprintf( __( 'PHP %s no longer receives security fixes.', 'telltale-widgets' ), $php_rel['branch'] );
+				$summary     = __( 'No longer supported', 'telltale-widgets' );
 			} elseif ( version_compare( $server['php'], $php_rel['latest'], '<' ) ) {
 				$php_status  = 'critical' === $php_status ? 'critical' : 'recommended';
 				/* translators: %s: version */
-				$php_notes[] = sprintf( __( '%s is available for this branch.', 'advanced-dashboard-widgets' ), $php_rel['latest'] );
+				$php_notes[] = sprintf( __( '%s is available for this branch.', 'telltale-widgets' ), $php_rel['latest'] );
 				/* translators: %s: version */
-				$summary = sprintf( __( '%s available', 'advanced-dashboard-widgets' ), $php_rel['latest'] );
+				$summary = sprintf( __( '%s available', 'telltale-widgets' ), $php_rel['latest'] );
 			}
 			if ( 'security' === $php_rel['state'] && $php_rel['security_end'] ) {
 				/* translators: %s: date */
-				$php_notes[] = sprintf( __( 'Security fixes only, until %s.', 'advanced-dashboard-widgets' ), date_i18n( get_option( 'date_format' ), $php_rel['security_end'] ) );
+				$php_notes[] = sprintf( __( 'Security fixes only, until %s.', 'telltale-widgets' ), date_i18n( get_option( 'date_format' ), $php_rel['security_end'] ) );
 			}
 		}
 
 		if ( ! $summary ) {
-			$summary = $php_rel ? __( 'Latest release', 'advanced-dashboard-widgets' ) : __( 'Supported version', 'advanced-dashboard-widgets' );
+			$summary = $php_rel ? __( 'Latest release', 'telltale-widgets' ) : __( 'Supported version', 'telltale-widgets' );
 		}
 
 		return array(
@@ -1235,35 +1235,35 @@ class ADVDW_Dashboard {
 		if ( ! $php_rel && ! ADVDW_Settings::enabled( 'php_releases' ) && current_user_can( 'manage_options' ) ) {
 			$php_value .= '<br><span class="advdw-item-meta">' . sprintf(
 				/* translators: %s: settings link */
-				esc_html__( 'Patch releases not checked. Turn on %s to compare with the latest version.', 'advanced-dashboard-widgets' ),
-				'<a href="' . esc_url( ADVDW_Settings::url() ) . '">' . esc_html__( 'Latest PHP releases', 'advanced-dashboard-widgets' ) . '</a>'
+				esc_html__( 'Patch releases not checked. Turn on %s to compare with the latest version.', 'telltale-widgets' ),
+				'<a href="' . esc_url( ADVDW_Settings::url() ) . '">' . esc_html__( 'Latest PHP releases', 'telltale-widgets' ) . '</a>'
 			) . '</span>';
 		}
 		if ( 'good' !== $php_status ) {
-			$php_value .= '<br><a href="' . esc_url( $server['php_update_url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Learn about updating PHP', 'advanced-dashboard-widgets' ) . '</a>';
+			$php_value .= '<br><a href="' . esc_url( $server['php_update_url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Learn about updating PHP', 'telltale-widgets' ) . '</a>';
 			if ( $server['php_recommended'] ) {
 				/* translators: %s: version */
-				$php_value .= ' <span class="advdw-item-meta">' . esc_html( sprintf( __( '(%s+ recommended)', 'advanced-dashboard-widgets' ), $server['php_recommended'] ) ) . '</span>';
+				$php_value .= ' <span class="advdw-item-meta">' . esc_html( sprintf( __( '(%s+ recommended)', 'telltale-widgets' ), $server['php_recommended'] ) ) . '</span>';
 			}
 		}
 
-		$software   = $server['software'] ? strtok( $server['software'], ' ' ) : __( 'Unknown server', 'advanced-dashboard-widgets' );
+		$software   = $server['software'] ? strtok( $server['software'], ' ' ) : __( 'Unknown server', 'telltale-widgets' );
 		$os_short   = function_exists( 'php_uname' ) ? php_uname( 's' ) : PHP_OS;
 		$disk_used  = null !== $server['disk_free'] && $server['disk_total'] ? 1 - $server['disk_free'] / $server['disk_total'] : null;
-		$server_sum = $software . ' · ' . $os_short . ( null !== $disk_used ? ' · ' . sprintf( /* translators: %s: percent */ __( 'disk %s%% used', 'advanced-dashboard-widgets' ), round( $disk_used * 100 ) ) : '' );
-		$php_sum    = $server['php'] . ' · ' . $server['memory_limit'] . ( $server['missing_ext'] ? ' · ' . sprintf( /* translators: %d: count */ _n( '%d missing extension', '%d missing extensions', count( $server['missing_ext'] ), 'advanced-dashboard-widgets' ), count( $server['missing_ext'] ) ) : '' );
-		$db_sum     = $db['type'] . ' ' . $db['version'] . ( null !== $db['size'] ? ' · ' . size_format( $db['size'], 1 ) : '' ) . ' · ' . sprintf( /* translators: %s: count */ _n( '%s table', '%s tables', $db['tables'], 'advanced-dashboard-widgets' ), number_format_i18n( $db['tables'] ) );
+		$server_sum = $software . ' · ' . $os_short . ( null !== $disk_used ? ' · ' . sprintf( /* translators: %s: percent */ __( 'disk %s%% used', 'telltale-widgets' ), round( $disk_used * 100 ) ) : '' );
+		$php_sum    = $server['php'] . ' · ' . $server['memory_limit'] . ( $server['missing_ext'] ? ' · ' . sprintf( /* translators: %d: count */ _n( '%d missing extension', '%d missing extensions', count( $server['missing_ext'] ), 'telltale-widgets' ), count( $server['missing_ext'] ) ) : '' );
+		$db_sum     = $db['type'] . ' ' . $db['version'] . ( null !== $db['size'] ? ' · ' . size_format( $db['size'], 1 ) : '' ) . ' · ' . sprintf( /* translators: %s: count */ _n( '%s table', '%s tables', $db['tables'], 'telltale-widgets' ), number_format_i18n( $db['tables'] ) );
 		?>
 		<div class="advdw-widget advdw-server">
 			<details class="advdw-accordion" data-advdw-key="srv-hosting">
 				<summary>
 					<span class="dashicons dashicons-location" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Hosting', 'advanced-dashboard-widgets' ); ?></span>
-					<span class="advdw-accordion-meta" id="advdw-geo-summary"><?php esc_html_e( 'Looking up…', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Hosting', 'telltale-widgets' ); ?></span>
+					<span class="advdw-accordion-meta" id="advdw-geo-summary"><?php esc_html_e( 'Looking up…', 'telltale-widgets' ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
 					<div id="advdw-geo" class="advdw-geo" aria-live="polite">
-						<p class="advdw-pad"><span class="spinner is-active"></span> <?php esc_html_e( 'Looking up hosting location…', 'advanced-dashboard-widgets' ); ?></p>
+						<p class="advdw-pad"><span class="spinner is-active"></span> <?php esc_html_e( 'Looking up hosting location…', 'telltale-widgets' ); ?></p>
 					</div>
 				</div>
 			</details>
@@ -1272,11 +1272,11 @@ class ADVDW_Dashboard {
 				<summary>
 					<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span>
 					<span class="advdw-accordion-title"><?php echo esc_html( $host ); ?></span>
-					<span class="advdw-accordion-meta" id="advdw-domain-summary"><?php esc_html_e( 'Looking up…', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-meta" id="advdw-domain-summary"><?php esc_html_e( 'Looking up…', 'telltale-widgets' ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
 					<div id="advdw-domain" aria-live="polite">
-						<p class="advdw-pad"><span class="spinner is-active"></span> <?php esc_html_e( 'Looking up DNS, registration and SSL details…', 'advanced-dashboard-widgets' ); ?></p>
+						<p class="advdw-pad"><span class="spinner is-active"></span> <?php esc_html_e( 'Looking up DNS, registration and SSL details…', 'telltale-widgets' ); ?></p>
 					</div>
 				</div>
 			</details>
@@ -1284,30 +1284,30 @@ class ADVDW_Dashboard {
 			<details class="advdw-accordion" data-advdw-key="srv-server">
 				<summary>
 					<span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Server', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Server', 'telltale-widgets' ); ?></span>
 					<span class="advdw-accordion-meta"><?php echo esc_html( $server_sum ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
 					<table class="widefat striped advdw-table">
 						<tbody>
 							<?php
-							self::row( __( 'Web server', 'advanced-dashboard-widgets' ), $server['software'] ? $server['software'] : '—' );
-							self::row( __( 'Operating system', 'advanced-dashboard-widgets' ), $server['os'] );
-							self::row( __( 'Hostname', 'advanced-dashboard-widgets' ), $server['hostname'] ? $server['hostname'] : '—' );
-							self::row( __( 'Server IP (local)', 'advanced-dashboard-widgets' ), $server['ip'] ? $server['ip'] : '—' );
+							self::row( __( 'Web server', 'telltale-widgets' ), $server['software'] ? $server['software'] : '—' );
+							self::row( __( 'Operating system', 'telltale-widgets' ), $server['os'] );
+							self::row( __( 'Hostname', 'telltale-widgets' ), $server['hostname'] ? $server['hostname'] : '—' );
+							self::row( __( 'Server IP (local)', 'telltale-widgets' ), $server['ip'] ? $server['ip'] : '—' );
 							if ( null !== $disk_used ) {
 								self::row(
-									__( 'Disk', 'advanced-dashboard-widgets' ),
+									__( 'Disk', 'telltale-widgets' ),
 									sprintf(
 										/* translators: 1: free, 2: total */
-										esc_html__( '%1$s free of %2$s', 'advanced-dashboard-widgets' ),
+										esc_html__( '%1$s free of %2$s', 'telltale-widgets' ),
 										size_format( $server['disk_free'], 1 ),
 										size_format( $server['disk_total'], 1 )
 									) . '<span class="advdw-meter' . ( $disk_used > 0.85 ? ' is-warning' : '' ) . '"><span style="width:' . esc_attr( round( $disk_used * 100 ) ) . '%"></span></span>',
 									true
 								);
 							}
-							self::row( __( 'Timezone', 'advanced-dashboard-widgets' ), $server['timezone'] );
+							self::row( __( 'Timezone', 'telltale-widgets' ), $server['timezone'] );
 							?>
 						</tbody>
 					</table>
@@ -1324,17 +1324,17 @@ class ADVDW_Dashboard {
 					<table class="widefat striped advdw-table">
 						<tbody>
 							<?php
-							self::row( __( 'Version', 'advanced-dashboard-widgets' ), $php_value, true );
-							self::row( __( 'Memory limit', 'advanced-dashboard-widgets' ), $server['memory_limit'] . ( $server['wp_memory_limit'] ? ' · WP ' . $server['wp_memory_limit'] : '' ) . ( $server['wp_max_memory'] ? ' / admin ' . $server['wp_max_memory'] : '' ) );
-							self::row( __( 'Max execution time', 'advanced-dashboard-widgets' ), $server['max_execution'] ? $server['max_execution'] . 's' : __( 'Unlimited', 'advanced-dashboard-widgets' ) );
-							self::row( __( 'Max upload size', 'advanced-dashboard-widgets' ), $server['upload_max'] . ' · post ' . $server['post_max'] );
-							self::row( __( 'Max input vars', 'advanced-dashboard-widgets' ), $server['max_input_vars'] );
-							self::row( 'OPcache', self::status_icon( $server['opcache'] ? 'good' : 'recommended' ) . ( $server['opcache'] ? esc_html__( 'Enabled', 'advanced-dashboard-widgets' ) : esc_html__( 'Disabled', 'advanced-dashboard-widgets' ) ), true );
+							self::row( __( 'Version', 'telltale-widgets' ), $php_value, true );
+							self::row( __( 'Memory limit', 'telltale-widgets' ), $server['memory_limit'] . ( $server['wp_memory_limit'] ? ' · WP ' . $server['wp_memory_limit'] : '' ) . ( $server['wp_max_memory'] ? ' / admin ' . $server['wp_max_memory'] : '' ) );
+							self::row( __( 'Max execution time', 'telltale-widgets' ), $server['max_execution'] ? $server['max_execution'] . 's' : __( 'Unlimited', 'telltale-widgets' ) );
+							self::row( __( 'Max upload size', 'telltale-widgets' ), $server['upload_max'] . ' · post ' . $server['post_max'] );
+							self::row( __( 'Max input vars', 'telltale-widgets' ), $server['max_input_vars'] );
+							self::row( 'OPcache', self::status_icon( $server['opcache'] ? 'good' : 'recommended' ) . ( $server['opcache'] ? esc_html__( 'Enabled', 'telltale-widgets' ) : esc_html__( 'Disabled', 'telltale-widgets' ) ), true );
 							self::row(
-								__( 'Extensions', 'advanced-dashboard-widgets' ),
+								__( 'Extensions', 'telltale-widgets' ),
 								$server['missing_ext']
-									? self::status_icon( 'recommended' ) . esc_html__( 'Missing:', 'advanced-dashboard-widgets' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $server['missing_ext'] ) ) . '</code>'
-									: self::status_icon( 'good' ) . esc_html__( 'All recommended extensions loaded', 'advanced-dashboard-widgets' ),
+									? self::status_icon( 'recommended' ) . esc_html__( 'Missing:', 'telltale-widgets' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $server['missing_ext'] ) ) . '</code>'
+									: self::status_icon( 'good' ) . esc_html__( 'All recommended extensions loaded', 'telltale-widgets' ),
 								true
 							);
 							?>
@@ -1346,27 +1346,27 @@ class ADVDW_Dashboard {
 			<details class="advdw-accordion" data-advdw-key="srv-db">
 				<summary>
 					<span class="dashicons dashicons-database" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Database', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Database', 'telltale-widgets' ); ?></span>
 					<span class="advdw-accordion-meta"><?php echo esc_html( $db_sum ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
 					<table class="widefat striped advdw-table">
 						<tbody>
 							<?php
-							self::row( __( 'Server', 'advanced-dashboard-widgets' ), $db['type'] . ' ' . $db['version'] );
-							self::row( __( 'Name', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $db['name'] ) . '</code>', true );
-							self::row( __( 'Host', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $db['host'] ) . '</code>', true );
-							self::row( __( 'User', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $db['user'] ) . '</code>', true );
-							self::row( __( 'Table prefix', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $db['prefix'] ) . '</code>', true );
+							self::row( __( 'Server', 'telltale-widgets' ), $db['type'] . ' ' . $db['version'] );
+							self::row( __( 'Name', 'telltale-widgets' ), '<code>' . esc_html( $db['name'] ) . '</code>', true );
+							self::row( __( 'Host', 'telltale-widgets' ), '<code>' . esc_html( $db['host'] ) . '</code>', true );
+							self::row( __( 'User', 'telltale-widgets' ), '<code>' . esc_html( $db['user'] ) . '</code>', true );
+							self::row( __( 'Table prefix', 'telltale-widgets' ), '<code>' . esc_html( $db['prefix'] ) . '</code>', true );
 							self::row(
-								__( 'Size', 'advanced-dashboard-widgets' ),
+								__( 'Size', 'telltale-widgets' ),
 								( null !== $db['size'] ? size_format( $db['size'], 1 ) : '—' ) . ' · ' . sprintf(
 									/* translators: %s: count */
-									_n( '%s table', '%s tables', $db['tables'], 'advanced-dashboard-widgets' ),
+									_n( '%s table', '%s tables', $db['tables'], 'telltale-widgets' ),
 									number_format_i18n( $db['tables'] )
 								)
 							);
-							self::row( __( 'Charset / collation', 'advanced-dashboard-widgets' ), $db['charset'] . ' / ' . ( $db['collate'] ? $db['collate'] : '—' ) );
+							self::row( __( 'Charset / collation', 'telltale-widgets' ), $db['charset'] . ' / ' . ( $db['collate'] ? $db['collate'] : '—' ) );
 							?>
 						</tbody>
 					</table>
@@ -1374,7 +1374,7 @@ class ADVDW_Dashboard {
 			</details>
 
 			<p class="advdw-footer-links">
-				<a href="<?php echo esc_url( admin_url( 'site-health.php?tab=debug' ) ); ?>"><?php esc_html_e( 'Full Site Health info', 'advanced-dashboard-widgets' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( 'site-health.php?tab=debug' ) ); ?>"><?php esc_html_e( 'Full Site Health info', 'telltale-widgets' ); ?></a>
 			</p>
 		</div>
 		<?php
@@ -1388,7 +1388,7 @@ class ADVDW_Dashboard {
 	 */
 	public static function geo_summary( $geo ) {
 		if ( is_wp_error( $geo ) ) {
-			return 'disabled' === $geo->get_error_code() ? __( 'Location lookup off', 'advanced-dashboard-widgets' ) : __( 'Location unavailable', 'advanced-dashboard-widgets' );
+			return 'disabled' === $geo->get_error_code() ? __( 'Location lookup off', 'telltale-widgets' ) : __( 'Location unavailable', 'telltale-widgets' );
 		}
 		return implode( ' · ', array_filter( array( trim( self::flag( $geo['country'] ) . ' ' . implode( ', ', array_filter( array( $geo['city'], $geo['country'] ) ) ) ), $geo['org'], $geo['ip'] ) ) );
 	}
@@ -1417,10 +1417,10 @@ class ADVDW_Dashboard {
 				<?php echo esc_html( $geo->get_error_message() ); ?>
 				<?php if ( 'disabled' === $geo->get_error_code() ) : ?>
 					<?php if ( current_user_can( 'manage_options' ) ) : ?>
-						<a href="<?php echo esc_url( ADVDW_Settings::url() ); ?>"><?php esc_html_e( 'Enable in settings', 'advanced-dashboard-widgets' ); ?></a>
+						<a href="<?php echo esc_url( ADVDW_Settings::url() ); ?>"><?php esc_html_e( 'Enable in settings', 'telltale-widgets' ); ?></a>
 					<?php endif; ?>
 				<?php else : ?>
-					<button type="button" class="button-link advdw-geo-refresh"><?php esc_html_e( 'Try again', 'advanced-dashboard-widgets' ); ?></button>
+					<button type="button" class="button-link advdw-geo-refresh"><?php esc_html_e( 'Try again', 'telltale-widgets' ); ?></button>
 				<?php endif; ?>
 			</p>
 			<?php
@@ -1434,45 +1434,45 @@ class ADVDW_Dashboard {
 		<table class="widefat striped advdw-table">
 			<tbody>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Location', 'advanced-dashboard-widgets' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Location', 'telltale-widgets' ); ?></th>
 					<td>
 						<?php if ( $flag ) : ?>
 							<span class="advdw-flag" aria-hidden="true"><?php echo esc_html( $flag ); ?></span>
 						<?php endif; ?>
 						<?php echo esc_html( $place ? $place : '—' ); ?>
 						<?php if ( $geo['loc'] ) : ?>
-							<a href="<?php echo esc_url( 'https://www.openstreetmap.org/?mlat=' . rawurlencode( strtok( $geo['loc'], ',' ) ) . '&mlon=' . rawurlencode( (string) strtok( ',' ) ) . '#map=10/' . str_replace( ',', '/', $geo['loc'] ) ); ?>" target="_blank" rel="noopener" class="advdw-item-meta"><?php esc_html_e( 'map', 'advanced-dashboard-widgets' ); ?></a>
+							<a href="<?php echo esc_url( 'https://www.openstreetmap.org/?mlat=' . rawurlencode( strtok( $geo['loc'], ',' ) ) . '&mlon=' . rawurlencode( (string) strtok( ',' ) ) . '#map=10/' . str_replace( ',', '/', $geo['loc'] ) ); ?>" target="_blank" rel="noopener" class="advdw-item-meta"><?php esc_html_e( 'map', 'telltale-widgets' ); ?></a>
 						<?php endif; ?>
 					</td>
 				</tr>
 				<?php if ( $geo['org'] ) : ?>
-					<tr><th scope="row"><?php esc_html_e( 'Network / host', 'advanced-dashboard-widgets' ); ?></th><td><?php echo esc_html( $geo['org'] ); ?> <?php echo $geo['asn'] ? '<span class="advdw-item-meta">' . esc_html( $geo['asn'] ) . '</span>' : ''; ?></td></tr>
+					<tr><th scope="row"><?php esc_html_e( 'Network / host', 'telltale-widgets' ); ?></th><td><?php echo esc_html( $geo['org'] ); ?> <?php echo $geo['asn'] ? '<span class="advdw-item-meta">' . esc_html( $geo['asn'] ) . '</span>' : ''; ?></td></tr>
 				<?php endif; ?>
-				<tr><th scope="row"><?php esc_html_e( 'Public IP (outbound)', 'advanced-dashboard-widgets' ); ?></th><td><code><?php echo esc_html( $geo['ip'] ); ?></code></td></tr>
+				<tr><th scope="row"><?php esc_html_e( 'Public IP (outbound)', 'telltale-widgets' ); ?></th><td><code><?php echo esc_html( $geo['ip'] ); ?></code></td></tr>
 				<?php if ( $geo['resolved_ip'] ) : ?>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Domain resolves to', 'advanced-dashboard-widgets' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Domain resolves to', 'telltale-widgets' ); ?></th>
 						<td>
 							<code><?php echo esc_html( $geo['resolved_ip'] ); ?></code>
 							<?php if ( $local ) : ?>
-								<span class="advdw-item-meta"><?php esc_html_e( '(local / private network)', 'advanced-dashboard-widgets' ); ?></span>
+								<span class="advdw-item-meta"><?php esc_html_e( '(local / private network)', 'telltale-widgets' ); ?></span>
 							<?php elseif ( $geo['resolved_ip'] !== $geo['ip'] ) : ?>
-								<span class="advdw-item-meta"><?php esc_html_e( '(differs — likely a CDN or proxy)', 'advanced-dashboard-widgets' ); ?></span>
+								<span class="advdw-item-meta"><?php esc_html_e( '(differs — likely a CDN or proxy)', 'telltale-widgets' ); ?></span>
 							<?php endif; ?>
 						</td>
 					</tr>
 				<?php endif; ?>
 				<?php if ( $geo['hostname'] ) : ?>
-					<tr><th scope="row"><?php esc_html_e( 'Reverse DNS', 'advanced-dashboard-widgets' ); ?></th><td><?php echo esc_html( $geo['hostname'] ); ?></td></tr>
+					<tr><th scope="row"><?php esc_html_e( 'Reverse DNS', 'telltale-widgets' ); ?></th><td><?php echo esc_html( $geo['hostname'] ); ?></td></tr>
 				<?php endif; ?>
 			</tbody>
 		</table>
 		<p class="advdw-footnote">
 			<?php
 			/* translators: %s: human time diff */
-			printf( esc_html__( 'Via ipinfo.io, checked %s ago.', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $geo['fetched'] ) ) );
+			printf( esc_html__( 'Via ipinfo.io, checked %s ago.', 'telltale-widgets' ), esc_html( human_time_diff( $geo['fetched'] ) ) );
 			?>
-			<button type="button" class="button-link advdw-geo-refresh"><?php esc_html_e( 'Refresh', 'advanced-dashboard-widgets' ); ?></button>
+			<button type="button" class="button-link advdw-geo-refresh"><?php esc_html_e( 'Refresh', 'telltale-widgets' ); ?></button>
 		</p>
 		<?php
 		return ob_get_clean();
@@ -1502,7 +1502,7 @@ class ADVDW_Dashboard {
 			<?php if ( $summary ) : ?>
 				<div class="advdw-stats advdw-stats-compact">
 					<?php
-					self::stat( __( 'Last 24h', 'advanced-dashboard-widgets' ), number_format_i18n( $summary['day'] ), '', $summary['day'] ? 'recommended' : 'good', '', ADVDW_Error_Log::page_url() );
+					self::stat( __( 'Last 24h', 'telltale-widgets' ), number_format_i18n( $summary['day'] ), '', $summary['day'] ? 'recommended' : 'good', '', ADVDW_Error_Log::page_url() );
 					$shown = array( 'fatal', 'warning', 'notice', 'deprecated' );
 					foreach ( $summary['counts'] as $level => $count ) {
 						if ( ! in_array( $level, $shown, true ) && ! $count ) {
@@ -1518,18 +1518,18 @@ class ADVDW_Dashboard {
 			<details class="advdw-accordion" data-advdw-key="log-entries" <?php echo $summary && $summary['counts']['fatal'] ? 'open' : ''; ?>>
 				<summary>
 					<span class="dashicons dashicons-media-text" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Error log', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Error log', 'telltale-widgets' ); ?></span>
 					<?php if ( $summary && $summary['recent'] ) : ?>
 						<span class="advdw-pill advdw-pill-alert"><?php echo esc_html( number_format_i18n( count( $summary['recent'] ) ) ); ?></span>
 					<?php endif; ?>
 					<span class="advdw-accordion-meta">
 						<?php
 						if ( ! $info ) {
-							esc_html_e( 'No log file found', 'advanced-dashboard-widgets' );
+							esc_html_e( 'No log file found', 'telltale-widgets' );
 						} else {
 							echo esc_html( size_format( $info['size'], 1 ) ) . ' · ';
 							/* translators: %s: human time diff */
-							printf( esc_html__( 'updated %s ago', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $info['modified'] ) ) );
+							printf( esc_html__( 'updated %s ago', 'telltale-widgets' ), esc_html( human_time_diff( $info['modified'] ) ) );
 						}
 						?>
 					</span>
@@ -1537,9 +1537,9 @@ class ADVDW_Dashboard {
 				<div class="advdw-accordion-body">
 					<?php if ( ! $info ) : ?>
 						<p class="advdw-pad advdw-item-meta">
-							<?php esc_html_e( 'No error log found.', 'advanced-dashboard-widgets' ); ?>
+							<?php esc_html_e( 'No error log found.', 'telltale-widgets' ); ?>
 							<?php if ( ! $debug['WP_DEBUG_LOG'] ) : ?>
-								<?php esc_html_e( 'To enable one, set WP_DEBUG and WP_DEBUG_LOG to true in wp-config.php.', 'advanced-dashboard-widgets' ); ?>
+								<?php esc_html_e( 'To enable one, set WP_DEBUG and WP_DEBUG_LOG to true in wp-config.php.', 'telltale-widgets' ); ?>
 							<?php endif; ?>
 						</p>
 					<?php else : ?>
@@ -1550,7 +1550,7 @@ class ADVDW_Dashboard {
 									<?php echo esc_html( size_format( $info['size'], 1 ) ); ?> ·
 									<?php
 									/* translators: %s: human time diff */
-									printf( esc_html__( 'updated %s ago', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $info['modified'] ) ) );
+									printf( esc_html__( 'updated %s ago', 'telltale-widgets' ), esc_html( human_time_diff( $info['modified'] ) ) );
 									?>
 								</span>
 							</p>
@@ -1558,8 +1558,8 @@ class ADVDW_Dashboard {
 								<div id="advdw-log-exposure" aria-live="polite"></div>
 							<?php endif; ?>
 							<p class="advdw-toolbar">
-								<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::page_url() ); ?>"><?php esc_html_e( 'View full log', 'advanced-dashboard-widgets' ); ?></a>
-								<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::download_url() ); ?>"><?php esc_html_e( 'Download', 'advanced-dashboard-widgets' ); ?></a>
+								<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::page_url() ); ?>"><?php esc_html_e( 'View full log', 'telltale-widgets' ); ?></a>
+								<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::download_url() ); ?>"><?php esc_html_e( 'Download', 'telltale-widgets' ); ?></a>
 							</p>
 						</div>
 
@@ -1567,7 +1567,7 @@ class ADVDW_Dashboard {
 							<h4 class="advdw-subhead">
 								<?php
 								/* translators: %s: count */
-								printf( esc_html( _n( 'Recent errors (from %s log entry)', 'Recent errors (from %s log entries)', $summary['total'], 'advanced-dashboard-widgets' ) ), esc_html( number_format_i18n( $summary['total'] ) ) );
+								printf( esc_html( _n( 'Recent errors (from %s log entry)', 'Recent errors (from %s log entries)', $summary['total'], 'telltale-widgets' ) ), esc_html( number_format_i18n( $summary['total'] ) ) );
 								?>
 							</h4>
 							<ul class="advdw-log-entries">
@@ -1577,13 +1577,13 @@ class ADVDW_Dashboard {
 											<summary>
 												<span class="advdw-level advdw-level-<?php echo esc_attr( $entry['level'] ); ?>"><?php echo esc_html( $levels[ $entry['level'] ] ); ?></span>
 												<?php if ( $entry['count'] > 1 ) : ?>
-													<span class="advdw-badge" title="<?php esc_attr_e( 'Occurrences in the recent log', 'advanced-dashboard-widgets' ); ?>">×<?php echo esc_html( number_format_i18n( $entry['count'] ) ); ?></span>
+													<span class="advdw-badge" title="<?php esc_attr_e( 'Occurrences in the recent log', 'telltale-widgets' ); ?>">×<?php echo esc_html( number_format_i18n( $entry['count'] ) ); ?></span>
 												<?php endif; ?>
 												<?php if ( $entry['time'] ) : ?>
 													<span class="advdw-item-meta" title="<?php echo esc_attr( $entry['raw'] ); ?>">
 														<?php
 														/* translators: %s: human time diff */
-														printf( esc_html__( '%s ago', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $entry['time'] ) ) );
+														printf( esc_html__( '%s ago', 'telltale-widgets' ), esc_html( human_time_diff( $entry['time'] ) ) );
 														?>
 													</span>
 												<?php endif; ?>
@@ -1595,7 +1595,7 @@ class ADVDW_Dashboard {
 								<?php endforeach; ?>
 							</ul>
 						<?php else : ?>
-							<p class="advdw-pad advdw-item-meta"><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'The log is empty.', 'advanced-dashboard-widgets' ); ?></p>
+							<p class="advdw-pad advdw-item-meta"><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'The log is empty.', 'telltale-widgets' ); ?></p>
 						<?php endif; ?>
 					<?php endif; ?>
 				</div>
@@ -1615,16 +1615,16 @@ class ADVDW_Dashboard {
 			<details class="advdw-accordion" data-advdw-key="debug-flags">
 				<summary>
 					<?php echo wp_kses( self::status_icon( $debug['WP_DEBUG'] ? ( 'good' === $worst ? 'info' : $worst ) : 'good' ), self::allowed_html() ); ?>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Debug settings', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Debug settings', 'telltale-widgets' ); ?></span>
 					<span class="advdw-accordion-meta">
 						<?php
 						echo $debug['WP_DEBUG']
 							/* translators: %s: environment */
-							? esc_html( sprintf( __( 'Debug mode ON · %s', 'advanced-dashboard-widgets' ), $debug['environment'] ) )
-							: esc_html__( 'Debug mode off', 'advanced-dashboard-widgets' );
+							? esc_html( sprintf( __( 'Debug mode ON · %s', 'telltale-widgets' ), $debug['environment'] ) )
+							: esc_html__( 'Debug mode off', 'telltale-widgets' );
 						if ( $on_flags ) {
 							/* translators: %d: count */
-							echo ' · ' . esc_html( sprintf( _n( '%d setting on', '%d settings on', count( $on_flags ), 'advanced-dashboard-widgets' ), count( $on_flags ) ) );
+							echo ' · ' . esc_html( sprintf( _n( '%d setting on', '%d settings on', count( $on_flags ), 'telltale-widgets' ), count( $on_flags ) ) );
 						}
 						?>
 					</span>
@@ -1632,7 +1632,7 @@ class ADVDW_Dashboard {
 				<div class="advdw-accordion-body advdw-pad">
 					<?php if ( $debug['WP_DEBUG'] && $is_prod ) : ?>
 						<div class="inline notice notice-warning">
-							<p><?php esc_html_e( 'This site is marked as production — consider turning debugging off in wp-config.php.', 'advanced-dashboard-widgets' ); ?></p>
+							<p><?php esc_html_e( 'This site is marked as production — consider turning debugging off in wp-config.php.', 'telltale-widgets' ); ?></p>
 						</div>
 					<?php endif; ?>
 					<ul class="advdw-flags">
@@ -1644,13 +1644,13 @@ class ADVDW_Dashboard {
 							<li class="<?php echo $on ? 'is-on advdw-flag-' . esc_attr( $warn ) : 'is-off'; ?>">
 								<code><?php echo esc_html( $name ); ?></code>
 								<span class="advdw-badge <?php echo $on ? ( 'info' === $warn ? 'advdw-badge-info' : ( 'critical' === $warn ? 'advdw-badge-critical' : 'advdw-badge-warning' ) ) : ''; ?>">
-									<?php echo $on ? esc_html__( 'On', 'advanced-dashboard-widgets' ) : esc_html__( 'Off', 'advanced-dashboard-widgets' ); ?>
+									<?php echo $on ? esc_html__( 'On', 'telltale-widgets' ) : esc_html__( 'Off', 'telltale-widgets' ); ?>
 								</span>
 							</li>
 						<?php endforeach; ?>
 					</ul>
 					<?php if ( is_string( $debug['WP_DEBUG_LOG'] ) ) : ?>
-						<p class="advdw-footnote"><?php esc_html_e( 'WP_DEBUG_LOG path:', 'advanced-dashboard-widgets' ); ?> <code><?php echo esc_html( $debug['WP_DEBUG_LOG'] ); ?></code></p>
+						<p class="advdw-footnote"><?php esc_html_e( 'WP_DEBUG_LOG path:', 'telltale-widgets' ); ?> <code><?php echo esc_html( $debug['WP_DEBUG_LOG'] ); ?></code></p>
 					<?php endif; ?>
 				</div>
 			</details>
@@ -1719,9 +1719,9 @@ class ADVDW_Dashboard {
 						<p><?php echo esc_html( $paragraph ); ?></p>
 					<?php endforeach; ?>
 					<?php if ( 'theme_version' === $check['test'] && 'good' !== $check['status'] ) : ?>
-						<p><?php esc_html_e( 'The De-bloat widget\'s "Delete all inactive themes" keeps your default theme for you.', 'advanced-dashboard-widgets' ); ?></p>
+						<p><?php esc_html_e( 'The De-bloat widget\'s "Delete all inactive themes" keeps your default theme for you.', 'telltale-widgets' ); ?></p>
 					<?php endif; ?>
-					<p><a href="<?php echo esc_url( $check['link'] ); ?>"><?php esc_html_e( 'Open in Site Health', 'advanced-dashboard-widgets' ); ?> &rarr;</a></p>
+					<p><a href="<?php echo esc_url( $check['link'] ); ?>"><?php esc_html_e( 'Open in Site Health', 'telltale-widgets' ); ?> &rarr;</a></p>
 				</div>
 			</details>
 		</li>
@@ -1757,9 +1757,9 @@ class ADVDW_Dashboard {
 			<p class="advdw-footnote advdw-health-status">
 				<?php if ( current_user_can( 'view_site_health_checks' ) ) : ?>
 					<span class="spinner is-active"></span>
-					<?php esc_html_e( 'Running the WordPress Site Health tests…', 'advanced-dashboard-widgets' ); ?>
+					<?php esc_html_e( 'Running the WordPress Site Health tests…', 'telltale-widgets' ); ?>
 				<?php else : ?>
-					<a href="<?php echo esc_url( $site_health_url ); ?>"><?php esc_html_e( 'Open Site Health', 'advanced-dashboard-widgets' ); ?></a>
+					<a href="<?php echo esc_url( $site_health_url ); ?>"><?php esc_html_e( 'Open Site Health', 'telltale-widgets' ); ?></a>
 				<?php endif; ?>
 			</p>
 			<?php
@@ -1783,22 +1783,22 @@ class ADVDW_Dashboard {
 		?>
 		<div class="advdw-stats advdw-stats-compact">
 			<?php
-			self::stat( __( 'Critical', 'advanced-dashboard-widgets' ), $counts['critical'], '', $counts['critical'] ? 'critical' : 'good' );
-			self::stat( __( 'Recommended', 'advanced-dashboard-widgets' ), $counts['recommended'], '', $counts['recommended'] ? 'recommended' : 'good' );
-			self::stat( __( 'Passed', 'advanced-dashboard-widgets' ), $counts['good'], '', 'good' );
+			self::stat( __( 'Critical', 'telltale-widgets' ), $counts['critical'], '', $counts['critical'] ? 'critical' : 'good' );
+			self::stat( __( 'Recommended', 'telltale-widgets' ), $counts['recommended'], '', $counts['recommended'] ? 'recommended' : 'good' );
+			self::stat( __( 'Passed', 'telltale-widgets' ), $counts['good'], '', 'good' );
 			?>
 		</div>
 		<p class="advdw-footnote advdw-health-status">
 			<?php
 			printf(
 				/* translators: 1: link to Site Health, 2: human time diff */
-				esc_html__( 'The same tests as %1$s, run %2$s ago.', 'advanced-dashboard-widgets' ),
-				'<a href="' . esc_url( $site_health_url ) . '">' . esc_html__( 'Site Health', 'advanced-dashboard-widgets' ) . '</a>',
+				esc_html__( 'The same tests as %1$s, run %2$s ago.', 'telltale-widgets' ),
+				'<a href="' . esc_url( $site_health_url ) . '">' . esc_html__( 'Site Health', 'telltale-widgets' ) . '</a>',
 				esc_html( human_time_diff( $sh['fetched'] ) )
 			);
 			?>
 			<?php if ( current_user_can( 'view_site_health_checks' ) ) : ?>
-				<button type="button" class="button-link advdw-health-refresh"><?php esc_html_e( 'Re-check', 'advanced-dashboard-widgets' ); ?></button>
+				<button type="button" class="button-link advdw-health-refresh"><?php esc_html_e( 'Re-check', 'telltale-widgets' ); ?></button>
 			<?php endif; ?>
 		</p>
 
@@ -1807,14 +1807,14 @@ class ADVDW_Dashboard {
 				<?php array_map( array( __CLASS__, 'render_check' ), $issues ); ?>
 			</ul>
 		<?php else : ?>
-			<p class="advdw-item-meta"><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'No issues found.', 'advanced-dashboard-widgets' ); ?></p>
+			<p class="advdw-item-meta"><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'No issues found.', 'telltale-widgets' ); ?></p>
 		<?php endif; ?>
 
 		<?php if ( $passed ) : ?>
 			<details class="advdw-accordion advdw-checks-passed" data-advdw-key="health-passed">
 				<summary>
 					<?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Passed tests', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Passed tests', 'telltale-widgets' ); ?></span>
 					<span class="advdw-count"><?php echo esc_html( number_format_i18n( count( $passed ) ) ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
@@ -1862,14 +1862,14 @@ class ADVDW_Dashboard {
 		<details class="advdw-accordion advdw-checks-extra" data-advdw-key="health-extra">
 			<summary>
 				<?php echo wp_kses( self::status_icon( 'info' === $worst ? 'good' : $worst ), self::allowed_html() ); ?>
-				<span class="advdw-accordion-title"><?php esc_html_e( 'More checks', 'advanced-dashboard-widgets' ); ?></span>
+				<span class="advdw-accordion-title"><?php esc_html_e( 'More checks', 'telltale-widgets' ); ?></span>
 				<span class="advdw-accordion-meta">
 					<?php
 					echo esc_html(
 						$issues
 							/* translators: %s: count */
-							? sprintf( _n( '%s to review', '%s to review', $issues, 'advanced-dashboard-widgets' ), number_format_i18n( $issues ) )
-							: __( 'All good', 'advanced-dashboard-widgets' )
+							? sprintf( _n( '%s to review', '%s to review', $issues, 'telltale-widgets' ), number_format_i18n( $issues ) )
+							: __( 'All good', 'telltale-widgets' )
 					);
 					?>
 				</span>
@@ -1878,7 +1878,7 @@ class ADVDW_Dashboard {
 				<ul class="advdw-checks">
 					<?php array_map( array( __CLASS__, 'render_check' ), $checks ); ?>
 				</ul>
-				<p class="advdw-footnote advdw-pad"><?php esc_html_e( 'Extra checks from this plugin. They aren\'t part of Site Health, so they aren\'t included in the counts above.', 'advanced-dashboard-widgets' ); ?></p>
+				<p class="advdw-footnote advdw-pad"><?php esc_html_e( 'Extra checks from this plugin. They aren\'t part of Site Health, so they aren\'t included in the counts above.', 'telltale-widgets' ); ?></p>
 			</div>
 		</details>
 		<?php
@@ -1897,25 +1897,25 @@ class ADVDW_Dashboard {
 			<div class="advdw-allclear" data-notices-empty>
 				<span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>
 				<div>
-					<strong><?php esc_html_e( 'All clear', 'advanced-dashboard-widgets' ); ?></strong>
-					<span><?php esc_html_e( 'No notices from WordPress or your plugins.', 'advanced-dashboard-widgets' ); ?></span>
+					<strong><?php esc_html_e( 'All clear', 'telltale-widgets' ); ?></strong>
+					<span><?php esc_html_e( 'No notices from WordPress or your plugins.', 'telltale-widgets' ); ?></span>
 				</div>
 			</div>
 			<p class="advdw-toolbar" data-notices-toolbar hidden>
-				<button type="button" class="button advdw-notices-dismiss-all"><?php esc_html_e( 'Dismiss all', 'advanced-dashboard-widgets' ); ?></button>
+				<button type="button" class="button advdw-notices-dismiss-all"><?php esc_html_e( 'Dismiss all', 'telltale-widgets' ); ?></button>
 			</p>
 			<ul class="advdw-notices-list" data-notices-list></ul>
 			<details class="advdw-accordion" data-advdw-key="notices-hidden" data-notices-hidden hidden>
 				<summary>
 					<span class="dashicons dashicons-hidden" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Hidden notices', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Hidden notices', 'telltale-widgets' ); ?></span>
 					<span class="advdw-count" data-notices-hidden-count>0</span>
 				</summary>
 				<div class="advdw-accordion-body">
 					<ul class="advdw-notices-list" data-notices-hidden-list></ul>
 					<p class="advdw-footnote advdw-pad">
-						<?php esc_html_e( 'Hidden notices stay hidden on every admin screen until their wording changes.', 'advanced-dashboard-widgets' ); ?>
-						<button type="button" class="button-link advdw-notices-restore-all"><?php esc_html_e( 'Show all again', 'advanced-dashboard-widgets' ); ?></button>
+						<?php esc_html_e( 'Hidden notices stay hidden on every admin screen until their wording changes.', 'telltale-widgets' ); ?>
+						<button type="button" class="button-link advdw-notices-restore-all"><?php esc_html_e( 'Show all again', 'telltale-widgets' ); ?></button>
 					</p>
 				</div>
 			</details>
@@ -1951,14 +1951,14 @@ class ADVDW_Dashboard {
 			<div class="advdw-allclear">
 				<span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>
 				<div>
-					<strong><?php esc_html_e( 'All clear', 'advanced-dashboard-widgets' ); ?></strong>
-					<span><?php esc_html_e( 'No unused plugins or themes, and no spam or trashed comments.', 'advanced-dashboard-widgets' ); ?></span>
+					<strong><?php esc_html_e( 'All clear', 'telltale-widgets' ); ?></strong>
+					<span><?php esc_html_e( 'No unused plugins or themes, and no spam or trashed comments.', 'telltale-widgets' ); ?></span>
 				</div>
 			</div>
 		<?php endif; ?>
 
 		<?php if ( $d['likely_unused'] ) : ?>
-			<h3 class="advdw-section-title"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><?php esc_html_e( 'Probably not needed', 'advanced-dashboard-widgets' ); ?></h3>
+			<h3 class="advdw-section-title"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><?php esc_html_e( 'Probably not needed', 'telltale-widgets' ); ?></h3>
 			<ul class="advdw-items advdw-boxed">
 				<?php foreach ( $d['likely_unused'] as $file => $plugin ) : ?>
 					<li class="advdw-item">
@@ -1973,53 +1973,53 @@ class ADVDW_Dashboard {
 				<?php endforeach; ?>
 			</ul>
 			<?php if ( current_user_can( 'activate_plugins' ) ) : ?>
-				<p class="advdw-toolbar"><button type="button" class="button advdw-cleanup" data-op="deactivate" data-confirm="confirmDeactivateSelected"><?php esc_html_e( 'Deactivate selected', 'advanced-dashboard-widgets' ); ?></button></p>
+				<p class="advdw-toolbar"><button type="button" class="button advdw-cleanup" data-op="deactivate" data-confirm="confirmDeactivateSelected"><?php esc_html_e( 'Deactivate selected', 'telltale-widgets' ); ?></button></p>
 			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php if ( $d['inactive_plugins'] ) : ?>
-			<?php self::render_debloat_group( 'debloat-plugins', 'dashicons-admin-plugins', __( 'Inactive plugins', 'advanced-dashboard-widgets' ), $d['inactive_plugins'] ); ?>
+			<?php self::render_debloat_group( 'debloat-plugins', 'dashicons-admin-plugins', __( 'Inactive plugins', 'telltale-widgets' ), $d['inactive_plugins'] ); ?>
 			<?php if ( $can_plug ) : ?>
-				<p class="advdw-toolbar"><button type="button" class="button advdw-cleanup advdw-button-danger" data-op="delete_plugins" data-confirm="confirmDeletePlugins"><?php esc_html_e( 'Delete all inactive plugins', 'advanced-dashboard-widgets' ); ?></button></p>
+				<p class="advdw-toolbar"><button type="button" class="button advdw-cleanup advdw-button-danger" data-op="delete_plugins" data-confirm="confirmDeletePlugins"><?php esc_html_e( 'Delete all inactive plugins', 'telltale-widgets' ); ?></button></p>
 			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php if ( $d['inactive_themes'] ) : ?>
-			<?php self::render_debloat_group( 'debloat-themes', 'dashicons-admin-appearance', __( 'Inactive themes', 'advanced-dashboard-widgets' ), $d['inactive_themes'] ); ?>
+			<?php self::render_debloat_group( 'debloat-themes', 'dashicons-admin-appearance', __( 'Inactive themes', 'telltale-widgets' ), $d['inactive_themes'] ); ?>
 			<p class="advdw-footnote">
 				<?php
 				/* translators: %s: theme names */
-				printf( esc_html__( 'Keeps %s: your active theme, its parent, and a default WordPress theme as a fallback.', 'advanced-dashboard-widgets' ), esc_html( implode( ', ', $d['kept_themes'] ) ) );
+				printf( esc_html__( 'Keeps %s: your active theme, its parent, and a default WordPress theme as a fallback.', 'telltale-widgets' ), esc_html( implode( ', ', $d['kept_themes'] ) ) );
 				?>
 			</p>
 			<?php if ( $can_them ) : ?>
-				<p class="advdw-toolbar"><button type="button" class="button advdw-cleanup advdw-button-danger" data-op="delete_themes" data-confirm="confirmDeleteThemes"><?php esc_html_e( 'Delete all inactive themes', 'advanced-dashboard-widgets' ); ?></button></p>
+				<p class="advdw-toolbar"><button type="button" class="button advdw-cleanup advdw-button-danger" data-op="delete_themes" data-confirm="confirmDeleteThemes"><?php esc_html_e( 'Delete all inactive themes', 'telltale-widgets' ); ?></button></p>
 			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php if ( $d['multisite'] && ( $d['inactive_plugins'] || $d['inactive_themes'] ) ) : ?>
-			<p class="advdw-footnote"><?php esc_html_e( 'On a multisite network, plugins and themes may be in use on other sites, so delete them from the Network Admin.', 'advanced-dashboard-widgets' ); ?></p>
+			<p class="advdw-footnote"><?php esc_html_e( 'On a multisite network, plugins and themes may be in use on other sites, so delete them from the Network Admin.', 'telltale-widgets' ); ?></p>
 		<?php endif; ?>
 
-		<h3 class="advdw-section-title"><span class="dashicons dashicons-admin-comments" aria-hidden="true"></span><?php esc_html_e( 'Comments', 'advanced-dashboard-widgets' ); ?></h3>
+		<h3 class="advdw-section-title"><span class="dashicons dashicons-admin-comments" aria-hidden="true"></span><?php esc_html_e( 'Comments', 'telltale-widgets' ); ?></h3>
 		<div class="advdw-stats advdw-stats-compact">
 			<?php
-			self::stat( __( 'Approved', 'advanced-dashboard-widgets' ), number_format_i18n( $c['approved'] ) );
-			self::stat( __( 'Pending', 'advanced-dashboard-widgets' ), number_format_i18n( $c['pending'] ), '', $c['pending'] ? 'recommended' : '' );
-			self::stat( __( 'Spam', 'advanced-dashboard-widgets' ), number_format_i18n( $c['spam'] ), '', $c['spam'] ? 'critical' : 'good' );
-			self::stat( __( 'Trash', 'advanced-dashboard-widgets' ), number_format_i18n( $c['trash'] ), '', $c['trash'] ? 'recommended' : 'good' );
+			self::stat( __( 'Approved', 'telltale-widgets' ), number_format_i18n( $c['approved'] ) );
+			self::stat( __( 'Pending', 'telltale-widgets' ), number_format_i18n( $c['pending'] ), '', $c['pending'] ? 'recommended' : '' );
+			self::stat( __( 'Spam', 'telltale-widgets' ), number_format_i18n( $c['spam'] ), '', $c['spam'] ? 'critical' : 'good' );
+			self::stat( __( 'Trash', 'telltale-widgets' ), number_format_i18n( $c['trash'] ), '', $c['trash'] ? 'recommended' : 'good' );
 			?>
 		</div>
 		<?php if ( $can_mod ) : ?>
 			<p class="advdw-toolbar advdw-debloat-actions">
 				<?php if ( $c['spam'] ) : ?>
-					<button type="button" class="button advdw-cleanup" data-op="delete_spam" data-confirm="confirmDeleteSpam"><?php esc_html_e( 'Delete spam', 'advanced-dashboard-widgets' ); ?></button>
+					<button type="button" class="button advdw-cleanup" data-op="delete_spam" data-confirm="confirmDeleteSpam"><?php esc_html_e( 'Delete spam', 'telltale-widgets' ); ?></button>
 				<?php endif; ?>
 				<?php if ( $c['trash'] ) : ?>
-					<button type="button" class="button advdw-cleanup" data-op="delete_trash" data-confirm="confirmDeleteTrash"><?php esc_html_e( 'Empty trash', 'advanced-dashboard-widgets' ); ?></button>
+					<button type="button" class="button advdw-cleanup" data-op="delete_trash" data-confirm="confirmDeleteTrash"><?php esc_html_e( 'Empty trash', 'telltale-widgets' ); ?></button>
 				<?php endif; ?>
 				<?php if ( $c['approved'] + $c['pending'] + $c['spam'] + $c['trash'] ) : ?>
-					<button type="button" class="button advdw-cleanup advdw-button-danger" data-op="delete_all" data-confirm="confirmDeleteAll"><?php esc_html_e( 'Delete all comments', 'advanced-dashboard-widgets' ); ?></button>
+					<button type="button" class="button advdw-cleanup advdw-button-danger" data-op="delete_all" data-confirm="confirmDeleteAll"><?php esc_html_e( 'Delete all comments', 'telltale-widgets' ); ?></button>
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>
@@ -2027,19 +2027,19 @@ class ADVDW_Dashboard {
 			<div class="advdw-fact <?php echo $d['comments_off'] ? '' : 'advdw-comments-switch'; ?>">
 				<span class="dashicons <?php echo $d['comments_off'] ? 'dashicons-lock' : 'dashicons-admin-comments'; ?>" aria-hidden="true"></span>
 				<div>
-					<strong><?php echo $d['comments_off'] ? esc_html__( 'Comments are off site-wide', 'advanced-dashboard-widgets' ) : esc_html__( 'Not using comments?', 'advanced-dashboard-widgets' ); ?></strong>
+					<strong><?php echo $d['comments_off'] ? esc_html__( 'Comments are off site-wide', 'telltale-widgets' ) : esc_html__( 'Not using comments?', 'telltale-widgets' ); ?></strong>
 					<span class="advdw-item-meta">
 						<?php
 						echo $d['comments_off']
-							? esc_html__( 'Comment forms are closed and Comments is hidden from the admin. Existing comments are kept.', 'advanced-dashboard-widgets' )
-							: esc_html__( 'Close comments everywhere and hide them from the admin. Nothing is deleted.', 'advanced-dashboard-widgets' );
+							? esc_html__( 'Comment forms are closed and Comments is hidden from the admin. Existing comments are kept.', 'telltale-widgets' )
+							: esc_html__( 'Close comments everywhere and hide them from the admin. Nothing is deleted.', 'telltale-widgets' );
 						?>
 					</span>
 				</div>
 				<?php if ( $d['comments_off'] ) : ?>
-					<button type="button" class="button advdw-cleanup" data-op="comments_on"><?php esc_html_e( 'Turn back on', 'advanced-dashboard-widgets' ); ?></button>
+					<button type="button" class="button advdw-cleanup" data-op="comments_on"><?php esc_html_e( 'Turn back on', 'telltale-widgets' ); ?></button>
 				<?php else : ?>
-					<button type="button" class="button button-primary advdw-cleanup" data-op="comments_off" data-confirm="confirmCommentsOff"><?php esc_html_e( 'Disable comments', 'advanced-dashboard-widgets' ); ?></button>
+					<button type="button" class="button button-primary advdw-cleanup" data-op="comments_off" data-confirm="confirmCommentsOff"><?php esc_html_e( 'Disable comments', 'telltale-widgets' ); ?></button>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
@@ -2094,38 +2094,38 @@ class ADVDW_Dashboard {
 
 		$tabs = array(
 			'pages' => array(
-				'label' => __( 'Posts', 'advanced-dashboard-widgets' ),
+				'label' => __( 'Posts', 'telltale-widgets' ),
 				'icon'  => 'dashicons-admin-page',
 				'count' => array_sum( wp_list_pluck( $post_types, 'total' ) ),
-				'title' => __( 'Posts, pages and custom post types', 'advanced-dashboard-widgets' ),
+				'title' => __( 'Posts, pages and custom post types', 'telltale-widgets' ),
 			),
 		);
 		if ( $data['media'] ) {
 			$tabs['media'] = array(
-				'label' => __( 'Media', 'advanced-dashboard-widgets' ),
+				'label' => __( 'Media', 'telltale-widgets' ),
 				'icon'  => 'dashicons-admin-media',
 				'count' => $data['media']['total'],
 			);
 		}
 		if ( $data['users'] ) {
 			$tabs['users'] = array(
-				'label' => __( 'Users', 'advanced-dashboard-widgets' ),
+				'label' => __( 'Users', 'telltale-widgets' ),
 				'icon'  => 'dashicons-admin-users',
 				'count' => $data['users']['total'],
 			);
 		}
 		if ( $empty ) {
 			$tabs['empty'] = array(
-				'label' => __( 'Empty', 'advanced-dashboard-widgets' ),
+				'label' => __( 'Empty', 'telltale-widgets' ),
 				'icon'  => 'dashicons-portfolio',
 				'count' => count( $empty ),
-				'title' => __( 'Content types with nothing in them yet', 'advanced-dashboard-widgets' ),
+				'title' => __( 'Content types with nothing in them yet', 'telltale-widgets' ),
 			);
 		}
 		$first = key( $tabs );
 		?>
 		<div class="advdw-widget advdw-content">
-			<div class="advdw-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Content', 'advanced-dashboard-widgets' ); ?>">
+			<div class="advdw-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Content', 'telltale-widgets' ); ?>">
 				<?php foreach ( $tabs as $key => $tab ) : ?>
 					<button type="button" role="tab" class="advdw-tab" id="advdw-tab-<?php echo esc_attr( $key ); ?>" data-tab="<?php echo esc_attr( $key ); ?>" aria-controls="advdw-panel-<?php echo esc_attr( $key ); ?>" aria-selected="<?php echo $key === $first ? 'true' : 'false'; ?>" tabindex="<?php echo $key === $first ? '0' : '-1'; ?>" <?php echo isset( $tab['title'] ) ? 'title="' . esc_attr( $tab['title'] ) . '"' : ''; ?>>
 						<span class="dashicons <?php echo esc_attr( $tab['icon'] ); ?>" aria-hidden="true"></span>
@@ -2148,20 +2148,20 @@ class ADVDW_Dashboard {
 							<li class="advdw-item <?php echo $comments['pending'] ? 'has-warning' : ''; ?>">
 								<span class="dashicons dashicons-admin-comments advdw-row-icon" aria-hidden="true"></span>
 								<div class="advdw-item-main">
-									<a class="advdw-item-name" href="<?php echo esc_url( admin_url( 'edit-comments.php' ) ); ?>"><?php esc_html_e( 'Comments', 'advanced-dashboard-widgets' ); ?></a>
+									<a class="advdw-item-name" href="<?php echo esc_url( admin_url( 'edit-comments.php' ) ); ?>"><?php esc_html_e( 'Comments', 'telltale-widgets' ); ?></a>
 									<span class="advdw-content-total"><?php echo esc_html( number_format_i18n( $comments['approved'] ) ); ?></span>
 									<?php if ( $comments['pending'] ) : ?>
-										<a class="advdw-badge advdw-badge-warning" href="<?php echo esc_url( admin_url( 'edit-comments.php?comment_status=moderated' ) ); ?>"><?php echo esc_html( number_format_i18n( $comments['pending'] ) . ' ' . __( 'awaiting moderation', 'advanced-dashboard-widgets' ) ); ?></a>
+										<a class="advdw-badge advdw-badge-warning" href="<?php echo esc_url( admin_url( 'edit-comments.php?comment_status=moderated' ) ); ?>"><?php echo esc_html( number_format_i18n( $comments['pending'] ) . ' ' . __( 'awaiting moderation', 'telltale-widgets' ) ); ?></a>
 									<?php endif; ?>
 									<?php if ( $comments['spam'] ) : ?>
-										<a class="advdw-badge" href="<?php echo esc_url( admin_url( 'edit-comments.php?comment_status=spam' ) ); ?>"><?php echo esc_html( number_format_i18n( $comments['spam'] ) . ' ' . __( 'spam', 'advanced-dashboard-widgets' ) ); ?></a>
+										<a class="advdw-badge" href="<?php echo esc_url( admin_url( 'edit-comments.php?comment_status=spam' ) ); ?>"><?php echo esc_html( number_format_i18n( $comments['spam'] ) . ' ' . __( 'spam', 'telltale-widgets' ) ); ?></a>
 									<?php endif; ?>
 									<?php if ( $comments['latest'] ) : ?>
 										<span class="advdw-content-latest advdw-item-meta">
 											<span class="dashicons dashicons-format-chat" aria-hidden="true"></span>
 											<?php
 											/* translators: %s: human-readable time difference, e.g. "3 days" */
-											echo esc_html( self::ago( $comments['latest']['time'], __( 'Latest comment %s ago', 'advanced-dashboard-widgets' ) ) );
+											echo esc_html( self::ago( $comments['latest']['time'], __( 'Latest comment %s ago', 'telltale-widgets' ) ) );
 											?>:
 											<a href="<?php echo esc_url( $comments['latest']['url'] ); ?>"><?php echo esc_html( $comments['latest']['title'] ); ?></a>
 										</span>
@@ -2171,7 +2171,7 @@ class ADVDW_Dashboard {
 						<?php endif; ?>
 					</ul>
 				<?php else : ?>
-					<p class="advdw-pad advdw-item-meta"><?php esc_html_e( 'No posts yet.', 'advanced-dashboard-widgets' ); ?></p>
+					<p class="advdw-pad advdw-item-meta"><?php esc_html_e( 'No posts yet.', 'telltale-widgets' ); ?></p>
 				<?php endif; ?>
 			</div>
 
@@ -2181,20 +2181,20 @@ class ADVDW_Dashboard {
 					<div class="advdw-stats advdw-stats-compact">
 						<?php
 						$groups = array(
-							'image'    => array( __( 'Images', 'advanced-dashboard-widgets' ), 'dashicons-format-image', 'image' ),
-							'document' => array( __( 'Documents', 'advanced-dashboard-widgets' ), 'dashicons-media-document', 'application' ),
-							'video'    => array( __( 'Video', 'advanced-dashboard-widgets' ), 'dashicons-format-video', 'video' ),
-							'audio'    => array( __( 'Audio', 'advanced-dashboard-widgets' ), 'dashicons-format-audio', 'audio' ),
+							'image'    => array( __( 'Images', 'telltale-widgets' ), 'dashicons-format-image', 'image' ),
+							'document' => array( __( 'Documents', 'telltale-widgets' ), 'dashicons-media-document', 'application' ),
+							'video'    => array( __( 'Video', 'telltale-widgets' ), 'dashicons-format-video', 'video' ),
+							'audio'    => array( __( 'Audio', 'telltale-widgets' ), 'dashicons-format-audio', 'audio' ),
 						);
 						foreach ( $groups as $key => $group ) {
 							if ( $m['groups'][ $key ] || 'image' === $key ) {
 								self::stat( $group[0], number_format_i18n( $m['groups'][ $key ] ), '', '', '', admin_url( 'upload.php?mode=list&attachment-filter=post_mime_type:' . $group[2] ), $group[1] );
 							}
 						}
-						self::stat( __( 'Unattached', 'advanced-dashboard-widgets' ), number_format_i18n( $m['unattached'] ), '', '', '', admin_url( 'upload.php?mode=list&attachment-filter=detached' ), 'dashicons-editor-unlink' );
+						self::stat( __( 'Unattached', 'telltale-widgets' ), number_format_i18n( $m['unattached'] ), '', '', '', admin_url( 'upload.php?mode=list&attachment-filter=detached' ), 'dashicons-editor-unlink' );
 						?>
 						<div class="advdw-stat advdw-stat-text" id="advdw-media-size-tile">
-							<span class="advdw-stat-label"><span class="dashicons dashicons-database" aria-hidden="true"></span> <?php esc_html_e( 'Size on disk', 'advanced-dashboard-widgets' ); ?></span>
+							<span class="advdw-stat-label"><span class="dashicons dashicons-database" aria-hidden="true"></span> <?php esc_html_e( 'Size on disk', 'telltale-widgets' ); ?></span>
 							<span class="advdw-stat-value" id="advdw-media-size"><span class="spinner is-active"></span></span>
 							<span class="advdw-stat-sub" id="advdw-media-files"></span>
 						</div>
@@ -2205,14 +2205,14 @@ class ADVDW_Dashboard {
 								<span class="dashicons dashicons-upload" aria-hidden="true"></span>
 								<?php
 								/* translators: %s: human-readable time difference, e.g. "3 days" */
-								echo esc_html( self::ago( $m['latest']['time'], __( 'Last upload %s ago', 'advanced-dashboard-widgets' ) ) );
+								echo esc_html( self::ago( $m['latest']['time'], __( 'Last upload %s ago', 'telltale-widgets' ) ) );
 								?>:
 								<a href="<?php echo esc_url( $m['latest']['url'] ); ?>"><?php echo esc_html( wp_html_excerpt( $m['latest']['title'], 50, '…' ) ); ?></a>
 							</span>
 						<?php endif; ?>
 						<span>
-							<a class="button button-small" href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>"><?php esc_html_e( 'Media library', 'advanced-dashboard-widgets' ); ?></a>
-							<a class="button button-small" href="<?php echo esc_url( admin_url( 'media-new.php' ) ); ?>"><?php esc_html_e( 'Upload', 'advanced-dashboard-widgets' ); ?></a>
+							<a class="button button-small" href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>"><?php esc_html_e( 'Media library', 'telltale-widgets' ); ?></a>
+							<a class="button button-small" href="<?php echo esc_url( admin_url( 'media-new.php' ) ); ?>"><?php esc_html_e( 'Upload', 'telltale-widgets' ); ?></a>
 						</span>
 					</div>
 				</div>
@@ -2234,15 +2234,15 @@ class ADVDW_Dashboard {
 								<span class="dashicons dashicons-id" aria-hidden="true"></span>
 								<?php
 								/* translators: %s: human-readable time difference, e.g. "3 days" */
-								echo esc_html( self::ago( $u['latest']['time'], __( 'Newest user registered %s ago', 'advanced-dashboard-widgets' ) ) );
+								echo esc_html( self::ago( $u['latest']['time'], __( 'Newest user registered %s ago', 'telltale-widgets' ) ) );
 								?>:
 								<a href="<?php echo esc_url( $u['latest']['url'] ); ?>"><?php echo esc_html( $u['latest']['title'] ); ?></a>
 							</span>
 						<?php endif; ?>
 						<span>
-							<a class="button button-small" href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>"><?php esc_html_e( 'All users', 'advanced-dashboard-widgets' ); ?></a>
+							<a class="button button-small" href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>"><?php esc_html_e( 'All users', 'telltale-widgets' ); ?></a>
 							<?php if ( current_user_can( 'create_users' ) ) : ?>
-								<a class="button button-small" href="<?php echo esc_url( admin_url( 'user-new.php' ) ); ?>"><?php esc_html_e( 'Add new', 'advanced-dashboard-widgets' ); ?></a>
+								<a class="button button-small" href="<?php echo esc_url( admin_url( 'user-new.php' ) ); ?>"><?php esc_html_e( 'Add new', 'telltale-widgets' ); ?></a>
 							<?php endif; ?>
 						</span>
 					</div>
@@ -2261,7 +2261,7 @@ class ADVDW_Dashboard {
 								</div>
 								<?php if ( $t['new_url'] ) : ?>
 									<div class="advdw-item-actions">
-										<a class="button button-small" href="<?php echo esc_url( $t['new_url'] ); ?>"><?php esc_html_e( 'Add new', 'advanced-dashboard-widgets' ); ?></a>
+										<a class="button button-small" href="<?php echo esc_url( $t['new_url'] ); ?>"><?php esc_html_e( 'Add new', 'telltale-widgets' ); ?></a>
 									</div>
 								<?php endif; ?>
 							</li>
@@ -2287,12 +2287,12 @@ class ADVDW_Dashboard {
 				<span class="advdw-content-total"><?php echo esc_html( number_format_i18n( $t['total'] ) ); ?></span>
 				<?php
 				$statuses = array(
-					'publish' => array( __( 'published', 'advanced-dashboard-widgets' ), 'advdw-badge-good', 'publish' ),
-					'draft'   => array( __( 'drafts', 'advanced-dashboard-widgets' ), '', 'draft' ),
-					'pending' => array( __( 'pending', 'advanced-dashboard-widgets' ), 'advdw-badge-warning', 'pending' ),
-					'future'  => array( __( 'scheduled', 'advanced-dashboard-widgets' ), 'advdw-badge-info', 'future' ),
-					'private' => array( __( 'private', 'advanced-dashboard-widgets' ), '', 'private' ),
-					'trash'   => array( __( 'in trash', 'advanced-dashboard-widgets' ), '', 'trash' ),
+					'publish' => array( __( 'published', 'telltale-widgets' ), 'advdw-badge-good', 'publish' ),
+					'draft'   => array( __( 'drafts', 'telltale-widgets' ), '', 'draft' ),
+					'pending' => array( __( 'pending', 'telltale-widgets' ), 'advdw-badge-warning', 'pending' ),
+					'future'  => array( __( 'scheduled', 'telltale-widgets' ), 'advdw-badge-info', 'future' ),
+					'private' => array( __( 'private', 'telltale-widgets' ), '', 'private' ),
+					'trash'   => array( __( 'in trash', 'telltale-widgets' ), '', 'trash' ),
 				);
 				foreach ( $statuses as $key => $status ) {
 					if ( $t[ $key ] && ( 'publish' !== $key || $t['publish'] !== $t['total'] ) ) {
@@ -2312,7 +2312,7 @@ class ADVDW_Dashboard {
 						<span title="<?php echo esc_attr( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $t['latest']['time'] ) ); ?>">
 							<?php
 							/* translators: %s: human-readable time difference, e.g. \"3 days\" */
-							echo esc_html( self::ago( $t['latest']['time'], __( 'Last edited %s ago', 'advanced-dashboard-widgets' ) ) );
+							echo esc_html( self::ago( $t['latest']['time'], __( 'Last edited %s ago', 'telltale-widgets' ) ) );
 							?>:
 						</span>
 						<?php if ( $t['latest']['url'] ) : ?>
@@ -2323,7 +2323,7 @@ class ADVDW_Dashboard {
 						<?php
 						if ( $t['latest']['editor'] ) {
 							/* translators: %s: user name */
-							echo esc_html( sprintf( __( 'by %s', 'advanced-dashboard-widgets' ), $t['latest']['editor'] ) );
+							echo esc_html( sprintf( __( 'by %s', 'telltale-widgets' ), $t['latest']['editor'] ) );
 						}
 						?>
 					</span>
@@ -2331,7 +2331,7 @@ class ADVDW_Dashboard {
 			</div>
 			<?php if ( $t['new_url'] ) : ?>
 				<div class="advdw-item-actions">
-					<a class="button button-small" href="<?php echo esc_url( $t['new_url'] ); ?>"><?php esc_html_e( 'Add new', 'advanced-dashboard-widgets' ); ?></a>
+					<a class="button button-small" href="<?php echo esc_url( $t['new_url'] ); ?>"><?php esc_html_e( 'Add new', 'telltale-widgets' ); ?></a>
 				</div>
 			<?php endif; ?>
 		</li>
@@ -2374,15 +2374,15 @@ class ADVDW_Dashboard {
 			<div class="advdw-mail-handler advdw-stat-<?php echo esc_attr( $status ); ?>">
 				<?php echo wp_kses( self::status_icon( $status ), self::allowed_html() ); ?>
 				<div>
-					<span class="advdw-stat-label"><?php esc_html_e( 'Email handled by', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-stat-label"><?php esc_html_e( 'Email handled by', 'telltale-widgets' ); ?></span>
 					<strong class="advdw-mail-handler-name">
-						<?php echo esc_html( $primary ? $primary['name'] : __( 'WordPress default (PHP mail)', 'advanced-dashboard-widgets' ) ); ?>
+						<?php echo esc_html( $primary ? $primary['name'] : __( 'WordPress default (PHP mail)', 'telltale-widgets' ) ); ?>
 					</strong>
 					<?php if ( $transport ) : ?>
 						<span class="advdw-item-meta"><?php echo esc_html( implode( ' · ', $transport ) ); ?></span>
 					<?php endif; ?>
 					<?php if ( ! empty( $config['settings_url'] ) ) : ?>
-						<a class="advdw-item-meta" href="<?php echo esc_url( $config['settings_url'] ); ?>"><?php esc_html_e( 'Settings', 'advanced-dashboard-widgets' ); ?></a>
+						<a class="advdw-item-meta" href="<?php echo esc_url( $config['settings_url'] ); ?>"><?php esc_html_e( 'Settings', 'telltale-widgets' ); ?></a>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -2393,7 +2393,7 @@ class ADVDW_Dashboard {
 						<strong>
 							<?php
 							/* translators: %s: plugin name */
-							printf( esc_html__( 'Errors reported by %s:', 'advanced-dashboard-widgets' ), esc_html( $primary['name'] ) );
+							printf( esc_html__( 'Errors reported by %s:', 'telltale-widgets' ), esc_html( $primary['name'] ) );
 							?>
 						</strong>
 					</p>
@@ -2412,7 +2412,7 @@ class ADVDW_Dashboard {
 			<details class="advdw-accordion" data-advdw-key="mail-details">
 				<summary>
 					<span class="dashicons dashicons-email-alt" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Sending details', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Sending details', 'telltale-widgets' ); ?></span>
 					<span class="advdw-accordion-meta"><?php echo esc_html( $mail['from'] ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
@@ -2422,29 +2422,29 @@ class ADVDW_Dashboard {
 							if ( $mail['handlers'] ) {
 								$lines = array();
 								foreach ( $mail['handlers'] as $handler ) {
-									$how     = 'configures PHPMailer' === $handler['how'] ? __( 'modifies outgoing emails', 'advanced-dashboard-widgets' ) : $handler['how'];
+									$how     = 'configures PHPMailer' === $handler['how'] ? __( 'modifies outgoing emails', 'telltale-widgets' ) : $handler['how'];
 									$lines[] = '<strong>' . esc_html( $handler['name'] ) . '</strong> <span class="advdw-item-meta">— ' . esc_html( $how ) . '</span>';
 								}
-								self::row( __( 'Plugins involved', 'advanced-dashboard-widgets' ), implode( '<br>', $lines ), true );
+								self::row( __( 'Plugins involved', 'telltale-widgets' ), implode( '<br>', $lines ), true );
 							}
 							if ( ! empty( $config['mailer'] ) ) {
-								self::row( __( 'Mailer', 'advanced-dashboard-widgets' ), $config['mailer'] . ( ! empty( $config['extra'] ) ? ' (' . $config['extra'] . ')' : '' ) );
+								self::row( __( 'Mailer', 'telltale-widgets' ), $config['mailer'] . ( ! empty( $config['extra'] ) ? ' (' . $config['extra'] . ')' : '' ) );
 							}
 							if ( ! empty( $config['host'] ) ) {
-								self::row( __( 'Host', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $config['host'] . ( ! empty( $config['port'] ) ? ':' . $config['port'] : '' ) ) . '</code>', true );
+								self::row( __( 'Host', 'telltale-widgets' ), '<code>' . esc_html( $config['host'] . ( ! empty( $config['port'] ) ? ':' . $config['port'] : '' ) ) . '</code>', true );
 							}
 							if ( ! empty( $config['encryption'] ) ) {
-								self::row( __( 'Encryption', 'advanced-dashboard-widgets' ), $config['encryption'] );
+								self::row( __( 'Encryption', 'telltale-widgets' ), $config['encryption'] );
 							}
 							if ( isset( $config['auth'] ) ) {
-								self::row( __( 'SMTP authentication', 'advanced-dashboard-widgets' ), $config['auth'] ? __( 'Yes', 'advanced-dashboard-widgets' ) : __( 'No', 'advanced-dashboard-widgets' ) );
+								self::row( __( 'SMTP authentication', 'telltale-widgets' ), $config['auth'] ? __( 'Yes', 'telltale-widgets' ) : __( 'No', 'telltale-widgets' ) );
 							}
-							self::row( __( 'From', 'advanced-dashboard-widgets' ), $mail['from_name'] . ' <' . $mail['from'] . '>' );
-							self::row( __( 'Admin email', 'advanced-dashboard-widgets' ), $mail['admin_email'] );
+							self::row( __( 'From', 'telltale-widgets' ), $mail['from_name'] . ' <' . $mail['from'] . '>' );
+							self::row( __( 'Admin email', 'telltale-widgets' ), $mail['admin_email'] );
 							self::row(
-								__( 'Last successful send', 'advanced-dashboard-widgets' ),
+								__( 'Last successful send', 'telltale-widgets' ),
 								/* translators: %s: human time diff */
-								$mail['last_success'] ? sprintf( __( '%s ago', 'advanced-dashboard-widgets' ), human_time_diff( $mail['last_success'] ) ) : __( 'Not recorded yet', 'advanced-dashboard-widgets' )
+								$mail['last_success'] ? sprintf( __( '%s ago', 'telltale-widgets' ), human_time_diff( $mail['last_success'] ) ) : __( 'Not recorded yet', 'telltale-widgets' )
 							);
 							?>
 						</tbody>
@@ -2455,12 +2455,12 @@ class ADVDW_Dashboard {
 			<details class="advdw-accordion" data-advdw-key="mail-auth">
 				<summary>
 					<span class="dashicons dashicons-shield" aria-hidden="true"></span>
-					<span class="advdw-accordion-title"><?php esc_html_e( 'Domain auth', 'advanced-dashboard-widgets' ); ?></span>
-					<span class="advdw-accordion-meta" id="advdw-mailauth-summary"><?php esc_html_e( 'Checking…', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="advdw-accordion-title"><?php esc_html_e( 'Domain auth', 'telltale-widgets' ); ?></span>
+					<span class="advdw-accordion-meta" id="advdw-mailauth-summary"><?php esc_html_e( 'Checking…', 'telltale-widgets' ); ?></span>
 				</summary>
 				<div class="advdw-accordion-body">
 					<div id="advdw-mailauth" data-domain="<?php echo esc_attr( $mail['from_domain'] ); ?>" aria-live="polite">
-						<p class="advdw-pad"><span class="spinner is-active"></span> <?php esc_html_e( 'Checking SPF, DKIM and DMARC…', 'advanced-dashboard-widgets' ); ?></p>
+						<p class="advdw-pad"><span class="spinner is-active"></span> <?php esc_html_e( 'Checking SPF, DKIM and DMARC…', 'telltale-widgets' ); ?></p>
 					</div>
 				</div>
 			</details>
@@ -2469,12 +2469,12 @@ class ADVDW_Dashboard {
 				<details class="advdw-accordion" data-advdw-key="mail-failures" <?php echo $recent_fail ? 'open' : ''; ?>>
 					<summary>
 						<span class="dashicons dashicons-warning" aria-hidden="true"></span>
-						<span class="advdw-accordion-title"><?php esc_html_e( 'Failed emails', 'advanced-dashboard-widgets' ); ?></span>
+						<span class="advdw-accordion-title"><?php esc_html_e( 'Failed emails', 'telltale-widgets' ); ?></span>
 						<span class="advdw-count"><?php echo esc_html( number_format_i18n( count( $failures ) ) ); ?></span>
 						<span class="advdw-accordion-meta">
 							<?php
 							/* translators: %s: human time diff */
-							printf( esc_html__( 'last %s ago', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $failures[0]['time'] ) ) );
+							printf( esc_html__( 'last %s ago', 'telltale-widgets' ), esc_html( human_time_diff( $failures[0]['time'] ) ) );
 							?>
 						</span>
 					</summary>
@@ -2486,7 +2486,7 @@ class ADVDW_Dashboard {
 										<span class="advdw-item-meta">
 											<?php
 											/* translators: %s: human time diff */
-											printf( esc_html__( '%s ago', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $failure['time'] ) ) );
+											printf( esc_html__( '%s ago', 'telltale-widgets' ), esc_html( human_time_diff( $failure['time'] ) ) );
 											if ( $failure['to'] ) {
 												echo ' · ' . esc_html( $failure['to'] );
 											}
@@ -2506,10 +2506,10 @@ class ADVDW_Dashboard {
 
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 				<form class="advdw-mail-test">
-					<label for="advdw-test-to" class="advdw-stat-label"><?php esc_html_e( 'Send a test email', 'advanced-dashboard-widgets' ); ?></label>
+					<label for="advdw-test-to" class="advdw-stat-label"><?php esc_html_e( 'Send a test email', 'telltale-widgets' ); ?></label>
 					<div class="advdw-mail-test-row">
 						<input type="email" id="advdw-test-to" class="regular-text" required value="<?php echo esc_attr( $user->user_email ); ?>">
-						<button type="submit" class="button button-primary"><?php esc_html_e( 'Send test', 'advanced-dashboard-widgets' ); ?></button>
+						<button type="submit" class="button button-primary"><?php esc_html_e( 'Send test', 'telltale-widgets' ); ?></button>
 					</div>
 					<div class="advdw-mail-result" aria-live="polite"></div>
 				</form>
@@ -2534,19 +2534,19 @@ class ADVDW_Dashboard {
 					<?php
 					echo $r['sent']
 						/* translators: %s: email address */
-						? esc_html( sprintf( __( 'Test email accepted for delivery to %s.', 'advanced-dashboard-widgets' ), $r['to'] ) )
-						: esc_html__( 'The test email could not be sent.', 'advanced-dashboard-widgets' );
+						? esc_html( sprintf( __( 'Test email accepted for delivery to %s.', 'telltale-widgets' ), $r['to'] ) )
+						: esc_html__( 'The test email could not be sent.', 'telltale-widgets' );
 					?>
 				</strong>
 				<span class="advdw-item-meta">
 					<?php
 					/* translators: %s: seconds */
-					printf( esc_html__( '(%ss)', 'advanced-dashboard-widgets' ), esc_html( number_format_i18n( $r['duration'], 2 ) ) );
+					printf( esc_html__( '(%ss)', 'telltale-widgets' ), esc_html( number_format_i18n( $r['duration'], 2 ) ) );
 					?>
 				</span>
 			</p>
 			<?php if ( $r['sent'] ) : ?>
-				<p class="advdw-item-meta"><?php esc_html_e( 'Check the inbox (and spam folder). "Accepted" means the mail server took it — not that it reached the inbox.', 'advanced-dashboard-widgets' ); ?></p>
+				<p class="advdw-item-meta"><?php esc_html_e( 'Check the inbox (and spam folder). "Accepted" means the mail server took it — not that it reached the inbox.', 'telltale-widgets' ); ?></p>
 			<?php endif; ?>
 			<?php foreach ( $r['errors'] as $error ) : ?>
 				<p class="advdw-text-error"><code><?php echo esc_html( $error ); ?></code></p>
@@ -2555,13 +2555,13 @@ class ADVDW_Dashboard {
 		<table class="widefat striped advdw-table">
 			<tbody>
 				<?php
-				self::row( __( 'Handled by', 'advanced-dashboard-widgets' ), $r['handler'] );
+				self::row( __( 'Handled by', 'telltale-widgets' ), $r['handler'] );
 				if ( $r['bypassed'] ) {
-					self::row( __( 'Transport', 'advanced-dashboard-widgets' ), __( 'Sent through the plugin\'s own API (PHPMailer was bypassed)', 'advanced-dashboard-widgets' ) );
+					self::row( __( 'Transport', 'telltale-widgets' ), __( 'Sent through the plugin\'s own API (PHPMailer was bypassed)', 'telltale-widgets' ) );
 				} else {
-					self::row( __( 'Transport', 'advanced-dashboard-widgets' ), 'smtp' === $t['mailer'] ? 'SMTP' : ( 'mail' === $t['mailer'] ? 'PHP mail()' : $t['mailer'] ) );
+					self::row( __( 'Transport', 'telltale-widgets' ), 'smtp' === $t['mailer'] ? 'SMTP' : ( 'mail' === $t['mailer'] ? 'PHP mail()' : $t['mailer'] ) );
 					if ( 'smtp' === $t['mailer'] ) {
-						self::row( __( 'Server', 'advanced-dashboard-widgets' ), $t['host'] . ':' . $t['port'] . ( $t['secure'] ? ' (' . strtoupper( $t['secure'] ) . ')' : '' ) . ( $t['auth'] ? ' · ' . __( 'authenticated', 'advanced-dashboard-widgets' ) : '' ) );
+						self::row( __( 'Server', 'telltale-widgets' ), $t['host'] . ':' . $t['port'] . ( $t['secure'] ? ' (' . strtoupper( $t['secure'] ) . ')' : '' ) . ( $t['auth'] ? ' · ' . __( 'authenticated', 'telltale-widgets' ) : '' ) );
 					}
 				}
 				?>
@@ -2569,7 +2569,7 @@ class ADVDW_Dashboard {
 		</table>
 		<?php if ( $r['transcript'] ) : ?>
 			<details class="advdw-transcript" <?php echo $r['sent'] ? '' : 'open'; ?>>
-				<summary><?php esc_html_e( 'SMTP conversation (credentials removed)', 'advanced-dashboard-widgets' ); ?></summary>
+				<summary><?php esc_html_e( 'SMTP conversation (credentials removed)', 'telltale-widgets' ); ?></summary>
 				<pre><?php echo esc_html( implode( "\n", $r['transcript'] ) ); ?></pre>
 			</details>
 		<?php endif; ?>
@@ -2586,18 +2586,18 @@ class ADVDW_Dashboard {
 	public static function email_auth_html( $a ) {
 		if ( ! $a['domain'] || $a['local'] ) {
 			return array(
-				'summary' => __( 'Local domain — not checked', 'advanced-dashboard-widgets' ),
+				'summary' => __( 'Local domain — not checked', 'telltale-widgets' ),
 				'html'    => '<p class="advdw-pad advdw-item-meta">' . esc_html(
 					/* translators: %s: domain */
-					sprintf( __( 'Emails are sent from "%s", which is a local/development domain with no public DNS. SPF, DKIM and DMARC are checked once the site uses a real domain.', 'advanced-dashboard-widgets' ), $a['domain'] )
+					sprintf( __( 'Emails are sent from "%s", which is a local/development domain with no public DNS. SPF, DKIM and DMARC are checked once the site uses a real domain.', 'telltale-widgets' ), $a['domain'] )
 				) . '</p>',
 			);
 		}
 
 		$labels = array(
-			'good'        => __( 'Pass', 'advanced-dashboard-widgets' ),
-			'recommended' => __( 'Weak', 'advanced-dashboard-widgets' ),
-			'critical'    => __( 'Missing', 'advanced-dashboard-widgets' ),
+			'good'        => __( 'Pass', 'telltale-widgets' ),
+			'recommended' => __( 'Weak', 'telltale-widgets' ),
+			'critical'    => __( 'Missing', 'telltale-widgets' ),
 		);
 
 		$summary = '';
@@ -2621,7 +2621,7 @@ class ADVDW_Dashboard {
 								<code><?php echo esc_html( $record ); ?></code><br>
 							<?php endforeach; ?>
 						<?php else : ?>
-							<?php esc_html_e( 'No SPF record found. Receiving servers can\'t tell which servers may send for this domain.', 'advanced-dashboard-widgets' ); ?>
+							<?php esc_html_e( 'No SPF record found. Receiving servers can\'t tell which servers may send for this domain.', 'telltale-widgets' ); ?>
 						<?php endif; ?>
 						<?php if ( ! empty( $a['spf']['note'] ) ) : ?>
 							<span class="advdw-text-error"><?php echo esc_html( $a['spf']['note'] ); ?></span>
@@ -2632,10 +2632,10 @@ class ADVDW_Dashboard {
 					<th scope="row"><?php echo wp_kses( self::status_icon( $a['dkim']['status'] ), self::allowed_html() ); ?>DKIM</th>
 					<td>
 						<?php if ( $a['dkim']['found'] ) : ?>
-							<?php esc_html_e( 'Signing key found for selector(s):', 'advanced-dashboard-widgets' ); ?>
+							<?php esc_html_e( 'Signing key found for selector(s):', 'telltale-widgets' ); ?>
 							<code><?php echo wp_kses( implode( '</code> <code>', array_map( 'esc_html', $a['dkim']['found'] ) ), self::allowed_html() ); ?></code>
 						<?php else : ?>
-							<?php esc_html_e( 'No key found under common selectors. It may use a custom selector — check your mail provider\'s DNS instructions.', 'advanced-dashboard-widgets' ); ?>
+							<?php esc_html_e( 'No key found under common selectors. It may use a custom selector — check your mail provider\'s DNS instructions.', 'telltale-widgets' ); ?>
 						<?php endif; ?>
 					</td>
 				</tr>
@@ -2645,29 +2645,29 @@ class ADVDW_Dashboard {
 						<?php if ( $a['dmarc']['record'] ) : ?>
 							<?php
 							/* translators: %s: policy */
-							printf( esc_html__( 'Policy: %s', 'advanced-dashboard-widgets' ), '<strong>' . esc_html( $a['dmarc']['policy'] ? $a['dmarc']['policy'] : '?' ) . '</strong>' );
+							printf( esc_html__( 'Policy: %s', 'telltale-widgets' ), '<strong>' . esc_html( $a['dmarc']['policy'] ? $a['dmarc']['policy'] : '?' ) . '</strong>' );
 							?>
 							<?php if ( 'none' === $a['dmarc']['policy'] ) : ?>
-								<span class="advdw-item-meta"><?php esc_html_e( '(monitoring only)', 'advanced-dashboard-widgets' ); ?></span>
+								<span class="advdw-item-meta"><?php esc_html_e( '(monitoring only)', 'telltale-widgets' ); ?></span>
 							<?php endif; ?>
 							<br><code><?php echo esc_html( $a['dmarc']['record'] ); ?></code>
 						<?php else : ?>
-							<?php esc_html_e( 'No DMARC record. Gmail and Yahoo require one for bulk senders.', 'advanced-dashboard-widgets' ); ?>
+							<?php esc_html_e( 'No DMARC record. Gmail and Yahoo require one for bulk senders.', 'telltale-widgets' ); ?>
 						<?php endif; ?>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">MX</th>
-					<td><?php echo wp_kses( $a['mx'] ? '<code>' . implode( '</code><br><code>', array_map( 'esc_html', $a['mx'] ) ) . '</code>' : esc_html__( 'None — this domain can\'t receive replies.', 'advanced-dashboard-widgets' ), self::allowed_html() ); ?></td>
+					<td><?php echo wp_kses( $a['mx'] ? '<code>' . implode( '</code><br><code>', array_map( 'esc_html', $a['mx'] ) ) . '</code>' : esc_html__( 'None — this domain can\'t receive replies.', 'telltale-widgets' ), self::allowed_html() ); ?></td>
 				</tr>
 			</tbody>
 		</table>
 		<p class="advdw-footnote advdw-pad">
 			<?php
 			/* translators: 1: domain, 2: human time diff */
-			printf( esc_html__( 'For %1$s, checked %2$s ago.', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $a['domain'] ) . '</code>', esc_html( human_time_diff( $a['fetched'] ) ) );
+			printf( esc_html__( 'For %1$s, checked %2$s ago.', 'telltale-widgets' ), '<code>' . esc_html( $a['domain'] ) . '</code>', esc_html( human_time_diff( $a['fetched'] ) ) );
 			?>
-			<button type="button" class="button-link advdw-mailauth-refresh"><?php esc_html_e( 'Re-check', 'advanced-dashboard-widgets' ); ?></button>
+			<button type="button" class="button-link advdw-mailauth-refresh"><?php esc_html_e( 'Re-check', 'telltale-widgets' ); ?></button>
 		</p>
 		<?php
 		return array(
@@ -2693,17 +2693,17 @@ class ADVDW_Dashboard {
 		};
 
 		if ( $d['local'] ) {
-			$summary[] = __( 'Local domain', 'advanced-dashboard-widgets' );
+			$summary[] = __( 'Local domain', 'telltale-widgets' );
 		}
 		if ( $rdap && $rdap['expires'] ) {
 			/* translators: %s: days */
-			$summary[] = sprintf( __( 'renews in %s days', 'advanced-dashboard-widgets' ), number_format_i18n( $days( $rdap['expires'] ) ) );
+			$summary[] = sprintf( __( 'renews in %s days', 'telltale-widgets' ), number_format_i18n( $days( $rdap['expires'] ) ) );
 		} elseif ( $rdap && $rdap['registrar'] ) {
 			$summary[] = $rdap['registrar'];
 		}
 		if ( $ssl ) {
 			/* translators: %s: days */
-			$summary[] = $ssl['trusted'] ? sprintf( __( 'SSL %s days', 'advanced-dashboard-widgets' ), number_format_i18n( $days( $ssl['to'] ) ) ) : __( 'SSL not trusted', 'advanced-dashboard-widgets' );
+			$summary[] = $ssl['trusted'] ? sprintf( __( 'SSL %s days', 'telltale-widgets' ), number_format_i18n( $days( $ssl['to'] ) ) ) : __( 'SSL not trusted', 'telltale-widgets' );
 		}
 		if ( $d['resolved'] ) {
 			$summary[] = $d['resolved'];
@@ -2712,61 +2712,61 @@ class ADVDW_Dashboard {
 		ob_start();
 		if ( $d['local'] ) :
 			?>
-			<p class="advdw-pad advdw-item-meta"><?php esc_html_e( 'This is a local/development domain, so it has no public DNS records or registration details. They\'ll appear here once the site runs on a real domain.', 'advanced-dashboard-widgets' ); ?></p>
+			<p class="advdw-pad advdw-item-meta"><?php esc_html_e( 'This is a local/development domain, so it has no public DNS records or registration details. They\'ll appear here once the site runs on a real domain.', 'telltale-widgets' ); ?></p>
 			<?php
 		endif;
 		?>
-		<h4 class="advdw-subhead"><?php esc_html_e( 'Overview', 'advanced-dashboard-widgets' ); ?></h4>
+		<h4 class="advdw-subhead"><?php esc_html_e( 'Overview', 'telltale-widgets' ); ?></h4>
 		<table class="widefat striped advdw-table">
 			<tbody>
 				<?php
-				self::row( __( 'Site host', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $d['host'] ) . '</code>', true );
+				self::row( __( 'Site host', 'telltale-widgets' ), '<code>' . esc_html( $d['host'] ) . '</code>', true );
 				if ( $d['domain'] !== $d['host'] ) {
-					self::row( __( 'Registered domain', 'advanced-dashboard-widgets' ), '<code>' . esc_html( $d['domain'] ) . '</code>', true );
+					self::row( __( 'Registered domain', 'telltale-widgets' ), '<code>' . esc_html( $d['domain'] ) . '</code>', true );
 				}
-				self::row( __( 'Resolves to', 'advanced-dashboard-widgets' ), $d['resolved'] ? '<code>' . esc_html( $d['resolved'] ) . '</code>' : '—', true );
+				self::row( __( 'Resolves to', 'telltale-widgets' ), $d['resolved'] ? '<code>' . esc_html( $d['resolved'] ) . '</code>' : '—', true );
 				?>
 			</tbody>
 		</table>
 
 		<?php if ( $rdap || ( is_array( $d['rdap'] ) && ! empty( $d['rdap']['error'] ) ) ) : ?>
-			<h4 class="advdw-subhead"><?php esc_html_e( 'Registration', 'advanced-dashboard-widgets' ); ?></h4>
+			<h4 class="advdw-subhead"><?php esc_html_e( 'Registration', 'telltale-widgets' ); ?></h4>
 			<table class="widefat striped advdw-table">
 				<tbody>
 					<?php
 					if ( ! $rdap ) {
 						$message = esc_html( $d['rdap']['error'] );
 						if ( ! empty( $d['rdap']['disabled'] ) && current_user_can( 'manage_options' ) ) {
-							$message .= ' <a href="' . esc_url( ADVDW_Settings::url() ) . '">' . esc_html__( 'Enable in settings', 'advanced-dashboard-widgets' ) . '</a>';
+							$message .= ' <a href="' . esc_url( ADVDW_Settings::url() ) . '">' . esc_html__( 'Enable in settings', 'telltale-widgets' ) . '</a>';
 						}
-						self::row( __( 'Status', 'advanced-dashboard-widgets' ), $message, true );
+						self::row( __( 'Status', 'telltale-widgets' ), $message, true );
 					} else {
 						if ( $rdap['registrar'] ) {
-							self::row( __( 'Registrar', 'advanced-dashboard-widgets' ), $rdap['registrar'] );
+							self::row( __( 'Registrar', 'telltale-widgets' ), $rdap['registrar'] );
 						}
 						if ( $rdap['registered'] ) {
-							self::row( __( 'Registered', 'advanced-dashboard-widgets' ), wp_date( $date, $rdap['registered'] ) );
+							self::row( __( 'Registered', 'telltale-widgets' ), wp_date( $date, $rdap['registered'] ) );
 						}
 						if ( $rdap['expires'] ) {
 							$left = $days( $rdap['expires'] );
 							self::row(
-								__( 'Expires', 'advanced-dashboard-widgets' ),
+								__( 'Expires', 'telltale-widgets' ),
 								self::status_icon( $left < 14 ? 'critical' : ( $left < 45 ? 'recommended' : 'good' ) ) . esc_html( wp_date( $date, $rdap['expires'] ) )
 								/* translators: %s: days */
-								. ' <span class="advdw-item-meta">' . esc_html( sprintf( __( '(%s days)', 'advanced-dashboard-widgets' ), number_format_i18n( $left ) ) ) . '</span>',
+								. ' <span class="advdw-item-meta">' . esc_html( sprintf( __( '(%s days)', 'telltale-widgets' ), number_format_i18n( $left ) ) ) . '</span>',
 								true
 							);
 						}
 						if ( $rdap['updated'] ) {
-							self::row( __( 'Last changed', 'advanced-dashboard-widgets' ), wp_date( $date, $rdap['updated'] ) );
+							self::row( __( 'Last changed', 'telltale-widgets' ), wp_date( $date, $rdap['updated'] ) );
 						}
 						if ( $rdap['nameservers'] ) {
-							self::row( __( 'Nameservers', 'advanced-dashboard-widgets' ), '<code>' . implode( '</code><br><code>', array_map( 'esc_html', $rdap['nameservers'] ) ) . '</code>', true );
+							self::row( __( 'Nameservers', 'telltale-widgets' ), '<code>' . implode( '</code><br><code>', array_map( 'esc_html', $rdap['nameservers'] ) ) . '</code>', true );
 						}
 						if ( $rdap['status'] ) {
-							self::row( __( 'Status', 'advanced-dashboard-widgets' ), implode( ', ', $rdap['status'] ) );
+							self::row( __( 'Status', 'telltale-widgets' ), implode( ', ', $rdap['status'] ) );
 						}
-						self::row( 'DNSSEC', $rdap['dnssec'] ? __( 'Signed', 'advanced-dashboard-widgets' ) : __( 'Not signed', 'advanced-dashboard-widgets' ) );
+						self::row( 'DNSSEC', $rdap['dnssec'] ? __( 'Signed', 'telltale-widgets' ) : __( 'Not signed', 'telltale-widgets' ) );
 					}
 					?>
 				</tbody>
@@ -2774,25 +2774,25 @@ class ADVDW_Dashboard {
 		<?php endif; ?>
 
 		<?php if ( $d['ssl'] ) : ?>
-			<h4 class="advdw-subhead"><?php esc_html_e( 'SSL certificate', 'advanced-dashboard-widgets' ); ?></h4>
+			<h4 class="advdw-subhead"><?php esc_html_e( 'SSL certificate', 'telltale-widgets' ); ?></h4>
 			<table class="widefat striped advdw-table">
 				<tbody>
 					<?php
 					if ( ! $ssl ) {
-						self::row( __( 'Status', 'advanced-dashboard-widgets' ), $d['ssl']['error'] );
+						self::row( __( 'Status', 'telltale-widgets' ), $d['ssl']['error'] );
 					} else {
 						$left = $days( $ssl['to'] );
-						self::row( __( 'Trusted', 'advanced-dashboard-widgets' ), self::status_icon( $ssl['trusted'] ? 'good' : 'critical' ) . ( $ssl['trusted'] ? esc_html__( 'Yes — valid for this host', 'advanced-dashboard-widgets' ) : esc_html__( 'No — browsers will show a warning', 'advanced-dashboard-widgets' ) ), true );
-						self::row( __( 'Issuer', 'advanced-dashboard-widgets' ), $ssl['issuer'] );
+						self::row( __( 'Trusted', 'telltale-widgets' ), self::status_icon( $ssl['trusted'] ? 'good' : 'critical' ) . ( $ssl['trusted'] ? esc_html__( 'Yes — valid for this host', 'telltale-widgets' ) : esc_html__( 'No — browsers will show a warning', 'telltale-widgets' ) ), true );
+						self::row( __( 'Issuer', 'telltale-widgets' ), $ssl['issuer'] );
 						self::row(
-							__( 'Valid until', 'advanced-dashboard-widgets' ),
+							__( 'Valid until', 'telltale-widgets' ),
 							self::status_icon( $left < 7 ? 'critical' : ( $left < 21 ? 'recommended' : 'good' ) ) . esc_html( wp_date( $date, $ssl['to'] ) )
 							/* translators: %s: days */
-							. ' <span class="advdw-item-meta">' . esc_html( sprintf( __( '(%s days)', 'advanced-dashboard-widgets' ), number_format_i18n( $left ) ) ) . '</span>',
+							. ' <span class="advdw-item-meta">' . esc_html( sprintf( __( '(%s days)', 'telltale-widgets' ), number_format_i18n( $left ) ) ) . '</span>',
 							true
 						);
 						if ( $ssl['sans'] ) {
-							self::row( __( 'Covers', 'advanced-dashboard-widgets' ), implode( ', ', array_slice( $ssl['sans'], 0, 12 ) ) . ( count( $ssl['sans'] ) > 12 ? ' …' : '' ) );
+							self::row( __( 'Covers', 'telltale-widgets' ), implode( ', ', array_slice( $ssl['sans'], 0, 12 ) ) . ( count( $ssl['sans'] ) > 12 ? ' …' : '' ) );
 						}
 					}
 					?>
@@ -2801,14 +2801,14 @@ class ADVDW_Dashboard {
 		<?php endif; ?>
 
 		<?php if ( $d['dns'] ) : ?>
-			<h4 class="advdw-subhead"><?php esc_html_e( 'DNS records', 'advanced-dashboard-widgets' ); ?></h4>
+			<h4 class="advdw-subhead"><?php esc_html_e( 'DNS records', 'telltale-widgets' ); ?></h4>
 			<table class="widefat striped advdw-table advdw-dns-table">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Type', 'advanced-dashboard-widgets' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Name', 'advanced-dashboard-widgets' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Value', 'advanced-dashboard-widgets' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'TTL', 'advanced-dashboard-widgets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Type', 'telltale-widgets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Name', 'telltale-widgets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Value', 'telltale-widgets' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'TTL', 'telltale-widgets' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -2823,15 +2823,15 @@ class ADVDW_Dashboard {
 				</tbody>
 			</table>
 		<?php elseif ( ! $d['local'] ) : ?>
-			<p class="advdw-pad advdw-item-meta"><?php esc_html_e( 'No DNS records could be retrieved.', 'advanced-dashboard-widgets' ); ?></p>
+			<p class="advdw-pad advdw-item-meta"><?php esc_html_e( 'No DNS records could be retrieved.', 'telltale-widgets' ); ?></p>
 		<?php endif; ?>
 
 		<p class="advdw-footnote advdw-pad">
 			<?php
 			/* translators: %s: human time diff */
-			printf( esc_html__( 'Checked %s ago.', 'advanced-dashboard-widgets' ), esc_html( human_time_diff( $d['fetched'] ) ) );
+			printf( esc_html__( 'Checked %s ago.', 'telltale-widgets' ), esc_html( human_time_diff( $d['fetched'] ) ) );
 			?>
-			<button type="button" class="button-link advdw-domain-refresh"><?php esc_html_e( 'Refresh', 'advanced-dashboard-widgets' ); ?></button>
+			<button type="button" class="button-link advdw-domain-refresh"><?php esc_html_e( 'Refresh', 'telltale-widgets' ); ?></button>
 		</p>
 		<?php
 		return array(
@@ -2858,24 +2858,24 @@ class ADVDW_Dashboard {
 		?>
 		<dialog id="advdw-update-dialog" class="advdw-dialog" aria-labelledby="advdw-dialog-title">
 			<div class="advdw-dialog-header">
-				<h2 id="advdw-dialog-title"><?php esc_html_e( 'Review updates', 'advanced-dashboard-widgets' ); ?></h2>
+				<h2 id="advdw-dialog-title"><?php esc_html_e( 'Review updates', 'telltale-widgets' ); ?></h2>
 				<button type="button" class="advdw-dialog-close" data-close>
 					<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
-					<span class="screen-reader-text"><?php esc_html_e( 'Close', 'advanced-dashboard-widgets' ); ?></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Close', 'telltale-widgets' ); ?></span>
 				</button>
 			</div>
 			<div class="advdw-dialog-body">
 				<div class="inline notice notice-warning">
-					<p><?php esc_html_e( 'Back up your site before updating. Updates run one at a time — keep this window open until they finish.', 'advanced-dashboard-widgets' ); ?></p>
+					<p><?php esc_html_e( 'Back up your site before updating. Updates run one at a time — keep this window open until they finish.', 'telltale-widgets' ); ?></p>
 				</div>
 				<table class="widefat striped advdw-dialog-table">
 					<thead>
 						<tr>
-							<td class="check-column"><input type="checkbox" class="advdw-check-all" checked aria-label="<?php esc_attr_e( 'Select all', 'advanced-dashboard-widgets' ); ?>"></td>
-							<th scope="col"><?php esc_html_e( 'Item', 'advanced-dashboard-widgets' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Type', 'advanced-dashboard-widgets' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Version', 'advanced-dashboard-widgets' ); ?></th>
-							<th scope="col" class="advdw-col-status"><span class="screen-reader-text"><?php esc_html_e( 'Status', 'advanced-dashboard-widgets' ); ?></span></th>
+							<td class="check-column"><input type="checkbox" class="advdw-check-all" checked aria-label="<?php esc_attr_e( 'Select all', 'telltale-widgets' ); ?>"></td>
+							<th scope="col"><?php esc_html_e( 'Item', 'telltale-widgets' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Type', 'telltale-widgets' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Version', 'telltale-widgets' ); ?></th>
+							<th scope="col" class="advdw-col-status"><span class="screen-reader-text"><?php esc_html_e( 'Status', 'telltale-widgets' ); ?></span></th>
 						</tr>
 					</thead>
 					<tbody></tbody>
@@ -2883,7 +2883,7 @@ class ADVDW_Dashboard {
 				<p class="advdw-dialog-summary" aria-live="polite"></p>
 			</div>
 			<div class="advdw-dialog-footer">
-				<button type="button" class="button" data-close><?php esc_html_e( 'Cancel', 'advanced-dashboard-widgets' ); ?></button>
+				<button type="button" class="button" data-close><?php esc_html_e( 'Cancel', 'telltale-widgets' ); ?></button>
 				<button type="button" class="button button-primary advdw-dialog-run"></button>
 			</div>
 		</dialog>

@@ -6,7 +6,7 @@
  * so they stay hidden on the dashboard and on every other admin screen
  * until their wording changes.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;

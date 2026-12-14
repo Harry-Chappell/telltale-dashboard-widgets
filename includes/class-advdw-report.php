@@ -7,7 +7,7 @@
  * keep it between requests. detail() is the full widget data, which the
  * dashboard shows and discards.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;

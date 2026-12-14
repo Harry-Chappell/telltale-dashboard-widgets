@@ -1,13 +1,13 @@
 <?php
 /**
- * REST endpoints used by Advanced Dashboard Dashboard (namespace advdw/v1).
+ * REST endpoints used by Telltale Console (namespace advdw/v1).
  *
  * Only /hello and /pair/exchange are reachable without a signature; the
  * exchange needs a one-time code an administrator approved. Everything
  * else needs a request signed by a connected dashboard, and /update also
  * needs a connection an administrator here allowed to install updates.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -171,7 +171,7 @@ class ADVDW_Rest {
 	public static function hello() {
 		return self::respond(
 			array(
-				'plugin'      => 'advanced-dashboard-widgets',
+				'plugin'      => 'telltale-widgets',
 				'version'     => ADVDW_VERSION,
 				'protocol'    => ADVDW_Crypto::PROTOCOL,
 				'home'        => home_url( '/' ),

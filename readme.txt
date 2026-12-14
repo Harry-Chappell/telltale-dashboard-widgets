@@ -1,4 +1,4 @@
-=== Advanced Dashboard Widgets ===
+=== Telltale Widgets ===
 Contributors: HarryChapp
 Tags: dashboard, updates, site health, error log, email
 Requires at least: 5.9
@@ -12,7 +12,7 @@ A complete site overview on your dashboard: updates, plugins, themes, content, s
 
 == Description ==
 
-Advanced Dashboard Widgets replaces guesswork with a clear, at-a-glance picture of your WordPress site, built entirely with native WordPress admin styling.
+Telltale Widgets replaces guesswork with a clear, at-a-glance picture of your WordPress site, built entirely with native WordPress admin styling.
 
 **System Overview**
 
@@ -64,18 +64,18 @@ Advanced Dashboard Widgets replaces guesswork with a clear, at-a-glance picture 
 * Your latest WordPress Site Health results, plus extra checks for HTTPS, object caching, autoloaded options, overdue cron events, background updates, the file editor, administrator accounts, unused plugins and themes, and disk space
 * Passed checks are tucked away so problems stand out
 
-**Connect to Advanced Dashboard Dashboard (optional)**
+**Connect to Telltale Console (optional)**
 
-* See this site alongside your other sites in Advanced Dashboard Dashboard, a hub you host yourself
+* See this site alongside your other sites in Telltale Console, a hub you host yourself
 * Off until an administrator approves a connection. Connections are read only unless an administrator also allows the dashboard to install updates. A dashboard can never log in, see passwords, or change settings or content
 * Every request from the dashboard is signed and checked, and appears in a connection activity log
-* Disconnect at any time under Settings → Dashboard Widgets
+* Disconnect at any time under Settings → Telltale Widgets
 
 The widgets are only shown to users who can manage options, and every action checks the matching WordPress capability, so `DISALLOW_FILE_MODS` and similar settings are respected.
 
 == External services ==
 
-This plugin can connect to the following third-party services. **The optional services are all turned off by default** and can be turned on under Settings → Dashboard Widgets. Nothing is sent until a dashboard widget needs the data, and results are cached for 12 hours.
+This plugin can connect to the following third-party services. **The optional services are all turned off by default** and can be turned on under Settings → Telltale Widgets. Nothing is sent until a dashboard widget needs the data, and results are cached for 12 hours.
 
 = ipinfo.io (optional, off by default) =
 
@@ -103,16 +103,16 @@ DNS records for the domain panel and the SPF/DKIM/DMARC email checks are normall
 * Privacy policy: https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/
 * Terms of use: https://www.cloudflare.com/website-terms/
 
-= Advanced Dashboard Dashboard (optional, off until you connect) =
+= Telltale Console (optional, off until you connect) =
 
-Advanced Dashboard Dashboard is a hub that shows many sites running this plugin in one place. You host it on your own server; it is not a third-party service. Nothing is sent until an administrator approves a connection, either from the dashboard or under Settings → Dashboard Widgets → Connections.
+Telltale Console is a hub that shows many sites running this plugin in one place. You host it on your own server; it is not a third-party service. Nothing is sent until an administrator approves a connection, either from the dashboard or under Settings → Telltale Widgets → Connections.
 
 When connected, only the dashboard you approved can request information, and every request must be signed with that dashboard's key. It can request:
 
 * A summary: WordPress, PHP and plugin versions, update counts, error counts, health check results, SSL, domain and email status, the site icon, and the site's admin email address. It contains no other email addresses, usernames or log contents, and the dashboard may keep it.
 * Full details, the same as these widgets show, when someone opens this site in the dashboard. These are not stored by the dashboard. Database names, hosts and usernames, and the error log's location on the server, are never sent.
 
-Connections are read only. An administrator who can install updates can also let a dashboard install them, with the "Allow dashboard updates" switch in the welcome banner (which also pre-ticks it for dashboards connected later), a tick box when approving, or "Allow updates" under Settings → Dashboard Widgets → Connections. The dashboard can then ask this site to install updates WordPress.org already offers it (WordPress, plugins, themes and translations), one at a time. Nothing else can be installed. The updates run as the administrator who allowed them, and stop if that user can no longer install updates. Each update is recorded in the connection activity log, and you can switch back to read only at any time. To turn remote updates off for every connection, add `define( 'ADVDW_DISABLE_REMOTE_UPDATES', true );` to wp-config.php (`DISALLOW_FILE_MODS` also turns them off).
+Connections are read only. An administrator who can install updates can also let a dashboard install them, with the "Allow dashboard updates" switch in the welcome banner (which also pre-ticks it for dashboards connected later), a tick box when approving, or "Allow updates" under Settings → Telltale Widgets → Connections. The dashboard can then ask this site to install updates WordPress.org already offers it (WordPress, plugins, themes and translations), one at a time. Nothing else can be installed. The updates run as the administrator who allowed them, and stop if that user can no longer install updates. Each update is recorded in the connection activity log, and you can switch back to read only at any time. To turn remote updates off for every connection, add `define( 'ADVDW_DISABLE_REMOTE_UPDATES', true );` to wp-config.php (`DISALLOW_FILE_MODS` also turns them off).
 
 While connecting, this site contacts the dashboard's address you entered or approved, to fetch its name and public key. When you disconnect, this site tells the dashboard. You can see every request in the connection activity log, and disconnect at any time. To turn connections off entirely, add `define( 'ADVDW_DISABLE_CONNECTIONS', true );` to wp-config.php.
 
@@ -130,7 +130,7 @@ To check whether your SSL certificate is valid and whether your debug.log file i
 
 1. Upload the `advanced-dashboard-widgets` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
 2. Activate the plugin through the Plugins screen.
-3. Visit your Dashboard. WordPress's default widgets are hidden automatically. Use the welcome banner (or Settings → Dashboard Widgets) to bring them back or enable the external lookups, then click Save and close.
+3. Visit your Dashboard. WordPress's default widgets are hidden automatically. Use the welcome banner (or Settings → Telltale Widgets) to bring them back or enable the external lookups, then click Save and close.
 
 You can rearrange, collapse or hide any widget using the dashboard's Screen Options, just like WordPress's own widgets.
 
@@ -181,7 +181,7 @@ Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and
 == Changelog ==
 
 = 1.1.0 =
-* New: optional connections to Advanced Dashboard Dashboard, a self-hosted hub for many sites. Off until an administrator approves a connection. Read only, unless an administrator also allows the dashboard to install updates.
+* New: optional connections to Telltale Console, a self-hosted hub for many sites. Off until an administrator approves a connection. Read only, unless an administrator also allows the dashboard to install updates.
 
 = 1.0.0 =
 * Initial release.
@@ -189,7 +189,7 @@ Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and
 == Upgrade Notice ==
 
 = 1.1.0 =
-Adds optional connections to Advanced Dashboard Dashboard, read only unless you allow updates. Nothing changes until you connect a dashboard.
+Adds optional connections to Telltale Console, read only unless you allow updates. Nothing changes until you connect a dashboard.
 
 = 1.0.0 =
 Initial release.

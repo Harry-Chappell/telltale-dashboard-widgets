@@ -8,7 +8,7 @@
  * installed. Updates run as the administrator who allowed them, with the
  * usual capability checks.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -73,7 +73,7 @@ class ADVDW_Remote_Update {
 				self::recheck( $type );
 			}
 		} catch ( Throwable $e ) {
-			$result = array( 'ok' => false, 'error' => __( 'The update stopped with an error.', 'advanced-dashboard-widgets' ) );
+			$result = array( 'ok' => false, 'error' => __( 'The update stopped with an error.', 'telltale-widgets' ) );
 		} finally {
 			wp_set_current_user( $previous );
 			delete_transient( self::LOCK );
@@ -104,10 +104,10 @@ class ADVDW_Remote_Update {
 
 	private static function type_label( $type ) {
 		$labels = array(
-			'plugin'       => __( 'Plugin', 'advanced-dashboard-widgets' ),
-			'theme'        => __( 'Theme', 'advanced-dashboard-widgets' ),
-			'core'         => __( 'WordPress', 'advanced-dashboard-widgets' ),
-			'translations' => __( 'Translations', 'advanced-dashboard-widgets' ),
+			'plugin'       => __( 'Plugin', 'telltale-widgets' ),
+			'theme'        => __( 'Theme', 'telltale-widgets' ),
+			'core'         => __( 'WordPress', 'telltale-widgets' ),
+			'translations' => __( 'Translations', 'telltale-widgets' ),
 		);
 		return isset( $labels[ $type ] ) ? $labels[ $type ] : $type;
 	}
@@ -166,8 +166,8 @@ class ADVDW_Remote_Update {
 				'ok'         => false,
 				'error_code' => $fs_failed ? 'unable_to_connect_to_filesystem' : 'update_failed',
 				'error'      => $fs_failed
-					? __( 'WordPress couldn\'t write to its files on this site. Updates need direct file access (no FTP details).', 'advanced-dashboard-widgets' )
-					: __( 'The update could not be completed.', 'advanced-dashboard-widgets' ),
+					? __( 'WordPress couldn\'t write to its files on this site. Updates need direct file access (no FTP details).', 'telltale-widgets' )
+					: __( 'The update could not be completed.', 'telltale-widgets' ),
 			);
 		}
 		return null;
@@ -176,14 +176,14 @@ class ADVDW_Remote_Update {
 	private static function update_plugin( $file ) {
 		$plugins = get_plugins();
 		if ( ! isset( $plugins[ $file ] ) ) {
-			return array( 'ok' => false, 'error' => __( 'That plugin isn\'t installed.', 'advanced-dashboard-widgets' ) );
+			return array( 'ok' => false, 'error' => __( 'That plugin isn\'t installed.', 'telltale-widgets' ) );
 		}
 		$name    = wp_strip_all_tags( $plugins[ $file ]['Name'] );
 		$from    = $plugins[ $file ]['Version'];
 		$updates = get_site_transient( 'update_plugins' );
 		$offer   = isset( $updates->response[ $file ] ) ? $updates->response[ $file ] : null;
 		if ( ! $offer || empty( $offer->package ) ) {
-			return array( 'ok' => false, 'name' => $name, 'from' => $from, 'error' => __( 'No update is available for this plugin any more. Refresh the site to see its current state.', 'advanced-dashboard-widgets' ) );
+			return array( 'ok' => false, 'name' => $name, 'from' => $from, 'error' => __( 'No update is available for this plugin any more. Refresh the site to see its current state.', 'telltale-widgets' ) );
 		}
 
 		$skin     = new WP_Ajax_Upgrader_Skin();
@@ -201,14 +201,14 @@ class ADVDW_Remote_Update {
 	private static function update_theme( $stylesheet ) {
 		$theme = wp_get_theme( $stylesheet );
 		if ( ! $theme->exists() ) {
-			return array( 'ok' => false, 'error' => __( 'That theme isn\'t installed.', 'advanced-dashboard-widgets' ) );
+			return array( 'ok' => false, 'error' => __( 'That theme isn\'t installed.', 'telltale-widgets' ) );
 		}
 		$name    = wp_strip_all_tags( $theme->get( 'Name' ) );
 		$from    = $theme->get( 'Version' );
 		$updates = get_site_transient( 'update_themes' );
 		$offer   = isset( $updates->response[ $stylesheet ] ) ? (array) $updates->response[ $stylesheet ] : null;
 		if ( ! $offer || empty( $offer['package'] ) ) {
-			return array( 'ok' => false, 'name' => $name, 'from' => $from, 'error' => __( 'No update is available for this theme any more. Refresh the site to see its current state.', 'advanced-dashboard-widgets' ) );
+			return array( 'ok' => false, 'name' => $name, 'from' => $from, 'error' => __( 'No update is available for this theme any more. Refresh the site to see its current state.', 'telltale-widgets' ) );
 		}
 
 		$skin     = new WP_Ajax_Upgrader_Skin();
@@ -235,7 +235,7 @@ class ADVDW_Remote_Update {
 			}
 		}
 		if ( ! $update ) {
-			return array( 'ok' => false, 'name' => 'WordPress', 'from' => $from, 'error' => __( 'That WordPress update is no longer offered. Refresh the site to see its current state.', 'advanced-dashboard-widgets' ) );
+			return array( 'ok' => false, 'name' => 'WordPress', 'from' => $from, 'error' => __( 'That WordPress update is no longer offered. Refresh the site to see its current state.', 'telltale-widgets' ) );
 		}
 
 		$skin     = new WP_Ajax_Upgrader_Skin();
@@ -251,24 +251,24 @@ class ADVDW_Remote_Update {
 	private static function update_translations() {
 		$updates = wp_get_translation_updates();
 		if ( ! $updates ) {
-			return array( 'ok' => true, 'name' => __( 'Translations', 'advanced-dashboard-widgets' ) );
+			return array( 'ok' => true, 'name' => __( 'Translations', 'telltale-widgets' ) );
 		}
 		$skin     = new WP_Ajax_Upgrader_Skin();
 		$upgrader = new Language_Pack_Upgrader( $skin );
 		$result   = $upgrader->bulk_upgrade( $updates, array( 'clear_update_cache' => true ) );
 		$fail     = self::failure( $result, $skin );
 		if ( $fail ) {
-			return array_merge( array( 'name' => __( 'Translations', 'advanced-dashboard-widgets' ) ), $fail );
+			return array_merge( array( 'name' => __( 'Translations', 'telltale-widgets' ) ), $fail );
 		}
 		$failed = is_array( $result ) ? count( array_filter( $result, 'is_wp_error' ) ) : 0;
 		if ( $failed ) {
 			return array(
 				'ok'    => false,
-				'name'  => __( 'Translations', 'advanced-dashboard-widgets' ),
+				'name'  => __( 'Translations', 'telltale-widgets' ),
 				/* translators: %d: count */
-				'error' => sprintf( _n( '%d translation could not be updated.', '%d translations could not be updated.', $failed, 'advanced-dashboard-widgets' ), $failed ),
+				'error' => sprintf( _n( '%d translation could not be updated.', '%d translations could not be updated.', $failed, 'telltale-widgets' ), $failed ),
 			);
 		}
-		return array( 'ok' => true, 'name' => __( 'Translations', 'advanced-dashboard-widgets' ), 'to' => '' );
+		return array( 'ok' => true, 'name' => __( 'Translations', 'telltale-widgets' ), 'to' => '' );
 	}
 }

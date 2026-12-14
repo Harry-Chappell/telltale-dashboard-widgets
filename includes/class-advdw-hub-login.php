@@ -10,7 +10,7 @@
  * password is stored or sent. Turning it off, disconnecting, or the chosen
  * user losing administrator rights stops it at once.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -75,11 +75,11 @@ class ADVDW_Hub_Login {
 		$id = isset( $_POST['connection'] ) ? sanitize_text_field( wp_unslash( $_POST['connection'] ) ) : '';
 		check_admin_referer( 'advdw_login_' . $id );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'advanced-dashboard-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
 		}
 		$connection = ADVDW_Connections::get( $id );
 		$user_id    = isset( $_POST['login_user'] ) ? absint( $_POST['login_user'] ) : 0;
-		$back       = admin_url( 'options-general.php?page=advanced-dashboard-widgets#advdw-connections' );
+		$back       = admin_url( 'options-general.php?page=' . ADVDW_Settings::PAGE . '#advdw-connections' );
 		if ( ! $connection || ( $user_id && ( ! self::available() || ! self::is_admin_user( $user_id ) ) ) ) {
 			wp_safe_redirect( $back );
 			exit;
@@ -115,7 +115,7 @@ class ADVDW_Hub_Login {
 	 * @return array|WP_Error { connection, user_id, hub_user }
 	 */
 	public static function verify( $token ) {
-		$fail = new WP_Error( 'advdw_login_invalid', __( 'This login link isn\'t valid. Open WP Admin from the dashboard again.', 'advanced-dashboard-widgets' ) );
+		$fail = new WP_Error( 'advdw_login_invalid', __( 'This login link isn\'t valid. Open WP Admin from the dashboard again.', 'telltale-widgets' ) );
 		if ( ! self::available() || ! preg_match( '/^([A-Za-z0-9_\-]{20,1000})\.([A-Za-z0-9_\-]{80,100})$/', (string) $token, $m ) ) {
 			return $fail;
 		}
@@ -133,18 +133,18 @@ class ADVDW_Hub_Login {
 		}
 		$expires = (int) $payload['e'];
 		if ( $expires < time() || $expires > time() + self::TTL + 30 ) {
-			return new WP_Error( 'advdw_login_expired', __( 'This login link has expired. Open WP Admin from the dashboard again.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'advdw_login_expired', __( 'This login link has expired. Open WP Admin from the dashboard again.', 'telltale-widgets' ) );
 		}
 		$user_id = self::login_user( $connection );
 		if ( ! $user_id || (int) $payload['u'] !== $user_id ) {
-			return new WP_Error( 'advdw_login_off', __( 'One-click login from the dashboard is turned off on this site.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'advdw_login_off', __( 'One-click login from the dashboard is turned off on this site.', 'telltale-widgets' ) );
 		}
 		if ( ! preg_match( '/^[A-Za-z0-9_\-]{16,64}$/', (string) $payload['j'] ) ) {
 			return $fail;
 		}
 		$used = 'advdw_hl_' . md5( $connection['id'] . '|' . $payload['j'] );
 		if ( get_transient( $used ) ) {
-			return new WP_Error( 'advdw_login_used', __( 'This login link has already been used. Open WP Admin from the dashboard again.', 'advanced-dashboard-widgets' ) );
+			return new WP_Error( 'advdw_login_used', __( 'This login link has already been used. Open WP Admin from the dashboard again.', 'telltale-widgets' ) );
 		}
 		set_transient( $used, 1, 2 * self::TTL + 60 );
 		return array(
@@ -163,7 +163,7 @@ class ADVDW_Hub_Login {
 			if ( 'advdw_login_invalid' === $result->get_error_code() ) {
 				ADVDW_Connections::log( 'login_rejected', '', '', $result->get_error_message() );
 			}
-			wp_die( esc_html( $result->get_error_message() ), esc_html__( 'Login link', 'advanced-dashboard-widgets' ), array( 'response' => 403 ) );
+			wp_die( esc_html( $result->get_error_message() ), esc_html__( 'Login link', 'telltale-widgets' ), array( 'response' => 403 ) );
 		}
 		$user = get_userdata( $result['user_id'] );
 		wp_clear_auth_cookie();
@@ -177,7 +177,7 @@ class ADVDW_Hub_Login {
 			$result['connection']['id'],
 			$result['connection']['hub_url'],
 			/* translators: 1: dashboard user's name, 2: WordPress username */
-			sprintf( __( '%1$s logged in as %2$s', 'advanced-dashboard-widgets' ), $result['hub_user'] ? $result['hub_user'] : __( 'Someone', 'advanced-dashboard-widgets' ), $user->user_login )
+			sprintf( __( '%1$s logged in as %2$s', 'telltale-widgets' ), $result['hub_user'] ? $result['hub_user'] : __( 'Someone', 'telltale-widgets' ), $user->user_login )
 		);
 		wp_safe_redirect( admin_url() );
 		exit;

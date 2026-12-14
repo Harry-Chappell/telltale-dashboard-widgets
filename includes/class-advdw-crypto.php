@@ -1,11 +1,11 @@
 <?php
 /**
- * Signing and encoding helpers for connections to Advanced Dashboard Dashboard.
+ * Signing and encoding helpers for connections to Telltale Console.
  *
  * Ed25519 signatures via libsodium (WordPress ships sodium_compat when the
  * PHP extension is missing). See docs/connection-protocol.md.
  *
- * @package AdvancedDashboardWidgets
+ * @package TelltaleWidgets
  */
 
 defined( 'ABSPATH' ) || exit;
