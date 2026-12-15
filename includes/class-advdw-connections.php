@@ -65,8 +65,8 @@ class ADVDW_Connections {
 	 */
 	public static function access_levels() {
 		return array(
-			'read'   => __( 'Read only', 'telltale-widgets' ),
-			'update' => __( 'Read and install updates', 'telltale-widgets' ),
+			'read'   => __( 'Read only', 'telltale-dashboard-widgets' ),
+			'update' => __( 'Read and install updates', 'telltale-dashboard-widgets' ),
 		);
 	}
 
@@ -268,22 +268,22 @@ class ADVDW_Connections {
 
 	private static function event_label( $event ) {
 		$labels = array(
-			'paired'           => __( 'Connected', 'telltale-widgets' ),
-			'pair_failed'      => __( 'Connection attempt failed', 'telltale-widgets' ),
-			'summary'          => __( 'Summary requested', 'telltale-widgets' ),
-			'detail'           => __( 'Full details requested', 'telltale-widgets' ),
-			'disconnected'     => __( 'Disconnected from this site', 'telltale-widgets' ),
-			'disconnected_hub' => __( 'Disconnected by the dashboard', 'telltale-widgets' ),
-			'rejected'         => __( 'Request rejected (invalid signature)', 'telltale-widgets' ),
-			'access_update'    => __( 'Allowed to install updates', 'telltale-widgets' ),
-			'access_read'      => __( 'Changed to read only', 'telltale-widgets' ),
-			'update_done'      => __( 'Update installed', 'telltale-widgets' ),
-			'update_failed'    => __( 'Update failed', 'telltale-widgets' ),
-			'update_refused'   => __( 'Update refused', 'telltale-widgets' ),
-			'login'            => __( 'Logged in from the dashboard', 'telltale-widgets' ),
-			'login_rejected'   => __( 'Login link rejected', 'telltale-widgets' ),
-			'login_on'         => __( 'One-click login turned on', 'telltale-widgets' ),
-			'login_off'        => __( 'One-click login turned off', 'telltale-widgets' ),
+			'paired'           => __( 'Connected', 'telltale-dashboard-widgets' ),
+			'pair_failed'      => __( 'Connection attempt failed', 'telltale-dashboard-widgets' ),
+			'summary'          => __( 'Summary requested', 'telltale-dashboard-widgets' ),
+			'detail'           => __( 'Full details requested', 'telltale-dashboard-widgets' ),
+			'disconnected'     => __( 'Disconnected from this site', 'telltale-dashboard-widgets' ),
+			'disconnected_hub' => __( 'Disconnected by the dashboard', 'telltale-dashboard-widgets' ),
+			'rejected'         => __( 'Request rejected (invalid signature)', 'telltale-dashboard-widgets' ),
+			'access_update'    => __( 'Allowed to install updates', 'telltale-dashboard-widgets' ),
+			'access_read'      => __( 'Changed to read only', 'telltale-dashboard-widgets' ),
+			'update_done'      => __( 'Update installed', 'telltale-dashboard-widgets' ),
+			'update_failed'    => __( 'Update failed', 'telltale-dashboard-widgets' ),
+			'update_refused'   => __( 'Update refused', 'telltale-dashboard-widgets' ),
+			'login'            => __( 'Logged in from the dashboard', 'telltale-dashboard-widgets' ),
+			'login_rejected'   => __( 'Login link rejected', 'telltale-dashboard-widgets' ),
+			'login_on'         => __( 'One-click login turned on', 'telltale-dashboard-widgets' ),
+			'login_off'        => __( 'One-click login turned off', 'telltale-dashboard-widgets' ),
 		);
 		return isset( $labels[ $event ] ) ? $labels[ $event ] : $event;
 	}
@@ -509,27 +509,27 @@ class ADVDW_Connections {
 		$hub    = is_wp_error( $params ) ? $params : self::fetch_hub( $params['hub'] );
 		?>
 		<div class="wrap advdw-connect">
-			<h1><?php esc_html_e( 'Connect to Telltale Console', 'telltale-widgets' ); ?></h1>
+			<h1><?php esc_html_e( 'Connect to Telltale Console', 'telltale-dashboard-widgets' ); ?></h1>
 			<?php if ( is_wp_error( $hub ) ) : ?>
 				<div class="notice notice-error inline"><p><?php echo esc_html( self::error_message( $hub->get_error_code() ) ); ?></p></div>
-				<p><a href="<?php echo esc_url( ADVDW_Settings::url() ); ?>"><?php esc_html_e( 'Go to Telltale Widgets settings', 'telltale-widgets' ); ?></a></p>
+				<p><a href="<?php echo esc_url( ADVDW_Settings::url() ); ?>"><?php esc_html_e( 'Go to Telltale Widgets settings', 'telltale-dashboard-widgets' ); ?></a></p>
 			<?php else : ?>
 				<div class="card" style="max-width:560px">
-					<p><?php esc_html_e( 'This dashboard is asking to connect to this site:', 'telltale-widgets' ); ?></p>
+					<p><?php esc_html_e( 'This dashboard is asking to connect to this site:', 'telltale-dashboard-widgets' ); ?></p>
 					<p style="font-size:1.3em;margin:.5em 0">
 						<strong><?php echo esc_html( $hub['name'] ); ?></strong><br>
 						<code><?php echo esc_html( wp_parse_url( $hub['url'], PHP_URL_HOST ) ); ?></code>
 					</p>
-					<p><?php esc_html_e( 'Only approve this if you set up this dashboard or trust whoever runs it. Check the address above carefully.', 'telltale-widgets' ); ?></p>
-					<h2><?php esc_html_e( 'If you approve, the dashboard can:', 'telltale-widgets' ); ?></h2>
+					<p><?php esc_html_e( 'Only approve this if you set up this dashboard or trust whoever runs it. Check the address above carefully.', 'telltale-dashboard-widgets' ); ?></p>
+					<h2><?php esc_html_e( 'If you approve, the dashboard can:', 'telltale-dashboard-widgets' ); ?></h2>
 					<ul style="list-style:disc;padding-left:1.5em">
-						<li><?php esc_html_e( 'See a summary of this site: versions, update counts, error counts, health check results, SSL, domain and email status, and the admin email address.', 'telltale-widgets' ); ?></li>
-						<li><?php esc_html_e( 'Show the same full details as these dashboard widgets when someone opens this site in the dashboard. Details are fetched on request and are not stored by the dashboard.', 'telltale-widgets' ); ?></li>
+						<li><?php esc_html_e( 'See a summary of this site: versions, update counts, error counts, health check results, SSL, domain and email status, and the admin email address.', 'telltale-dashboard-widgets' ); ?></li>
+						<li><?php esc_html_e( 'Show the same full details as these dashboard widgets when someone opens this site in the dashboard. Details are fetched on request and are not stored by the dashboard.', 'telltale-dashboard-widgets' ); ?></li>
 					</ul>
-					<h2><?php esc_html_e( 'It can\'t:', 'telltale-widgets' ); ?></h2>
+					<h2><?php esc_html_e( 'It can\'t:', 'telltale-dashboard-widgets' ); ?></h2>
 					<ul style="list-style:disc;padding-left:1.5em">
-						<li><?php esc_html_e( 'Log in, see any passwords, or change settings or content.', 'telltale-widgets' ); ?></li>
-						<li><?php esc_html_e( 'Install updates, unless you tick the box below.', 'telltale-widgets' ); ?></li>
+						<li><?php esc_html_e( 'Log in, see any passwords, or change settings or content.', 'telltale-dashboard-widgets' ); ?></li>
+						<li><?php esc_html_e( 'Install updates, unless you tick the box below.', 'telltale-dashboard-widgets' ); ?></li>
 					</ul>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 						<input type="hidden" name="action" value="advdw_connect_approve">
@@ -541,19 +541,19 @@ class ADVDW_Connections {
 							<p>
 								<label>
 									<input type="checkbox" name="allow_updates" value="1" <?php checked( self::default_allows_updates() ); ?>>
-									<?php esc_html_e( 'Also allow this dashboard to install updates', 'telltale-widgets' ); ?>
+									<?php esc_html_e( 'Also allow this dashboard to install updates', 'telltale-dashboard-widgets' ); ?>
 								</label>
-								<br><span class="description"><?php esc_html_e( 'Only updates WordPress.org already offers this site (WordPress, plugins, themes and translations), installed as you. Nothing else can be installed. You can turn this off at any time.', 'telltale-widgets' ); ?></span>
+								<br><span class="description"><?php esc_html_e( 'Only updates WordPress.org already offers this site (WordPress, plugins, themes and translations), installed as you. Nothing else can be installed. You can turn this off at any time.', 'telltale-dashboard-widgets' ); ?></span>
 							</p>
 						<?php else : ?>
-							<p><?php esc_html_e( 'Access level:', 'telltale-widgets' ); ?> <strong><?php echo esc_html( self::access_levels()['read'] ); ?></strong></p>
+							<p><?php esc_html_e( 'Access level:', 'telltale-dashboard-widgets' ); ?> <strong><?php echo esc_html( self::access_levels()['read'] ); ?></strong></p>
 						<?php endif; ?>
 						<p>
-							<button type="submit" name="decision" value="approve" class="button button-primary button-hero"><?php esc_html_e( 'Approve connection', 'telltale-widgets' ); ?></button>
-							<button type="submit" name="decision" value="cancel" class="button button-hero"><?php esc_html_e( 'Cancel', 'telltale-widgets' ); ?></button>
+							<button type="submit" name="decision" value="approve" class="button button-primary button-hero"><?php esc_html_e( 'Approve connection', 'telltale-dashboard-widgets' ); ?></button>
+							<button type="submit" name="decision" value="cancel" class="button button-hero"><?php esc_html_e( 'Cancel', 'telltale-dashboard-widgets' ); ?></button>
 						</p>
 					</form>
-					<p class="description"><?php esc_html_e( 'You can disconnect at any time under Settings → Telltale Widgets.', 'telltale-widgets' ); ?></p>
+					<p class="description"><?php esc_html_e( 'You can disconnect at any time under Settings → Telltale Widgets.', 'telltale-dashboard-widgets' ); ?></p>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -564,7 +564,7 @@ class ADVDW_Connections {
 	public static function handle_approve() {
 		check_admin_referer( 'advdw_connect' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
 		}
 		if ( ! self::enabled() ) {
 			self::redirect_to_settings( 'error', 'disabled' );
@@ -666,7 +666,7 @@ class ADVDW_Connections {
 	public static function handle_start() {
 		check_admin_referer( 'advdw_connect_start' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
 		}
 		if ( ! self::enabled() ) {
 			self::redirect_to_settings( 'error', 'disabled' );
@@ -720,7 +720,7 @@ class ADVDW_Connections {
 	 */
 	public static function handle_return() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified by the state value below.
 		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
@@ -785,7 +785,7 @@ class ADVDW_Connections {
 		$id = isset( $_POST['connection'] ) ? sanitize_text_field( wp_unslash( $_POST['connection'] ) ) : '';
 		check_admin_referer( 'advdw_disconnect_' . $id );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
 		}
 		$connection = self::get( $id );
 		if ( $connection ) {
@@ -801,7 +801,7 @@ class ADVDW_Connections {
 		$id = isset( $_POST['connection'] ) ? sanitize_text_field( wp_unslash( $_POST['connection'] ) ) : '';
 		check_admin_referer( 'advdw_access_' . $id );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
 		}
 		$connection = self::get( $id );
 		$access     = isset( $_POST['access'] ) ? sanitize_key( wp_unslash( $_POST['access'] ) ) : '';
@@ -847,15 +847,15 @@ class ADVDW_Connections {
 
 	private static function error_message( $code ) {
 		$messages = array(
-			'disabled'        => __( 'Connections are turned off on this site, or this server doesn\'t support the encryption they need (libsodium).', 'telltale-widgets' ),
-			'insecure'        => __( 'The dashboard address must start with https://.', 'telltale-widgets' ),
-			'invalid'         => __( 'That connection request isn\'t valid. Start again from the dashboard.', 'telltale-widgets' ),
-			'hub_unreachable' => __( 'The dashboard couldn\'t be reached. Check the address and try again.', 'telltale-widgets' ),
-			'not_a_hub'       => __( 'No Telltale Console was found at that address.', 'telltale-widgets' ),
-			'protocol'        => __( 'That dashboard needs a different version of Telltale Widgets. Update both and try again.', 'telltale-widgets' ),
-			'expired'         => __( 'The connection request expired or was started by someone else. Please start again.', 'telltale-widgets' ),
-			'exchange_failed' => __( 'The dashboard didn\'t complete the connection. Please try again.', 'telltale-widgets' ),
-			'cant_grant'      => __( 'Only an administrator who can install updates can allow a dashboard to install them, and remote updates must not be turned off on this site.', 'telltale-widgets' ),
+			'disabled'        => __( 'Connections are turned off on this site, or this server doesn\'t support the encryption they need (libsodium).', 'telltale-dashboard-widgets' ),
+			'insecure'        => __( 'The dashboard address must start with https://.', 'telltale-dashboard-widgets' ),
+			'invalid'         => __( 'That connection request isn\'t valid. Start again from the dashboard.', 'telltale-dashboard-widgets' ),
+			'hub_unreachable' => __( 'The dashboard couldn\'t be reached. Check the address and try again.', 'telltale-dashboard-widgets' ),
+			'not_a_hub'       => __( 'No Telltale Console was found at that address.', 'telltale-dashboard-widgets' ),
+			'protocol'        => __( 'That dashboard needs a different version of Telltale Widgets. Update both and try again.', 'telltale-dashboard-widgets' ),
+			'expired'         => __( 'The connection request expired or was started by someone else. Please start again.', 'telltale-dashboard-widgets' ),
+			'exchange_failed' => __( 'The dashboard didn\'t complete the connection. Please try again.', 'telltale-dashboard-widgets' ),
+			'cant_grant'      => __( 'Only an administrator who can install updates can allow a dashboard to install them, and remote updates must not be turned off on this site.', 'telltale-dashboard-widgets' ),
 		);
 		return isset( $messages[ $code ] ) ? $messages[ $code ] : $messages['invalid'];
 	}
@@ -867,11 +867,11 @@ class ADVDW_Connections {
 		$err = isset( $_GET['advdw_err'] ) ? sanitize_key( wp_unslash( $_GET['advdw_err'] ) ) : '';
 		// phpcs:enable
 		$notices = array(
-			'connected'    => array( 'success', __( 'Connected. This site now appears in your dashboard.', 'telltale-widgets' ) ),
-			'disconnected' => array( 'success', __( 'Disconnected. The dashboard can no longer request information from this site.', 'telltale-widgets' ) ),
-			'cancelled'    => array( 'info', __( 'The connection was cancelled.', 'telltale-widgets' ) ),
-			'access_update' => array( 'success', __( 'The dashboard can now install updates on this site. They run as you.', 'telltale-widgets' ) ),
-			'access_read'   => array( 'success', __( 'The dashboard is now read only.', 'telltale-widgets' ) ),
+			'connected'    => array( 'success', __( 'Connected. This site now appears in your dashboard.', 'telltale-dashboard-widgets' ) ),
+			'disconnected' => array( 'success', __( 'Disconnected. The dashboard can no longer request information from this site.', 'telltale-dashboard-widgets' ) ),
+			'cancelled'    => array( 'info', __( 'The connection was cancelled.', 'telltale-dashboard-widgets' ) ),
+			'access_update' => array( 'success', __( 'The dashboard can now install updates on this site. They run as you.', 'telltale-dashboard-widgets' ) ),
+			'access_read'   => array( 'success', __( 'The dashboard is now read only.', 'telltale-dashboard-widgets' ) ),
 			'error'        => array( 'error', self::error_message( $err ) ),
 		);
 		if ( isset( $notices[ $msg ] ) ) {
@@ -899,21 +899,21 @@ class ADVDW_Connections {
 				<span class="description">
 					<?php
 					/* translators: %s: username */
-					echo esc_html( sprintf( __( 'One-click login: on, as %s', 'telltale-widgets' ), $as->user_login ) );
+					echo esc_html( sprintf( __( 'One-click login: on, as %s', 'telltale-dashboard-widgets' ), $as->user_login ) );
 					?>
 				</span><br>
 				<input type="hidden" name="login_user" value="0">
-				<button type="submit" class="button button-small"><?php esc_html_e( 'Turn off one-click login', 'telltale-widgets' ); ?></button>
+				<button type="submit" class="button button-small"><?php esc_html_e( 'Turn off one-click login', 'telltale-dashboard-widgets' ); ?></button>
 			<?php else : ?>
-				<label for="advdw_login_<?php echo esc_attr( $connection['id'] ); ?>" class="description"><?php esc_html_e( 'One-click login from the dashboard, as:', 'telltale-widgets' ); ?></label><br>
+				<label for="advdw_login_<?php echo esc_attr( $connection['id'] ); ?>" class="description"><?php esc_html_e( 'One-click login from the dashboard, as:', 'telltale-dashboard-widgets' ); ?></label><br>
 				<select name="login_user" id="advdw_login_<?php echo esc_attr( $connection['id'] ); ?>">
 					<?php foreach ( ADVDW_Hub_Login::admin_users() as $admin ) : ?>
 						<option value="<?php echo esc_attr( $admin->ID ); ?>" <?php selected( (int) $admin->ID, get_current_user_id() ); ?>><?php echo esc_html( $admin->user_login ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<button type="submit" class="button button-small"><?php esc_html_e( 'Turn on', 'telltale-widgets' ); ?></button>
+				<button type="submit" class="button button-small"><?php esc_html_e( 'Turn on', 'telltale-dashboard-widgets' ); ?></button>
 				<?php if ( ! empty( $connection['login_user'] ) ) : ?>
-					<br><span class="description"><?php esc_html_e( 'Paused: the chosen user is no longer an administrator.', 'telltale-widgets' ); ?></span>
+					<br><span class="description"><?php esc_html_e( 'Paused: the chosen user is no longer an administrator.', 'telltale-dashboard-widgets' ); ?></span>
 				<?php endif; ?>
 			<?php endif; ?>
 		</form>
@@ -924,8 +924,8 @@ class ADVDW_Connections {
 		$connections = self::all();
 		$date_format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 		?>
-		<h2 id="advdw-connections"><?php esc_html_e( 'Connections', 'telltale-widgets' ); ?></h2>
-		<p><?php esc_html_e( 'Connect this site to a Telltale Console to see it alongside your other sites. A dashboard can only read information unless you allow it to install updates. Full details are fetched when someone views them and are not stored by the dashboard.', 'telltale-widgets' ); ?></p>
+		<h2 id="advdw-connections"><?php esc_html_e( 'Connections', 'telltale-dashboard-widgets' ); ?></h2>
+		<p><?php esc_html_e( 'Connect this site to a Telltale Console to see it alongside your other sites. A dashboard can only read information unless you allow it to install updates. Full details are fetched when someone views them and are not stored by the dashboard.', 'telltale-dashboard-widgets' ); ?></p>
 
 		<?php if ( ! self::enabled() ) : ?>
 			<div class="notice notice-warning inline"><p><?php echo esc_html( self::error_message( 'disabled' ) ); ?></p></div>
@@ -938,10 +938,10 @@ class ADVDW_Connections {
 			<table class="widefat striped" style="max-width:900px">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Dashboard', 'telltale-widgets' ); ?></th>
-						<th><?php esc_html_e( 'Access', 'telltale-widgets' ); ?></th>
-						<th><?php esc_html_e( 'Connected', 'telltale-widgets' ); ?></th>
-						<th><?php esc_html_e( 'Last request', 'telltale-widgets' ); ?></th>
+						<th><?php esc_html_e( 'Dashboard', 'telltale-dashboard-widgets' ); ?></th>
+						<th><?php esc_html_e( 'Access', 'telltale-dashboard-widgets' ); ?></th>
+						<th><?php esc_html_e( 'Connected', 'telltale-dashboard-widgets' ); ?></th>
+						<th><?php esc_html_e( 'Last request', 'telltale-dashboard-widgets' ); ?></th>
 						<th></th>
 					</tr>
 				</thead>
@@ -964,14 +964,14 @@ class ADVDW_Connections {
 									<br><span class="description">
 									<?php
 									/* translators: %s: username */
-									echo esc_html( sprintf( __( 'Updates run as %s', 'telltale-widgets' ), $granter->user_login ) );
+									echo esc_html( sprintf( __( 'Updates run as %s', 'telltale-dashboard-widgets' ), $granter->user_login ) );
 									?>
 									</span>
 									<?php
 								endif;
 							elseif ( 'update' === $connection['access'] ) :
 								?>
-								<br><span class="description"><?php esc_html_e( 'Update access is paused: the user who allowed it can no longer install updates, or remote updates are turned off.', 'telltale-widgets' ); ?></span>
+								<br><span class="description"><?php esc_html_e( 'Update access is paused: the user who allowed it can no longer install updates, or remote updates are turned off.', 'telltale-dashboard-widgets' ); ?></span>
 								<?php
 							endif;
 							$next = 'update' === $effective ? 'read' : 'update';
@@ -982,7 +982,7 @@ class ADVDW_Connections {
 									<input type="hidden" name="connection" value="<?php echo esc_attr( $connection['id'] ); ?>">
 									<input type="hidden" name="access" value="<?php echo esc_attr( $next ); ?>">
 									<?php wp_nonce_field( 'advdw_access_' . $connection['id'] ); ?>
-									<button type="submit" class="button button-small"><?php echo 'update' === $next ? esc_html__( 'Allow updates', 'telltale-widgets' ) : esc_html__( 'Make read only', 'telltale-widgets' ); ?></button>
+									<button type="submit" class="button button-small"><?php echo 'update' === $next ? esc_html__( 'Allow updates', 'telltale-dashboard-widgets' ) : esc_html__( 'Make read only', 'telltale-dashboard-widgets' ); ?></button>
 								</form>
 							<?php endif; ?>
 							<?php self::render_login_setting( $connection ); ?>
@@ -993,12 +993,12 @@ class ADVDW_Connections {
 								<br><span class="description">
 								<?php
 								/* translators: %s: username */
-								echo esc_html( sprintf( __( 'by %s', 'telltale-widgets' ), $user->user_login ) );
+								echo esc_html( sprintf( __( 'by %s', 'telltale-dashboard-widgets' ), $user->user_login ) );
 								?>
 								</span>
 							<?php endif; ?>
 							<?php if ( ! ADVDW_Crypto::unseal( $connection['site_secret'] ) ) : ?>
-								<br><span style="color:#b32d2e"><?php esc_html_e( 'Needs reconnecting (this site\'s security keys in wp-config.php have changed).', 'telltale-widgets' ); ?></span>
+								<br><span style="color:#b32d2e"><?php esc_html_e( 'Needs reconnecting (this site\'s security keys in wp-config.php have changed).', 'telltale-dashboard-widgets' ); ?></span>
 							<?php endif; ?>
 						</td>
 						<td><?php echo $connection['last_seen'] ? esc_html( wp_date( $date_format, (int) $connection['last_seen'] ) ) : '&mdash;'; ?></td>
@@ -1007,7 +1007,7 @@ class ADVDW_Connections {
 								<input type="hidden" name="action" value="advdw_disconnect">
 								<input type="hidden" name="connection" value="<?php echo esc_attr( $connection['id'] ); ?>">
 								<?php wp_nonce_field( 'advdw_disconnect_' . $connection['id'] ); ?>
-								<button type="submit" class="button button-link-delete"><?php esc_html_e( 'Disconnect', 'telltale-widgets' ); ?></button>
+								<button type="submit" class="button button-link-delete"><?php esc_html_e( 'Disconnect', 'telltale-dashboard-widgets' ); ?></button>
 							</form>
 						</td>
 					</tr>
@@ -1019,16 +1019,16 @@ class ADVDW_Connections {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:1em">
 			<input type="hidden" name="action" value="advdw_connect_start">
 			<?php wp_nonce_field( 'advdw_connect_start' ); ?>
-			<label for="advdw_hub_url"><strong><?php esc_html_e( 'Connect to a dashboard', 'telltale-widgets' ); ?></strong></label><br>
+			<label for="advdw_hub_url"><strong><?php esc_html_e( 'Connect to a dashboard', 'telltale-dashboard-widgets' ); ?></strong></label><br>
 			<input type="url" id="advdw_hub_url" name="hub" class="regular-text" placeholder="https://dashboard.example.com" required>
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Connect', 'telltale-widgets' ); ?></button>
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Connect', 'telltale-dashboard-widgets' ); ?></button>
 			<?php if ( self::updates_allowed() && self::can_grant_updates() ) : ?>
 				<br><label style="display:inline-block;margin-top:6px">
 					<input type="checkbox" name="allow_updates" value="1" <?php checked( self::default_allows_updates() ); ?>>
-					<?php esc_html_e( 'Also allow this dashboard to install updates', 'telltale-widgets' ); ?>
+					<?php esc_html_e( 'Also allow this dashboard to install updates', 'telltale-dashboard-widgets' ); ?>
 				</label>
 			<?php endif; ?>
-			<p class="description"><?php esc_html_e( 'Enter your dashboard\'s address. You\'ll be taken there to log in and approve the connection, then brought back here.', 'telltale-widgets' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Enter your dashboard\'s address. You\'ll be taken there to log in and approve the connection, then brought back here.', 'telltale-dashboard-widgets' ); ?></p>
 		</form>
 
 		<?php
@@ -1036,7 +1036,7 @@ class ADVDW_Connections {
 		if ( is_array( $log ) && $log ) :
 			?>
 			<details style="margin-top:1.5em;max-width:900px">
-				<summary><strong><?php esc_html_e( 'Connection activity', 'telltale-widgets' ); ?></strong></summary>
+				<summary><strong><?php esc_html_e( 'Connection activity', 'telltale-dashboard-widgets' ); ?></strong></summary>
 				<table class="widefat striped" style="margin-top:.5em">
 					<tbody>
 					<?php foreach ( array_slice( $log, 0, 50 ) as $entry ) : ?>

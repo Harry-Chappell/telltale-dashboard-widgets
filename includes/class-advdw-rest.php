@@ -171,7 +171,7 @@ class ADVDW_Rest {
 	public static function hello() {
 		return self::respond(
 			array(
-				'plugin'      => 'telltale-widgets',
+				'plugin'      => 'telltale-dashboard-widgets',
 				'version'     => ADVDW_VERSION,
 				'protocol'    => ADVDW_Crypto::PROTOCOL,
 				'home'        => home_url( '/' ),

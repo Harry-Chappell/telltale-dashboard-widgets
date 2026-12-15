@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 class ADVDW_Settings {
 
 	const OPTION = 'advdw_settings';
-	const PAGE   = 'telltale-widgets';
+	const PAGE   = 'telltale-dashboard-widgets';
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_page' ) );
@@ -30,52 +30,52 @@ class ADVDW_Settings {
 		return array(
 			'hide_core_widgets' => array(
 				'section'     => 'dashboard',
-				'label'       => __( 'Hide default dashboard widgets', 'telltale-widgets' ),
-				'description' => __( 'Hides WordPress\'s At a Glance, Activity, Quick Draft, Site Health Status and Events & News widgets, since this plugin covers the same information. The Welcome panel and widgets from other plugins are not affected.', 'telltale-widgets' ),
+				'label'       => __( 'Hide default dashboard widgets', 'telltale-dashboard-widgets' ),
+				'description' => __( 'Hides WordPress\'s At a Glance, Activity, Quick Draft, Site Health Status and Events & News widgets, since this plugin covers the same information. The Welcome panel and widgets from other plugins are not affected.', 'telltale-dashboard-widgets' ),
 			),
 			'disable_comments'  => array(
 				'section'     => 'cleanup',
-				'label'       => __( 'Disable comments site-wide', 'telltale-widgets' ),
-				'description' => __( 'Closes comments and pingbacks on every post type, hides existing comments on the site, and removes Comments from the admin menu and toolbar. Existing comments are kept, so turning this off brings everything back.', 'telltale-widgets' ),
+				'label'       => __( 'Disable comments site-wide', 'telltale-dashboard-widgets' ),
+				'description' => __( 'Closes comments and pingbacks on every post type, hides existing comments on the site, and removes Comments from the admin menu and toolbar. Existing comments are kept, so turning this off brings everything back.', 'telltale-dashboard-widgets' ),
 			),
 			'hide_settings_widget' => array(
 				'section'     => 'dashboard',
-				'label'       => __( 'Hide the welcome banner', 'telltale-widgets' ),
-				'description' => __( 'Hides the welcome banner at the top of the dashboard. Untick this to show it again.', 'telltale-widgets' ),
+				'label'       => __( 'Hide the welcome banner', 'telltale-dashboard-widgets' ),
+				'description' => __( 'Hides the welcome banner at the top of the dashboard. Untick this to show it again.', 'telltale-dashboard-widgets' ),
 			),
 			'ip_lookup'         => array(
 				'section'     => 'services',
-				'label'       => __( 'Hosting location', 'telltale-widgets' ),
+				'label'       => __( 'Hosting location', 'telltale-dashboard-widgets' ),
 				'description' => sprintf(
 					/* translators: %s: service name */
-					__( 'Looks up your server\'s public IP address, location and network provider using %s. Your server\'s IP address is shared with this service.', 'telltale-widgets' ),
+					__( 'Looks up your server\'s public IP address, location and network provider using %s. Your server\'s IP address is shared with this service.', 'telltale-dashboard-widgets' ),
 					'<a href="https://ipinfo.io/" target="_blank" rel="noopener">ipinfo.io</a>'
 				),
 			),
 			'rdap_lookup'       => array(
 				'section'     => 'services',
-				'label'       => __( 'Domain registration details', 'telltale-widgets' ),
+				'label'       => __( 'Domain registration details', 'telltale-dashboard-widgets' ),
 				'description' => sprintf(
 					/* translators: %s: service name */
-					__( 'Fetches registrar, registration and expiry dates for your domain using %s, which forwards the request to your domain registry. Your site\'s domain name is shared.', 'telltale-widgets' ),
+					__( 'Fetches registrar, registration and expiry dates for your domain using %s, which forwards the request to your domain registry. Your site\'s domain name is shared.', 'telltale-dashboard-widgets' ),
 					'<a href="https://about.rdap.org/" target="_blank" rel="noopener">rdap.org</a>'
 				),
 			),
 			'php_releases'      => array(
 				'section'     => 'services',
-				'label'       => __( 'Latest PHP releases', 'telltale-widgets' ),
+				'label'       => __( 'Latest PHP releases', 'telltale-dashboard-widgets' ),
 				'description' => sprintf(
 					/* translators: %s: service name */
-					__( 'Checks your PHP version against the latest release and support dates for its branch, using %s. No site details are sent, but php.net receives your server\'s IP address with the request.', 'telltale-widgets' ),
+					__( 'Checks your PHP version against the latest release and support dates for its branch, using %s. No site details are sent, but php.net receives your server\'s IP address with the request.', 'telltale-dashboard-widgets' ),
 					'<a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener">php.net</a>'
 				),
 			),
 			'doh_fallback'      => array(
 				'section'     => 'services',
-				'label'       => __( 'DNS lookup fallback', 'telltale-widgets' ),
+				'label'       => __( 'DNS lookup fallback', 'telltale-dashboard-widgets' ),
 				'description' => sprintf(
 					/* translators: %s: service name */
-					__( 'DNS records are normally looked up with your server\'s own resolver. If that isn\'t available, use %s instead. Your site\'s domain and email sending domain are shared.', 'telltale-widgets' ),
+					__( 'DNS records are normally looked up with your server\'s own resolver. If that isn\'t available, use %s instead. Your site\'s domain and email sending domain are shared.', 'telltale-dashboard-widgets' ),
 					'<a href="https://one.one.one.one/" target="_blank" rel="noopener">Cloudflare DNS-over-HTTPS</a>'
 				),
 			),
@@ -89,9 +89,9 @@ class ADVDW_Settings {
 	 */
 	public static function sections() {
 		return array(
-			'dashboard' => __( 'Dashboard', 'telltale-widgets' ),
-			'cleanup'   => __( 'Clean-up', 'telltale-widgets' ),
-			'services'  => __( 'External services', 'telltale-widgets' ),
+			'dashboard' => __( 'Dashboard', 'telltale-dashboard-widgets' ),
+			'cleanup'   => __( 'Clean-up', 'telltale-dashboard-widgets' ),
+			'services'  => __( 'External services', 'telltale-dashboard-widgets' ),
 		);
 	}
 
@@ -204,22 +204,22 @@ class ADVDW_Settings {
 		$access  = self::access();
 		$me      = wp_get_current_user();
 		$ip      = self::client_ip();
-		$choices = array( 'admins' => __( 'Administrators only', 'telltale-widgets' ) );
+		$choices = array( 'admins' => __( 'Administrators only', 'telltale-dashboard-widgets' ) );
 
 		/* translators: %s: username */
-		$choices[ 'user:' . $me->ID ] = sprintf( __( 'Only me (%s)', 'telltale-widgets' ), $me->user_login );
+		$choices[ 'user:' . $me->ID ] = sprintf( __( 'Only me (%s)', 'telltale-dashboard-widgets' ), $me->user_login );
 		if ( 'user' === $access['scope'] && $access['user'] !== $me->ID ) {
 			$other = get_userdata( $access['user'] );
 			/* translators: %s: username */
-			$choices[ 'user:' . $access['user'] ] = sprintf( __( 'Only %s', 'telltale-widgets' ), $other ? $other->user_login : '#' . $access['user'] );
+			$choices[ 'user:' . $access['user'] ] = sprintf( __( 'Only %s', 'telltale-dashboard-widgets' ), $other ? $other->user_login : '#' . $access['user'] );
 		}
 		if ( $ip ) {
 			/* translators: %s: IP address */
-			$choices[ 'ip:' . $ip ] = sprintf( __( 'Only my IP address (%s)', 'telltale-widgets' ), $ip );
+			$choices[ 'ip:' . $ip ] = sprintf( __( 'Only my IP address (%s)', 'telltale-dashboard-widgets' ), $ip );
 		}
 		if ( 'ip' === $access['scope'] && $access['ip'] !== $ip ) {
 			/* translators: %s: IP address */
-			$choices[ 'ip:' . $access['ip'] ] = sprintf( __( 'Only IP address %s', 'telltale-widgets' ), $access['ip'] );
+			$choices[ 'ip:' . $access['ip'] ] = sprintf( __( 'Only IP address %s', 'telltale-dashboard-widgets' ), $access['ip'] );
 		}
 		return $choices;
 	}
@@ -264,10 +264,10 @@ class ADVDW_Settings {
 	public static function render_access_field() {
 		?>
 		<fieldset>
-			<legend class="screen-reader-text"><?php esc_html_e( 'Enable for', 'telltale-widgets' ); ?></legend>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Enable for', 'telltale-dashboard-widgets' ); ?></legend>
 			<?php self::render_access_radios( 'advdw_enabled_for', true ); ?>
 		</fieldset>
-		<p class="description"><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard, without this plugin\'s widgets, tools or welcome banner. This settings page stays available to all administrators, so access can always be changed here. If your IP address changes, the plugin switches off until you choose your new one.', 'telltale-widgets' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard, without this plugin\'s widgets, tools or welcome banner. This settings page stays available to all administrators, so access can always be changed here. If your IP address changes, the plugin switches off until you choose your new one.', 'telltale-dashboard-widgets' ); ?></p>
 		<?php
 	}
 
@@ -302,7 +302,7 @@ class ADVDW_Settings {
 	}
 
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'telltale-widgets' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'telltale-dashboard-widgets' ) . '</a>' );
 		return $links;
 	}
 
@@ -312,8 +312,8 @@ class ADVDW_Settings {
 
 	public static function register_page() {
 		add_options_page(
-			__( 'Telltale Widgets', 'telltale-widgets' ),
-			__( 'Telltale Widgets', 'telltale-widgets' ),
+			__( 'Telltale Widgets', 'telltale-dashboard-widgets' ),
+			__( 'Telltale Widgets', 'telltale-dashboard-widgets' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
@@ -344,7 +344,7 @@ class ADVDW_Settings {
 
 		add_settings_field(
 			'advdw_enabled_for',
-			__( 'Enable for', 'telltale-widgets' ),
+			__( 'Enable for', 'telltale-dashboard-widgets' ),
 			array( __CLASS__, 'render_access_field' ),
 			self::PAGE,
 			'dashboard'
@@ -415,7 +415,7 @@ class ADVDW_Settings {
 	}
 
 	public static function render_services_intro() {
-		echo '<p>' . esc_html__( 'These optional features send a small amount of information to a third-party service. They are all off by default. Results are cached for 12 hours, and nothing is sent until a dashboard widget needs the data.', 'telltale-widgets' ) . '</p>';
+		echo '<p>' . esc_html__( 'These optional features send a small amount of information to a third-party service. They are all off by default. Results are cached for 12 hours, and nothing is sent until a dashboard widget needs the data.', 'telltale-dashboard-widgets' ) . '</p>';
 	}
 
 	public static function render_field( $args ) {
@@ -425,7 +425,7 @@ class ADVDW_Settings {
 		?>
 		<label for="<?php echo esc_attr( $args['label_for'] ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( $args['label_for'] ); ?>" name="<?php echo esc_attr( self::OPTION . '[' . $key . ']' ); ?>" value="1" <?php checked( $value ); ?>>
-			<?php esc_html_e( 'Enable', 'telltale-widgets' ); ?>
+			<?php esc_html_e( 'Enable', 'telltale-dashboard-widgets' ); ?>
 		</label>
 		<p class="description"><?php echo wp_kses( $fields[ $key ]['description'], array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) ); ?></p>
 		<?php
@@ -448,7 +448,7 @@ class ADVDW_Settings {
 		$link     = '<a href="%1$s" target="_blank" rel="noopener">%2$s</a>';
 		$services_desc = sprintf(
 			/* translators: 1: ipinfo.io link, 2: rdap.org link, 3: php.net link, 4: Cloudflare link */
-			__( 'Adds hosting location, domain registration and expiry dates, latest PHP release checks, and a DNS fallback. Your server\'s IP address and domain are shared with %1$s, %2$s, %3$s and %4$s. Results are cached for 12 hours.', 'telltale-widgets' ),
+			__( 'Adds hosting location, domain registration and expiry dates, latest PHP release checks, and a DNS fallback. Your server\'s IP address and domain are shared with %1$s, %2$s, %3$s and %4$s. Results are cached for 12 hours.', 'telltale-dashboard-widgets' ),
 			sprintf( $link, 'https://ipinfo.io/', 'ipinfo.io' ),
 			sprintf( $link, 'https://about.rdap.org/', 'rdap.org' ),
 			sprintf( $link, 'https://www.php.net/', 'php.net' ),
@@ -476,37 +476,37 @@ class ADVDW_Settings {
 				<input type="checkbox" id="advdw_welcome_hide_core_widgets" name="<?php echo esc_attr( self::OPTION . '[hide_core_widgets]' ); ?>" value="1" <?php checked( self::enabled( 'hide_core_widgets' ) ); ?>>
 				<label for="advdw_welcome_hide_core_widgets">
 					<strong><?php echo esc_html( $fields['hide_core_widgets']['label'] ); ?></strong>
-					<span><?php esc_html_e( 'Removes At a Glance, Activity, Quick Draft, Site Health Status and Events & News, which this plugin replaces. Other plugins\' widgets stay.', 'telltale-widgets' ); ?></span>
+					<span><?php esc_html_e( 'Removes At a Glance, Activity, Quick Draft, Site Health Status and Events & News, which this plugin replaces. Other plugins\' widgets stay.', 'telltale-dashboard-widgets' ); ?></span>
 				</label>
 			</div>
 			<div class="advdw-welcome-setting">
 				<input type="checkbox" id="advdw_welcome_external_services" name="<?php echo esc_attr( self::OPTION . '[external_services]' ); ?>" value="1" <?php checked( $all_on ); ?>>
 				<label for="advdw_welcome_external_services">
-					<strong><?php esc_html_e( 'Enable external lookups', 'telltale-widgets' ); ?></strong>
+					<strong><?php esc_html_e( 'Enable external lookups', 'telltale-dashboard-widgets' ); ?></strong>
 					<span><?php echo wp_kses( $services_desc, $allow ); ?></span>
 				</label>
 			</div>
 			<fieldset class="advdw-welcome-setting advdw-welcome-access">
-				<legend><strong><?php esc_html_e( 'Enable for', 'telltale-widgets' ); ?></strong></legend>
+				<legend><strong><?php esc_html_e( 'Enable for', 'telltale-dashboard-widgets' ); ?></strong></legend>
 				<?php self::render_access_radios( 'advdw_welcome_enabled_for' ); ?>
-				<span><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard.', 'telltale-widgets' ); ?></span>
+				<span><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard.', 'telltale-dashboard-widgets' ); ?></span>
 			</fieldset>
 			<?php if ( $updates ) : ?>
 				<div class="advdw-welcome-setting advdw-welcome-updates">
 					<input type="hidden" name="<?php echo esc_attr( self::OPTION . '[remote_updates_shown]' ); ?>" value="1">
 					<input type="checkbox" id="advdw_welcome_remote_updates" name="<?php echo esc_attr( self::OPTION . '[remote_updates]' ); ?>" value="1" <?php checked( $checked ); ?>>
 					<label for="advdw_welcome_remote_updates">
-						<strong><?php esc_html_e( 'Allow dashboard updates', 'telltale-widgets' ); ?></strong>
+						<strong><?php esc_html_e( 'Allow dashboard updates', 'telltale-dashboard-widgets' ); ?></strong>
 						<span>
 							<?php
 							if ( $connected ) {
 								printf(
 									/* translators: %d: number of connected dashboards */
-									esc_html( _n( 'Lets your connected Telltale Console install the updates WordPress.org offers this site, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates WordPress.org offers this site, as you, one at a time.', $connected, 'telltale-widgets' ) ),
+									esc_html( _n( 'Lets your connected Telltale Console install the updates WordPress.org offers this site, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates WordPress.org offers this site, as you, one at a time.', $connected, 'telltale-dashboard-widgets' ) ),
 									(int) $connected
 								);
 							} else {
-								esc_html_e( 'If you connect this site to a Telltale Console, let it install the updates WordPress.org offers this site, as you, one at a time. You still approve each connection.', 'telltale-widgets' );
+								esc_html_e( 'If you connect this site to a Telltale Console, let it install the updates WordPress.org offers this site, as you, one at a time. You still approve each connection.', 'telltale-dashboard-widgets' );
 							}
 							?>
 						</span>
@@ -514,8 +514,8 @@ class ADVDW_Settings {
 				</div>
 			<?php endif; ?>
 			<div class="advdw-welcome-actions">
-				<button type="submit" class="button button-hero advdw-welcome-primary" name="<?php echo esc_attr( self::OPTION . '[hide_settings_widget]' ); ?>" value="1"><?php esc_html_e( 'Save and close', 'telltale-widgets' ); ?></button>
-				<a class="advdw-welcome-secondary" href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'More settings', 'telltale-widgets' ); ?> &rarr;</a>
+				<button type="submit" class="button button-hero advdw-welcome-primary" name="<?php echo esc_attr( self::OPTION . '[hide_settings_widget]' ); ?>" value="1"><?php esc_html_e( 'Save and close', 'telltale-dashboard-widgets' ); ?></button>
+				<a class="advdw-welcome-secondary" href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'More settings', 'telltale-dashboard-widgets' ); ?> &rarr;</a>
 			</div>
 		</form>
 		<?php
@@ -531,7 +531,7 @@ class ADVDW_Settings {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Telltale Widgets', 'telltale-widgets' ); ?></h1>
+			<h1><?php esc_html_e( 'Telltale Widgets', 'telltale-dashboard-widgets' ); ?></h1>
 			<?php ADVDW_Connections::render_messages(); ?>
 			<form action="options.php" method="post">
 				<?php

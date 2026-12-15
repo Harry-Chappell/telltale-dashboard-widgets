@@ -23,14 +23,14 @@ This is the contract between **Telltale Widgets** (ADW in code and below, instal
 
 | Method & route | Auth | Purpose |
 |---|---|---|
-| `GET /advdw/v1/hello` | none | Discovery: `{ plugin, version, protocol, home, connect_url }`. `plugin` is `"telltale-widgets"` (builds from before the rename sent `"advanced-dashboard-widgets"`; the hub accepts both). Lets the hub detect whether ADW is installed, the site's canonical address (`home`, after any redirects such as to `www.`), and where to send the user to approve. |
+| `GET /advdw/v1/hello` | none | Discovery: `{ plugin, version, protocol, home, connect_url }`. `plugin` is `"telltale-dashboard-widgets"` (builds from before the rename sent `"advanced-dashboard-widgets"`; the hub accepts both). Lets the hub detect whether ADW is installed, the site's canonical address (`home`, after any redirects such as to `www.`), and where to send the user to approve. |
 | `POST /advdw/v1/pair/exchange` | one-time code + PKCE verifier | Hub-started pairing, step 3 (below). |
 | `GET /advdw/v1/summary` | signed (hub key) | The summary. Safe for the hub to store. |
 | `GET /advdw/v1/detail?sections=a,b` | signed (hub key) | Full live detail. **The hub must not store it.** Sections: `core, plugins, themes, content, server, database, domain, email, errors, health, debug`. Leave out `sections` for all of them. |
 | `POST /advdw/v1/update` | signed (hub key) + `update` access | Installs one offered update. Body `{ "type": "plugin" \| "theme" \| "core" \| "translations", "item": "<plugin file \| theme stylesheet \| core version \| empty>" }`. See *Remote updates*. |
 | `POST /advdw/v1/disconnect` | signed (hub key) | Hub removes this site. The site deletes the connection. |
 
-Approval screen (browser): `{admin}/options-general.php?page=telltale-widgets&advdw-connect=1&hub=…&state=…&challenge=…&return=…`
+Approval screen (browser): `{admin}/options-general.php?page=telltale-dashboard-widgets&advdw-connect=1&hub=…&state=…&challenge=…&return=…`
 
 ### On the hub (ADD, namespace `add/v1`)
 
@@ -43,7 +43,7 @@ Approval screen (browser): `{admin}/options-general.php?page=telltale-widgets&ad
 
 ## Pairing started from ADD (the hub)
 
-1. **Detect.** The hub calls `GET {site}/?rest_route=/advdw/v1/hello`. A 404 or a missing route means ADW isn't installed. The hub then sends the pairing window to `{site}/wp-admin/plugin-install.php?tab=plugin-information&plugin=telltale-widgets` and polls `hello` until it answers.
+1. **Detect.** The hub calls `GET {site}/?rest_route=/advdw/v1/hello`. A 404 or a missing route means ADW isn't installed. The hub then sends the pairing window to `{site}/wp-admin/plugin-install.php?tab=plugin-information&plugin=telltale-dashboard-widgets` and polls `hello` until it answers.
 2. **Approve on the site.** The hub creates `state` and `code_verifier`, keeps both server-side against the current user, and sends the browser to `connect_url` with these parameters:
    - `advdw-connect=1`
    - `hub` = the hub's origin, e.g. `https://add.example.com`

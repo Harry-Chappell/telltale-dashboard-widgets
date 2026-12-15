@@ -193,12 +193,12 @@ class ADVDW_Error_Log {
 
 	public static function levels() {
 		return array(
-			'fatal'      => __( 'Fatal', 'telltale-widgets' ),
-			'warning'    => __( 'Warning', 'telltale-widgets' ),
-			'notice'     => __( 'Notice', 'telltale-widgets' ),
-			'deprecated' => __( 'Deprecated', 'telltale-widgets' ),
-			'database'   => __( 'Database', 'telltale-widgets' ),
-			'other'      => __( 'Other', 'telltale-widgets' ),
+			'fatal'      => __( 'Fatal', 'telltale-dashboard-widgets' ),
+			'warning'    => __( 'Warning', 'telltale-dashboard-widgets' ),
+			'notice'     => __( 'Notice', 'telltale-dashboard-widgets' ),
+			'deprecated' => __( 'Deprecated', 'telltale-dashboard-widgets' ),
+			'database'   => __( 'Database', 'telltale-dashboard-widgets' ),
+			'other'      => __( 'Other', 'telltale-dashboard-widgets' ),
 		);
 	}
 
@@ -314,8 +314,8 @@ class ADVDW_Error_Log {
 
 	public static function register_page() {
 		add_management_page(
-			__( 'Error Log', 'telltale-widgets' ),
-			__( 'Error Log', 'telltale-widgets' ),
+			__( 'Error Log', 'telltale-dashboard-widgets' ),
+			__( 'Error Log', 'telltale-dashboard-widgets' ),
 			advdw_capability(),
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
@@ -324,13 +324,13 @@ class ADVDW_Error_Log {
 
 	public static function download() {
 		if ( ! current_user_can( advdw_capability() ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-widgets' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
 		}
 		check_admin_referer( 'advdw_download_log' );
 
 		$path = self::path();
 		if ( ! $path ) {
-			wp_die( esc_html__( 'No error log was found.', 'telltale-widgets' ), 404 );
+			wp_die( esc_html__( 'No error log was found.', 'telltale-dashboard-widgets' ), 404 );
 		}
 
 		nocache_headers();
@@ -351,15 +351,15 @@ class ADVDW_Error_Log {
 		// phpcs:enable
 		?>
 		<div class="wrap advdw-log-page">
-			<h1 class="wp-heading-inline"><?php esc_html_e( 'Error Log', 'telltale-widgets' ); ?></h1>
+			<h1 class="wp-heading-inline"><?php esc_html_e( 'Error Log', 'telltale-dashboard-widgets' ); ?></h1>
 			<?php if ( $info ) : ?>
-				<a href="<?php echo esc_url( self::download_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Download', 'telltale-widgets' ); ?></a>
+				<a href="<?php echo esc_url( self::download_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Download', 'telltale-dashboard-widgets' ); ?></a>
 			<?php endif; ?>
 			<hr class="wp-header-end">
 
 			<?php if ( ! $info ) : ?>
 				<div class="notice notice-info inline"><p>
-					<?php esc_html_e( 'No readable error log was found. Enable logging by adding the following to wp-config.php:', 'telltale-widgets' ); ?>
+					<?php esc_html_e( 'No readable error log was found. Enable logging by adding the following to wp-config.php:', 'telltale-dashboard-widgets' ); ?>
 				</p><p><code>define( 'WP_DEBUG', true );</code><br><code>define( 'WP_DEBUG_LOG', true );</code><br><code>define( 'WP_DEBUG_DISPLAY', false );</code></p></div>
 				</div>
 				<?php
@@ -373,24 +373,24 @@ class ADVDW_Error_Log {
 				&middot;
 				<?php
 				/* translators: %s: human time diff */
-				printf( esc_html__( 'last written %s ago', 'telltale-widgets' ), esc_html( human_time_diff( $info['modified'] ) ) );
+				printf( esc_html__( 'last written %s ago', 'telltale-dashboard-widgets' ), esc_html( human_time_diff( $info['modified'] ) ) );
 				?>
 			</p>
 
 			<?php if ( self::is_exposed() ) : ?>
 				<div class="notice notice-error inline"><p>
-					<strong><?php esc_html_e( 'This log file is publicly accessible:', 'telltale-widgets' ); ?></strong>
+					<strong><?php esc_html_e( 'This log file is publicly accessible:', 'telltale-dashboard-widgets' ); ?></strong>
 					<a href="<?php echo esc_url( $info['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $info['url'] ); ?></a>.
-					<?php esc_html_e( 'Anyone can read it. Move it outside the web root by setting WP_DEBUG_LOG to a path, or block access in your server config.', 'telltale-widgets' ); ?>
+					<?php esc_html_e( 'Anyone can read it. Move it outside the web root by setting WP_DEBUG_LOG to a path, or block access in your server config.', 'telltale-dashboard-widgets' ); ?>
 				</p></div>
 			<?php endif; ?>
 
 			<ul class="subsubsub">
-				<li><a href="<?php echo esc_url( self::page_url( array( 'limit' => $limit ) ) ); ?>" class="<?php echo 'entries' === $view && ! $level ? 'current' : ''; ?>"><?php esc_html_e( 'All entries', 'telltale-widgets' ); ?></a> |</li>
+				<li><a href="<?php echo esc_url( self::page_url( array( 'limit' => $limit ) ) ); ?>" class="<?php echo 'entries' === $view && ! $level ? 'current' : ''; ?>"><?php esc_html_e( 'All entries', 'telltale-dashboard-widgets' ); ?></a> |</li>
 				<?php foreach ( $levels as $key => $label ) : ?>
 					<li><a href="<?php echo esc_url( self::page_url( array( 'level' => $key, 'limit' => $limit ) ) ); ?>" class="<?php echo $level === $key ? 'current' : ''; ?>"><?php echo esc_html( $label ); ?></a> |</li>
 				<?php endforeach; ?>
-				<li><a href="<?php echo esc_url( self::page_url( array( 'view' => 'raw' ) ) ); ?>" class="<?php echo 'raw' === $view ? 'current' : ''; ?>"><?php esc_html_e( 'Raw', 'telltale-widgets' ); ?></a></li>
+				<li><a href="<?php echo esc_url( self::page_url( array( 'view' => 'raw' ) ) ); ?>" class="<?php echo 'raw' === $view ? 'current' : ''; ?>"><?php esc_html_e( 'Raw', 'telltale-dashboard-widgets' ); ?></a></li>
 			</ul>
 
 			<div class="tablenav top">
@@ -402,18 +402,18 @@ class ADVDW_Error_Log {
 					<?php if ( 'raw' === $view ) : ?>
 						<input type="hidden" name="view" value="raw">
 					<?php endif; ?>
-					<label for="advdw-limit" class="screen-reader-text"><?php esc_html_e( 'Entries to show', 'telltale-widgets' ); ?></label>
+					<label for="advdw-limit" class="screen-reader-text"><?php esc_html_e( 'Entries to show', 'telltale-dashboard-widgets' ); ?></label>
 					<select name="limit" id="advdw-limit">
 						<?php foreach ( array( 50, 200, 500, 1000, 2000 ) as $option ) : ?>
 							<option value="<?php echo esc_attr( $option ); ?>" <?php selected( $limit, $option ); ?>>
 								<?php
 								/* translators: %s: number */
-								printf( esc_html__( 'Last %s', 'telltale-widgets' ), esc_html( number_format_i18n( $option ) ) );
+								printf( esc_html__( 'Last %s', 'telltale-dashboard-widgets' ), esc_html( number_format_i18n( $option ) ) );
 								?>
 							</option>
 						<?php endforeach; ?>
 					</select>
-					<?php submit_button( __( 'Apply', 'telltale-widgets' ), '', '', false ); ?>
+					<?php submit_button( __( 'Apply', 'telltale-dashboard-widgets' ), '', '', false ); ?>
 				</form>
 				<br class="clear">
 			</div>
@@ -436,14 +436,14 @@ class ADVDW_Error_Log {
 				<table class="widefat striped advdw-log-table">
 					<thead>
 						<tr>
-							<th scope="col" class="column-time"><?php esc_html_e( 'Time', 'telltale-widgets' ); ?></th>
-							<th scope="col" class="column-level"><?php esc_html_e( 'Type', 'telltale-widgets' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Message', 'telltale-widgets' ); ?></th>
+							<th scope="col" class="column-time"><?php esc_html_e( 'Time', 'telltale-dashboard-widgets' ); ?></th>
+							<th scope="col" class="column-level"><?php esc_html_e( 'Type', 'telltale-dashboard-widgets' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Message', 'telltale-dashboard-widgets' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
 						<?php if ( ! $entries ) : ?>
-							<tr><td colspan="3"><?php esc_html_e( 'No matching entries. 🎉', 'telltale-widgets' ); ?></td></tr>
+							<tr><td colspan="3"><?php esc_html_e( 'No matching entries. 🎉', 'telltale-dashboard-widgets' ); ?></td></tr>
 						<?php endif; ?>
 						<?php foreach ( $entries as $entry ) : ?>
 							<tr>
@@ -458,7 +458,7 @@ class ADVDW_Error_Log {
 								<td>
 									<code class="advdw-log-message"><?php echo esc_html( $entry['message'] ); ?></code>
 									<?php if ( $entry['detail'] ) : ?>
-										<details><summary><?php esc_html_e( 'Stack trace', 'telltale-widgets' ); ?></summary><pre><?php echo esc_html( $entry['detail'] ); ?></pre></details>
+										<details><summary><?php esc_html_e( 'Stack trace', 'telltale-dashboard-widgets' ); ?></summary><pre><?php echo esc_html( $entry['detail'] ); ?></pre></details>
 									<?php endif; ?>
 								</td>
 							</tr>
