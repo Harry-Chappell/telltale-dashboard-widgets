@@ -1,4 +1,4 @@
-=== Telltale Widgets – Better Dashboard Widgets ===
+=== Telltale Dashboard Widgets ===
 Contributors: HarryChapp
 Tags: dashboard, updates, site health, error log, email
 Requires at least: 5.9
