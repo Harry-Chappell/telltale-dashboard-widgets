@@ -257,7 +257,7 @@ class ADVDW_DNS {
 	public static function rdap( $domain ) {
 		if ( ! ADVDW_Settings::enabled( 'rdap_lookup' ) ) {
 			return array(
-				'error'    => __( 'Registration lookup is turned off.', 'telltale-widgets' ),
+				'error'    => __( 'Registration lookup is turned off.', 'telltale-dashboard-widgets' ),
 				'disabled' => true,
 			);
 		}
@@ -272,12 +272,12 @@ class ADVDW_DNS {
 		);
 
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-			return array( 'error' => is_wp_error( $response ) ? $response->get_error_message() : __( 'Registration data unavailable for this domain.', 'telltale-widgets' ) );
+			return array( 'error' => is_wp_error( $response ) ? $response->get_error_message() : __( 'Registration data unavailable for this domain.', 'telltale-dashboard-widgets' ) );
 		}
 
 		$json = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( ! is_array( $json ) ) {
-			return array( 'error' => __( 'Registration data unavailable for this domain.', 'telltale-widgets' ) );
+			return array( 'error' => __( 'Registration data unavailable for this domain.', 'telltale-dashboard-widgets' ) );
 		}
 
 		$out = array(
@@ -349,14 +349,14 @@ class ADVDW_DNS {
 
 		$socket = @stream_socket_client( 'ssl://' . $host . ':443', $errno, $errstr, 5, STREAM_CLIENT_CONNECT, $context ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		if ( ! $socket ) {
-			return array( 'error' => $errstr ? $errstr : __( 'No HTTPS certificate could be read.', 'telltale-widgets' ) );
+			return array( 'error' => $errstr ? $errstr : __( 'No HTTPS certificate could be read.', 'telltale-dashboard-widgets' ) );
 		}
 
 		$params = stream_context_get_params( $socket );
 		fclose( $socket ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$cert = isset( $params['options']['ssl']['peer_certificate'] ) ? openssl_x509_parse( $params['options']['ssl']['peer_certificate'] ) : false;
 		if ( ! $cert ) {
-			return array( 'error' => __( 'No HTTPS certificate could be read.', 'telltale-widgets' ) );
+			return array( 'error' => __( 'No HTTPS certificate could be read.', 'telltale-dashboard-widgets' ) );
 		}
 
 		// Second connection with verification on, to tell whether browsers will trust it.
@@ -437,12 +437,12 @@ class ADVDW_DNS {
 		if ( 1 === count( $data['spf']['records'] ) ) {
 			$spf                   = $data['spf']['records'][0];
 			$data['spf']['status'] = preg_match( '/[-~]all\b/i', $spf ) ? 'good' : 'recommended';
-			$data['spf']['note']   = preg_match( '/\+all\b/i', $spf ) ? __( '"+all" lets anyone send as this domain', 'telltale-widgets' ) : ( preg_match( '/\?all\b/i', $spf ) ? __( 'Neutral "?all" policy offers little protection', 'telltale-widgets' ) : '' );
+			$data['spf']['note']   = preg_match( '/\+all\b/i', $spf ) ? __( '"+all" lets anyone send as this domain', 'telltale-dashboard-widgets' ) : ( preg_match( '/\?all\b/i', $spf ) ? __( 'Neutral "?all" policy offers little protection', 'telltale-dashboard-widgets' ) : '' );
 			if ( preg_match( '/\+all\b/i', $spf ) ) {
 				$data['spf']['status'] = 'critical';
 			}
 		} elseif ( count( $data['spf']['records'] ) > 1 ) {
-			$data['spf']['note'] = __( 'Multiple SPF records — this is invalid and causes SPF to fail. Merge them into one.', 'telltale-widgets' );
+			$data['spf']['note'] = __( 'Multiple SPF records — this is invalid and causes SPF to fail. Merge them into one.', 'telltale-dashboard-widgets' );
 		}
 
 		// DMARC.
