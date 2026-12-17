@@ -57,8 +57,8 @@ class ADVDW_Settings {
 				'label'       => __( 'Domain registration details', 'telltale-dashboard-widgets' ),
 				'description' => sprintf(
 					/* translators: %s: service name */
-					__( 'Fetches registrar, registration and expiry dates for your domain using %s, which forwards the request to your domain registry. Your site\'s domain name is shared.', 'telltale-dashboard-widgets' ),
-					'<a href="https://about.rdap.org/" target="_blank" rel="noopener">rdap.org</a>'
+					__( 'Fetches registrar, registration and expiry dates for your domain from your domain\'s registry, found using %s. Your site\'s domain name is shared with the registry.', 'telltale-dashboard-widgets' ),
+					'<a href="https://www.iana.org/domains/root/db" target="_blank" rel="noopener">IANA</a>'
 				),
 			),
 			'php_releases'      => array(
@@ -447,10 +447,10 @@ class ADVDW_Settings {
 		$all_on   = count( array_filter( array_map( array( __CLASS__, 'enabled' ), $services ) ) ) === count( $services );
 		$link     = '<a href="%1$s" target="_blank" rel="noopener">%2$s</a>';
 		$services_desc = sprintf(
-			/* translators: 1: ipinfo.io link, 2: rdap.org link, 3: php.net link, 4: Cloudflare link */
+			/* translators: 1: ipinfo.io link, 2: domain registry link, 3: php.net link, 4: Cloudflare link */
 			__( 'Adds hosting location, domain registration and expiry dates, latest PHP release checks, and a DNS fallback. Your server\'s IP address and domain are shared with %1$s, %2$s, %3$s and %4$s. Results are cached for 12 hours.', 'telltale-dashboard-widgets' ),
 			sprintf( $link, 'https://ipinfo.io/', 'ipinfo.io' ),
-			sprintf( $link, 'https://about.rdap.org/', 'rdap.org' ),
+			sprintf( $link, 'https://www.icann.org/rdap', __( 'your domain registry', 'telltale-dashboard-widgets' ) ),
 			sprintf( $link, 'https://www.php.net/', 'php.net' ),
 			sprintf( $link, 'https://one.one.one.one/', 'Cloudflare' )
 		);

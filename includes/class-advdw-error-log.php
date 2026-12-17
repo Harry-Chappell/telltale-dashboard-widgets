@@ -259,7 +259,13 @@ class ADVDW_Error_Log {
 	}
 
 	/**
-	 * Is the log downloadable by anyone over HTTP? Cached for 6 hours.
+	 * Is the log downloadable by anyone over HTTP?
+	 *
+	 * Asks for the first bytes of the log's public URL, following redirects,
+	 * and only reports it as exposed when the response really contains the
+	 * start of the log. Answers that prove nothing (a blocked method, a server
+	 * error, a redirect loop) are reported as unknown, never as safe. Results
+	 * are cached for 6 hours, unknown results for 1 hour.
 	 *
 	 * @param bool $force Skip cache.
 	 * @return bool|null Null when it can't be determined.
@@ -276,24 +282,60 @@ class ADVDW_Error_Log {
 			return 'unknown' === $cached ? null : ( 'yes' === $cached );
 		}
 
-		$response = wp_remote_head(
-			$info['url'],
+		$result = self::check_exposure( $info['path'], $info['url'] );
+		set_site_transient( $key, $result, 'unknown' === $result ? HOUR_IN_SECONDS : 6 * HOUR_IN_SECONDS );
+
+		return 'unknown' === $result ? null : ( 'yes' === $result );
+	}
+
+	/**
+	 * @param string $path Log path.
+	 * @param string $url  Public URL the log would be served from.
+	 * @return string 'yes', 'no' or 'unknown'.
+	 */
+	private static function check_exposure( $path, $url ) {
+		$sample = '';
+		$handle = @fopen( $path, 'rb' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions
+		if ( $handle ) {
+			$sample = (string) fread( $handle, 512 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
+
+		$response = wp_remote_get(
+			$url,
 			array(
-				'timeout'     => 4,
-				'redirection' => 0,
-				'sslverify'   => false,
+				'timeout'             => 5,
+				'redirection'         => 3,
+				'sslverify'           => false, // The site's own address; local and staging sites often use self-signed certificates.
+				'limit_response_size' => 4096,
+				'headers'             => array( 'Range' => 'bytes=0-511' ),
 			)
 		);
 
 		if ( is_wp_error( $response ) ) {
-			$result = 'unknown';
-		} else {
-			$result = 200 === wp_remote_retrieve_response_code( $response ) ? 'yes' : 'no';
+			return 'unknown';
 		}
 
-		set_site_transient( $key, $result, 6 * HOUR_IN_SECONDS );
+		$code = (int) wp_remote_retrieve_response_code( $response );
 
-		return 'unknown' === $result ? null : ( 'yes' === $result );
+		if ( 200 === $code || 206 === $code ) {
+			if ( '' === $sample ) {
+				// Nothing to compare against: the file was served, so treat it as readable.
+				return 'yes';
+			}
+			$body = (string) wp_remote_retrieve_body( $response );
+			$len  = min( strlen( $sample ), strlen( $body ), 512 );
+			// A 200 for some other page (a login screen or the home page after a redirect) is not the log.
+			return $len > 0 && substr( $body, 0, $len ) === substr( $sample, 0, $len ) ? 'yes' : 'no';
+		}
+
+		// Access refused or nothing there.
+		if ( in_array( $code, array( 401, 403, 404, 410 ), true ) ) {
+			return 'no';
+		}
+
+		// Anything else (unfollowed redirects, 405, 429, 5xx...) proves nothing either way.
+		return 'unknown';
 	}
 
 	/* ------------------------------------------------------------------

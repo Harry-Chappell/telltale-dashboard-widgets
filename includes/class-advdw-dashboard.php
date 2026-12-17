@@ -2767,6 +2767,13 @@ class ADVDW_Dashboard {
 							self::row( __( 'Status', 'telltale-dashboard-widgets' ), implode( ', ', $rdap['status'] ) );
 						}
 						self::row( 'DNSSEC', $rdap['dnssec'] ? __( 'Signed', 'telltale-dashboard-widgets' ) : __( 'Not signed', 'telltale-dashboard-widgets' ) );
+						if ( ! empty( $rdap['source'] ) ) {
+							$source = esc_html( $rdap['source'] );
+							if ( ! empty( $rdap['terms'] ) ) {
+								$source .= ' <span class="advdw-item-meta">(<a href="' . esc_url( $rdap['terms'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'terms of use', 'telltale-dashboard-widgets' ) . '</a>)</span>';
+							}
+							self::row( __( 'Source', 'telltale-dashboard-widgets' ), $source, true );
+						}
 					}
 					?>
 				</tbody>
