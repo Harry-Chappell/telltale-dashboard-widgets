@@ -2,10 +2,15 @@
 /**
  * REST endpoints used by Telltale Console (namespace advdw/v1).
  *
- * Only /hello and /pair/exchange are reachable without a signature; the
- * exchange needs a one-time code an administrator approved. Everything
- * else needs a request signed by a connected dashboard, and /update also
- * needs a connection an administrator here allowed to install updates.
+ * Only /hello and /pair/exchange are reachable without a signature:
+ * - /hello says that this plugin is installed and where an administrator
+ *   approves a connection. It reveals nothing else (no version numbers).
+ * - /pair/exchange only answers for 5 minutes after an administrator here
+ *   approved a connection, and then only to the one-time code and PKCE
+ *   verifier issued for that approval.
+ * Everything else needs a request signed by a connected dashboard, and
+ * /update also needs a connection an administrator here allowed to
+ * install updates. Define ADVDW_DISABLE_CONNECTIONS to remove every route.
  *
  * @package TelltaleWidgets
  */
@@ -38,7 +43,7 @@ class ADVDW_Rest {
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( __CLASS__, 'hello' ),
-				'permission_callback' => '__return_true',
+				'permission_callback' => array( __CLASS__, 'public_discovery' ),
 			)
 		);
 		register_rest_route(
@@ -47,7 +52,7 @@ class ADVDW_Rest {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'exchange' ),
-				'permission_callback' => '__return_true', // Protected by the one-time code and PKCE verifier.
+				'permission_callback' => array( __CLASS__, 'pairing_open' ),
 			)
 		);
 		register_rest_route(
@@ -99,6 +104,35 @@ class ADVDW_Rest {
 		$response = new WP_REST_Response( $data, $status );
 		$response->header( 'Cache-Control', 'no-store, private' );
 		return $response;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Permission checks
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * /hello is public on purpose: a dashboard uses it to find out whether
+	 * this plugin is installed before anyone has approved anything. It only
+	 * returns the plugin's name, the protocol number, the site's address and
+	 * the settings page an administrator approves connections on.
+	 *
+	 * @return true
+	 */
+	public static function public_discovery() {
+		return true;
+	}
+
+	/**
+	 * /pair/exchange is refused unless an administrator approved a connection
+	 * in the last few minutes. The code itself is checked in the callback.
+	 *
+	 * @return true|WP_Error
+	 */
+	public static function pairing_open() {
+		if ( ADVDW_Connections::pairing_open() ) {
+			return true;
+		}
+		return new WP_Error( 'advdw_forbidden', 'No connection is waiting to be completed.', array( 'status' => 403 ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -172,7 +206,6 @@ class ADVDW_Rest {
 		return self::respond(
 			array(
 				'plugin'      => 'telltale-dashboard-widgets',
-				'version'     => ADVDW_VERSION,
 				'protocol'    => ADVDW_Crypto::PROTOCOL,
 				'home'        => home_url( '/' ),
 				'connect_url' => admin_url( 'options-general.php?page=' . ADVDW_Settings::PAGE ),
@@ -189,14 +222,14 @@ class ADVDW_Rest {
 
 	public static function summary() {
 		ADVDW_Connections::log( 'summary', self::$connection['id'], self::$connection['hub_url'] );
-		return self::respond( array_merge( ADVDW_Report::summary(), array( 'access' => ADVDW_Connections::effective_access( self::$connection ), 'login' => self::login_info() ) ) );
+		return self::respond( array_merge( ADVDW_Report::summary(), array( 'access' => ADVDW_Connections::effective_access( self::$connection ) ) ) );
 	}
 
 	/** @param WP_REST_Request $request Request. */
 	public static function detail( $request ) {
 		$sections = array_filter( array_map( 'trim', explode( ',', (string) $request->get_param( 'sections' ) ) ) );
 		ADVDW_Connections::log( 'detail', self::$connection['id'], self::$connection['hub_url'] );
-		return self::respond( array_merge( ADVDW_Report::detail( $sections, self::$connection ), array( 'access' => ADVDW_Connections::effective_access( self::$connection ), 'login' => self::login_info() ) ) );
+		return self::respond( array_merge( ADVDW_Report::detail( $sections, self::$connection ), array( 'access' => ADVDW_Connections::effective_access( self::$connection ) ) ) );
 	}
 
 	/**
@@ -219,19 +252,5 @@ class ADVDW_Rest {
 		ADVDW_Connections::delete( self::$connection['id'] );
 		ADVDW_Connections::log( 'disconnected_hub', self::$connection['id'], self::$connection['hub_url'] );
 		return self::respond( array( 'disconnected' => true ) );
-	}
-
-	/**
-	 * One-click login for this connection: the WordPress user ID the dashboard
-	 * may sign tokens for, or null when it's off.
-	 *
-	 * @return array|null { user, login_url }
-	 */
-	private static function login_info() {
-		$user_id = ADVDW_Hub_Login::login_user( self::$connection );
-		return $user_id ? array(
-			'user'      => $user_id,
-			'login_url' => admin_url( 'admin-post.php?action=advdw_hub_login' ),
-		) : null;
 	}
 }

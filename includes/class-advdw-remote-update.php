@@ -3,9 +3,11 @@
  * Installs updates requested by a connected dashboard.
  *
  * Only for connections an administrator here has allowed to install
- * updates. Each request installs one item, and only an update WordPress.org
- * already offers this site (the update transients); nothing else can be
- * installed. Updates run as the administrator who allowed them, with the
+ * updates. Each request installs one item, and only an update WordPress
+ * already lists for this site in its update transients, exactly as on
+ * Dashboard → Updates (from WordPress.org, or from a premium plugin's or
+ * theme's own updater). There is no way to name a package or a download
+ * address, so nothing else can be installed. Updates run as the administrator who allowed them, with the
  * usual capability checks.
  *
  * @package TelltaleWidgets

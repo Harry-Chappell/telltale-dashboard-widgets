@@ -23,8 +23,8 @@ This is the contract between **Telltale Widgets** (ADW in code and below, instal
 
 | Method & route | Auth | Purpose |
 |---|---|---|
-| `GET /advdw/v1/hello` | none | Discovery: `{ plugin, version, protocol, home, connect_url }`. `plugin` is `"telltale-dashboard-widgets"` (builds from before the rename sent `"advanced-dashboard-widgets"`; the hub accepts both). Lets the hub detect whether ADW is installed, the site's canonical address (`home`, after any redirects such as to `www.`), and where to send the user to approve. |
-| `POST /advdw/v1/pair/exchange` | one-time code + PKCE verifier | Hub-started pairing, step 3 (below). |
+| `GET /advdw/v1/hello` | none | Discovery: `{ plugin, protocol, home, connect_url }` (no version numbers). `plugin` is `"telltale-dashboard-widgets"` (builds from before the rename sent `"advanced-dashboard-widgets"`; the hub accepts both). Lets the hub detect whether ADW is installed, the site's canonical address (`home`, after any redirects such as to `www.`), and where to send the user to approve. |
+| `POST /advdw/v1/pair/exchange` | one-time code + PKCE verifier | Hub-started pairing, step 3 (below). Refused with 403 unless an administrator approved a connection in the last 5 minutes. |
 | `GET /advdw/v1/summary` | signed (hub key) | The summary. Safe for the hub to store. |
 | `GET /advdw/v1/detail?sections=a,b` | signed (hub key) | Full live detail. **The hub must not store it.** Sections: `core, plugins, themes, content, server, database, domain, email, errors, health, debug`. Leave out `sections` for all of them. |
 | `POST /advdw/v1/update` | signed (hub key) + `update` access | Installs one offered update. Body `{ "type": "plugin" \| "theme" \| "core" \| "translations", "item": "<plugin file \| theme stylesheet \| core version \| empty>" }`. See *Remote updates*. |
@@ -32,14 +32,14 @@ This is the contract between **Telltale Widgets** (ADW in code and below, instal
 
 Approval screen (browser): `{admin}/options-general.php?page=telltale-dashboard-widgets&advdw-connect=1&hub=…&state=…&challenge=…&return=…`
 
-### On the hub (ADD, namespace `add/v1`)
+### On the hub (ADD, namespace `ttcon/v1`)
 
 | Method & route | Auth | Purpose |
 |---|---|---|
-| `GET /add/v1/hub` | none | `{ protocol, name, url, public_key, authorize_url, exchange_url }`. `authorize_url` and `exchange_url` must have the same origin as `url`. |
+| `GET /ttcon/v1/hub` | none | `{ protocol, name, url, public_key, authorize_url, exchange_url }`. `authorize_url` and `exchange_url` must have the same origin as `url`. |
 | `authorize_url` (browser page) | ADD login + 2FA | Site-started pairing, step 2 (below). |
 | `POST exchange_url` | one-time code + PKCE verifier | Site-started pairing, step 3 (below). |
-| `POST /add/v1/site/disconnected` | signed (site key) | The site has disconnected. The hub marks it disconnected. |
+| `POST /ttcon/v1/site/disconnected` | signed (site key) | The site has disconnected. The hub marks it disconnected. |
 
 ## Pairing started from ADD (the hub)
 
@@ -51,7 +51,7 @@ Approval screen (browser): `{admin}/options-general.php?page=telltale-dashboard-
    - `challenge` = `code_challenge`
    - `return` = an ADD URL with the same origin as `hub`
 
-   ADW requires a logged-in user with `manage_options`. It fetches `GET {hub}/?rest_route=/add/v1/hub` itself, checks that the hub's `url` matches `hub`, and shows the hub's name, its host and the access level.
+   ADW requires a logged-in user with `manage_options`. It fetches `GET {hub}/?rest_route=/ttcon/v1/hub` itself, checks that the hub's `url` matches `hub`, and shows the hub's name, its host and the access level.
    - **Approve**: ADW stores `{ challenge, hub, hub public key, access, user }` under `SHA-256(code)` for **5 minutes**, then redirects to `return?code=…&state=…&site={home_url}`.
    - **Cancel**: ADW redirects to `return?error=access_denied&state=…`.
 3. **Exchange.** The hub checks `state`, then calls `POST {site}/?rest_route=/advdw/v1/pair/exchange` with the JSON body `{ code, code_verifier, hub_url }`. ADW checks the code (single use, deleted on any attempt), its expiry, `hub_url`, and that `b64url(SHA-256(code_verifier)) == challenge`. It then generates the site key pair and saves the connection. It responds with:
@@ -64,7 +64,7 @@ Approval screen (browser): `{admin}/options-general.php?page=telltale-dashboard-
 
 ## Pairing started from ADW (the client site)
 
-1. **Start.** The admin enters the ADD URL under Settings → Telltale Widgets → Connections. ADW fetches `GET {hub}/?rest_route=/add/v1/hub` and checks it. It stores `{ verifier, hub info, access, user }` under `state` for **15 minutes**, then sends the browser to `authorize_url` with these parameters:
+1. **Start.** The admin enters the ADD URL under Settings → Telltale Widgets → Connections. ADW fetches `GET {hub}/?rest_route=/ttcon/v1/hub` and checks it. It stores `{ verifier, hub info, access, user }` under `state` for **15 minutes**, then sends the browser to `authorize_url` with these parameters:
    - `site` = `home_url`
    - `site_name`
    - `state`
@@ -125,7 +125,7 @@ Only for a connection whose access is `update`. The site checks, in order:
 3. The granting user has the capability for this type (`update_plugins`, `update_themes`, `update_core`, `update_languages`). Otherwise `403 advdw_no_capability`.
 4. No other remote update is running on the site. Otherwise `409 advdw_update_busy`.
 
-It then installs the item **as the granting user**, using WordPress's own upgraders, and only if WordPress.org already offers it in the site's update transients (`update_plugins`, `update_themes`, `get_core_updates()`, `wp_get_translation_updates()`). There is no way to name a package. The response is:
+It then installs the item **as the granting user**, using WordPress's own upgraders, and only if WordPress already lists it as an available update in the site's update transients (filled by WordPress.org, or by a premium plugin's or theme's own updater, exactly as on Dashboard → Updates) (`update_plugins`, `update_themes`, `get_core_updates()`, `wp_get_translation_updates()`). There is no way to name a package. The response is:
 
 ```json
 { "ok": true, "type": "plugin", "item": "akismet/akismet.php", "name": "Akismet", "from": "5.3", "to": "5.4", "error": "", "error_code": "" }
@@ -172,19 +172,3 @@ Any value can be `null` when it's unknown. The hub must cope with keys being add
 ## Errors
 
 Errors are standard WordPress REST error objects. Codes: `advdw_disabled`, `advdw_insecure`, `advdw_bad_signature`, `advdw_unknown_key`, `advdw_stale`, `advdw_replay`, `advdw_bad_code`, `advdw_forbidden`, `advdw_no_update_access`, `advdw_no_capability`, `advdw_bad_update`, `advdw_update_busy`.
-
-
-## One-click login (ADW 1.1+)
-
-Off by default per connection. A site administrator turns it on in Settings → Connections and picks an
-administrator account. Summary and detail responses then include
-`"login": { "user": 1, "login_url": "https://site/wp-admin/admin-post.php?action=advdw_hub_login" }`
-(or `null` when off).
-
-The hub opens `login_url&token=TOKEN` in the person's browser. `TOKEN` is `b64url(json) "." b64url(sig)`,
-where `sig` is the hub's Ed25519 signature (pairing key) over `"advdw-login-v1\n" + b64url(json)` and the
-JSON is `{ "c": connection_id, "u": wp_user_id, "a": site_host, "h": hub_user_id, "n": hub_user_name,
-"e": expires (≤ 60 s ahead), "j": random_nonce }`. The site checks the signature against the connection's
-hub key, the audience, expiry, that `u` is still the chosen administrator, and that `j` hasn't been used,
-then logs the browser in and redirects to wp-admin. The hub asks the person to confirm with 2FA or a
-passkey (at most every 15 minutes) before it signs a token, and Viewers can't request one.

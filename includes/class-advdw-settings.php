@@ -502,11 +502,11 @@ class ADVDW_Settings {
 							if ( $connected ) {
 								printf(
 									/* translators: %d: number of connected dashboards */
-									esc_html( _n( 'Lets your %d connected Telltale Console install the updates WordPress.org offers this site, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates WordPress.org offers this site, as you, one at a time.', $connected, 'telltale-dashboard-widgets' ) ),
+									esc_html( _n( 'Lets your %d connected Telltale Console install the updates listed on Dashboard → Updates, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates listed on Dashboard → Updates, as you, one at a time.', $connected, 'telltale-dashboard-widgets' ) ),
 									(int) $connected
 								);
 							} else {
-								esc_html_e( 'If you connect this site to a Telltale Console, let it install the updates WordPress.org offers this site, as you, one at a time. You still approve each connection.', 'telltale-dashboard-widgets' );
+								esc_html_e( 'If you connect this site to a Telltale Console, let it install the updates listed on Dashboard → Updates, as you, one at a time. You still approve each connection.', 'telltale-dashboard-widgets' );
 							}
 							?>
 						</span>

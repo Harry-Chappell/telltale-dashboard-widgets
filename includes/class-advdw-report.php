@@ -273,7 +273,12 @@ class ADVDW_Report {
 			case 'health':
 				return ADVDW_Data::health();
 			case 'debug':
-				return ADVDW_Data::debug();
+				$debug = ADVDW_Data::debug();
+				// WP_DEBUG_LOG can hold the log file's path: only say that logging is on.
+				if ( isset( $debug['WP_DEBUG_LOG'] ) && is_string( $debug['WP_DEBUG_LOG'] ) ) {
+					$debug['WP_DEBUG_LOG'] = true;
+				}
+				return $debug;
 		}
 		return null;
 	}

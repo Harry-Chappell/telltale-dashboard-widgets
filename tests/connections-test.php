@@ -61,6 +61,7 @@ function sanitize_text_field( $s ) { return trim( $s ); }
 function esc_url_raw( $s ) { return $s; }
 function wp_unslash( $s ) { return $s; }
 function wp_json_encode( $x ) { return json_encode( $x ); }
+function wp_is_file_mod_allowed( $c ) { return ! ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ); }
 // Users: 1 = admin who can update, 2 = admin who can't install updates, 3 = editor.
 $GLOBALS['caps'] = array(
 	1 => array( 'manage_options', 'update_plugins', 'update_themes', 'update_core', 'update_languages' ),
@@ -157,6 +158,9 @@ check( 'wrong hub rejected', is_wp_error( $r ) );
 
 check( 'malformed code rejected', is_wp_error( ADVDW_Connections::exchange_incoming( array( 'code' => 'short', 'code_verifier' => $verifier, 'hub_url' => 'https://add.example.com' ) ) ) );
 check( 'unknown code rejected', is_wp_error( ADVDW_Connections::exchange_incoming( array( 'code' => ADVDW_Crypto::random( 32 ), 'code_verifier' => $verifier, 'hub_url' => 'https://add.example.com' ) ) ) );
+$log_before = count( (array) get_option( 'advdw_connection_log', array() ) );
+ADVDW_Connections::exchange_incoming( array( 'code' => ADVDW_Crypto::random( 32 ), 'code_verifier' => $verifier, 'hub_url' => 'https://add.example.com' ) );
+check( 'unknown code is not logged', count( (array) get_option( 'advdw_connection_log', array() ) ) === $log_before );
 
 $code = $make_code();
 $r    = ADVDW_Connections::exchange_incoming( array( 'code' => $code, 'code_verifier' => $verifier, 'hub_url' => 'https://add.example.com' ) );
@@ -261,6 +265,14 @@ check( 'revoked connections are read', 'read' === ADVDW_Connections::effective_a
 check( 'default for new connections is off', ! ADVDW_Connections::default_allows_updates() );
 $GLOBALS['opts']['advdw_connections'] = array();
 check( 'no connections: not all allow', ! ADVDW_Connections::all_allow_updates() );
+
+// /pair/exchange only opens after an administrator approves.
+unset( $GLOBALS['opts']['advdw_pairing_open_until'] );
+check( 'pairing closed by default', ! ADVDW_Connections::pairing_open() );
+$GLOBALS['opts']['advdw_pairing_open_until'] = time() + 300;
+check( 'pairing open after approval', ADVDW_Connections::pairing_open() );
+$GLOBALS['opts']['advdw_pairing_open_until'] = time() - 1;
+check( 'pairing closes when the window ends', ! ADVDW_Connections::pairing_open() );
 
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

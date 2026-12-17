@@ -23,6 +23,9 @@ class ADVDW_Connections {
 	/** Site-started pairing: waiting for the user to approve on the hub. */
 	const START_TTL = 15 * MINUTE_IN_SECONDS;
 
+	/** Until when /pair/exchange accepts requests (set when an administrator approves). */
+	const PAIRING_OPEN_OPTION = 'advdw_pairing_open_until';
+
 	public static function init() {
 		if ( ! is_admin() ) {
 			return;
@@ -101,7 +104,8 @@ class ADVDW_Connections {
 		if ( defined( 'ADVDW_DISABLE_REMOTE_UPDATES' ) && ADVDW_DISABLE_REMOTE_UPDATES ) {
 			return false;
 		}
-		if ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ) {
+		// DISALLOW_FILE_MODS, and anything else that blocks updates through the 'file_mod_allowed' filter.
+		if ( ! wp_is_file_mod_allowed( 'advdw_remote_update' ) ) {
 			return false;
 		}
 		return (bool) apply_filters( 'advdw_remote_updates_enabled', true );
@@ -280,10 +284,6 @@ class ADVDW_Connections {
 			'update_done'      => __( 'Update installed', 'telltale-dashboard-widgets' ),
 			'update_failed'    => __( 'Update failed', 'telltale-dashboard-widgets' ),
 			'update_refused'   => __( 'Update refused', 'telltale-dashboard-widgets' ),
-			'login'            => __( 'Logged in from the dashboard', 'telltale-dashboard-widgets' ),
-			'login_rejected'   => __( 'Login link rejected', 'telltale-dashboard-widgets' ),
-			'login_on'         => __( 'One-click login turned on', 'telltale-dashboard-widgets' ),
-			'login_off'        => __( 'One-click login turned off', 'telltale-dashboard-widgets' ),
 		);
 		return isset( $labels[ $event ] ) ? $labels[ $event ] : $event;
 	}
@@ -410,7 +410,7 @@ class ADVDW_Connections {
 	 * @return array|WP_Error { name, url, public_key, authorize_url, exchange_url }
 	 */
 	public static function fetch_hub( $base ) {
-		$response = self::remote( 'GET', self::rest_endpoint( $base, '/add/v1/hub' ) );
+		$response = self::remote( 'GET', self::rest_endpoint( $base, '/ttcon/v1/hub' ) );
 		if ( is_wp_error( $response ) ) {
 			return new WP_Error( 'hub_unreachable' );
 		}
@@ -474,6 +474,16 @@ class ADVDW_Connections {
 	/* ------------------------------------------------------------------
 	 * Pairing started from the dashboard (ADD)
 	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Whether an administrator approved a connection recently enough for the
+	 * dashboard to complete it. Outside that window /pair/exchange is closed.
+	 *
+	 * @return bool
+	 */
+	public static function pairing_open() {
+		return self::enabled() && (int) get_option( self::PAIRING_OPEN_OPTION, 0 ) >= time();
+	}
 
 	public static function is_connect_screen() {
 		return isset( $_GET['advdw-connect'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only decides which screen to show.
@@ -543,7 +553,7 @@ class ADVDW_Connections {
 									<input type="checkbox" name="allow_updates" value="1" <?php checked( self::default_allows_updates() ); ?>>
 									<?php esc_html_e( 'Also allow this dashboard to install updates', 'telltale-dashboard-widgets' ); ?>
 								</label>
-								<br><span class="description"><?php esc_html_e( 'Only updates WordPress.org already offers this site (WordPress, plugins, themes and translations), installed as you. Nothing else can be installed. You can turn this off at any time.', 'telltale-dashboard-widgets' ); ?></span>
+								<br><span class="description"><?php esc_html_e( 'Only the updates already listed on this site\'s Dashboard → Updates screen (WordPress, plugins, themes and translations), installed as you, one at a time. Nothing else can be installed. You can turn this off at any time.', 'telltale-dashboard-widgets' ); ?></span>
 							</p>
 						<?php else : ?>
 							<p><?php esc_html_e( 'Access level:', 'telltale-dashboard-widgets' ); ?> <strong><?php echo esc_html( self::access_levels()['read'] ); ?></strong></p>
@@ -598,6 +608,7 @@ class ADVDW_Connections {
 			),
 			self::CODE_TTL
 		);
+		update_option( self::PAIRING_OPEN_OPTION, time() + self::CODE_TTL, false );
 
 		self::redirect_to_hub(
 			add_query_arg(
@@ -629,9 +640,13 @@ class ADVDW_Connections {
 		$pending = get_transient( $key );
 		delete_transient( $key ); // Single use, even if the rest fails.
 
-		if ( ! is_array( $pending ) || ! $hub_url || $hub_url !== $pending['hub']['url']
+		if ( ! is_array( $pending ) ) {
+			// Unknown codes aren't logged, so guesses can't push real entries out of the activity log.
+			return new WP_Error( 'advdw_bad_code', 'Invalid or expired code.', array( 'status' => 400 ) );
+		}
+		if ( ! $hub_url || $hub_url !== $pending['hub']['url']
 			|| ! self::is_token( $verifier, 43, 128 ) || ! hash_equals( $pending['challenge'], ADVDW_Crypto::challenge( $verifier ) ) ) {
-			self::log( 'pair_failed', '', $hub_url ? $hub_url : '' );
+			self::log( 'pair_failed', '', $pending['hub']['url'] );
 			return new WP_Error( 'advdw_bad_code', 'Invalid or expired code.', array( 'status' => 400 ) );
 		}
 
@@ -824,7 +839,7 @@ class ADVDW_Connections {
 		if ( ! $secret ) {
 			return;
 		}
-		$route = '/add/v1/site/disconnected';
+		$route = '/ttcon/v1/site/disconnected';
 		$body  = wp_json_encode( array( 'connection_id' => $connection['id'] ) );
 		self::remote(
 			'POST',
@@ -877,47 +892,6 @@ class ADVDW_Connections {
 		if ( isset( $notices[ $msg ] ) ) {
 			printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $notices[ $msg ][0] ), esc_html( $notices[ $msg ][1] ) );
 		}
-	}
-
-	/**
-	 * One-click login: off, or on as a chosen administrator.
-	 *
-	 * @param array $connection Connection.
-	 */
-	private static function render_login_setting( $connection ) {
-		if ( ! ADVDW_Hub_Login::available() ) {
-			return;
-		}
-		$login_user = ADVDW_Hub_Login::login_user( $connection );
-		$as         = $login_user ? get_userdata( $login_user ) : null;
-		?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
-			<input type="hidden" name="action" value="advdw_connection_login">
-			<input type="hidden" name="connection" value="<?php echo esc_attr( $connection['id'] ); ?>">
-			<?php wp_nonce_field( 'advdw_login_' . $connection['id'] ); ?>
-			<?php if ( $as ) : ?>
-				<span class="description">
-					<?php
-					/* translators: %s: username */
-					echo esc_html( sprintf( __( 'One-click login: on, as %s', 'telltale-dashboard-widgets' ), $as->user_login ) );
-					?>
-				</span><br>
-				<input type="hidden" name="login_user" value="0">
-				<button type="submit" class="button button-small"><?php esc_html_e( 'Turn off one-click login', 'telltale-dashboard-widgets' ); ?></button>
-			<?php else : ?>
-				<label for="advdw_login_<?php echo esc_attr( $connection['id'] ); ?>" class="description"><?php esc_html_e( 'One-click login from the dashboard, as:', 'telltale-dashboard-widgets' ); ?></label><br>
-				<select name="login_user" id="advdw_login_<?php echo esc_attr( $connection['id'] ); ?>">
-					<?php foreach ( ADVDW_Hub_Login::admin_users() as $admin ) : ?>
-						<option value="<?php echo esc_attr( $admin->ID ); ?>" <?php selected( (int) $admin->ID, get_current_user_id() ); ?>><?php echo esc_html( $admin->user_login ); ?></option>
-					<?php endforeach; ?>
-				</select>
-				<button type="submit" class="button button-small"><?php esc_html_e( 'Turn on', 'telltale-dashboard-widgets' ); ?></button>
-				<?php if ( ! empty( $connection['login_user'] ) ) : ?>
-					<br><span class="description"><?php esc_html_e( 'Paused: the chosen user is no longer an administrator.', 'telltale-dashboard-widgets' ); ?></span>
-				<?php endif; ?>
-			<?php endif; ?>
-		</form>
-		<?php
 	}
 
 	public static function render_settings_section() {
@@ -985,7 +959,6 @@ class ADVDW_Connections {
 									<button type="submit" class="button button-small"><?php echo 'update' === $next ? esc_html__( 'Allow updates', 'telltale-dashboard-widgets' ) : esc_html__( 'Make read only', 'telltale-dashboard-widgets' ); ?></button>
 								</form>
 							<?php endif; ?>
-							<?php self::render_login_setting( $connection ); ?>
 						</td>
 						<td>
 							<?php echo esc_html( wp_date( $date_format, (int) $connection['created'] ) ); ?>
