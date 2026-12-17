@@ -262,11 +262,16 @@ class ADVDW_DNS {
 			);
 		}
 
+		$base = self::rdap_server( $domain );
+		if ( is_wp_error( $base ) ) {
+			return array( 'error' => $base->get_error_message() );
+		}
+
 		$response = wp_remote_get(
-			'https://rdap.org/domain/' . rawurlencode( $domain ),
+			$base . 'domain/' . rawurlencode( $domain ),
 			array(
 				'timeout'     => 8,
-				'redirection' => 5,
+				'redirection' => 3,
 				'headers'     => array( 'Accept' => 'application/rdap+json, application/json' ),
 			)
 		);
@@ -288,7 +293,20 @@ class ADVDW_DNS {
 			'status'      => isset( $json['status'] ) ? array_map( 'sanitize_text_field', (array) $json['status'] ) : array(),
 			'nameservers' => array(),
 			'dnssec'      => ! empty( $json['secureDNS']['delegationSigned'] ),
+			'source'      => (string) wp_parse_url( $base, PHP_URL_HOST ),
+			'terms'       => '',
 		);
+
+		// Registries link their terms of use from a notice (RFC 9083, section 4.3).
+		foreach ( isset( $json['notices'] ) ? (array) $json['notices'] : array() as $notice ) {
+			$is_terms = isset( $notice['title'] ) && false !== stripos( (string) $notice['title'], 'terms' );
+			foreach ( isset( $notice['links'] ) ? (array) $notice['links'] : array() as $link ) {
+				$rel = isset( $link['rel'] ) ? (string) $link['rel'] : '';
+				if ( '' === $out['terms'] && ! empty( $link['href'] ) && ( $is_terms || 'terms-of-service' === $rel ) ) {
+					$out['terms'] = esc_url_raw( (string) $link['href'], array( 'https', 'http' ) );
+				}
+			}
+		}
 
 		foreach ( isset( $json['events'] ) ? (array) $json['events'] : array() as $event ) {
 			$time = isset( $event['eventDate'] ) ? strtotime( $event['eventDate'] ) : 0;
@@ -317,11 +335,63 @@ class ADVDW_DNS {
 
 		foreach ( isset( $json['nameservers'] ) ? (array) $json['nameservers'] : array() as $ns ) {
 			if ( ! empty( $ns['ldhName'] ) ) {
-				$out['nameservers'][] = strtolower( sanitize_text_field( $ns['ldhName'] ) );
+				$out['nameservers'][] = rtrim( strtolower( sanitize_text_field( $ns['ldhName'] ) ), '.' );
 			}
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Finds the RDAP service run by the registry for a domain's top-level
+	 * domain, using IANA's bootstrap list (RFC 9224). The list is cached for
+	 * a week.
+	 *
+	 * @param string $domain Registrable domain.
+	 * @return string|WP_Error Base URL ending in a slash.
+	 */
+	private static function rdap_server( $domain ) {
+		$services = get_site_transient( 'advdw_rdap_bootstrap' );
+
+		if ( ! is_array( $services ) ) {
+			$response = wp_remote_get( 'https://data.iana.org/rdap/dns.json', array( 'timeout' => 8 ) );
+			$json     = is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ? null : json_decode( wp_remote_retrieve_body( $response ), true );
+			if ( ! is_array( $json ) || empty( $json['services'] ) ) {
+				return new WP_Error( 'advdw_rdap', __( 'The list of registration data services could not be loaded.', 'telltale-dashboard-widgets' ) );
+			}
+
+			$services = array();
+			foreach ( (array) $json['services'] as $service ) {
+				if ( ! isset( $service[0], $service[1] ) ) {
+					continue;
+				}
+				$url = '';
+				foreach ( (array) $service[1] as $candidate ) {
+					if ( 0 === strpos( $candidate, 'https://' ) ) {
+						$url = $candidate;
+						break;
+					}
+				}
+				if ( $url ) {
+					foreach ( (array) $service[0] as $tld ) {
+						$services[ strtolower( $tld ) ] = trailingslashit( esc_url_raw( $url, array( 'https' ) ) );
+					}
+				}
+			}
+			set_site_transient( 'advdw_rdap_bootstrap', $services, WEEK_IN_SECONDS );
+		}
+
+		// Longest matching label suffix wins (e.g. "co.uk" before "uk").
+		$labels = explode( '.', strtolower( $domain ) );
+		while ( count( $labels ) > 1 ) {
+			array_shift( $labels );
+			$suffix = implode( '.', $labels );
+			if ( isset( $services[ $suffix ] ) ) {
+				return $services[ $suffix ];
+			}
+		}
+
+		return new WP_Error( 'advdw_rdap', __( 'This domain\'s registry does not offer registration data over RDAP.', 'telltale-dashboard-widgets' ) );
 	}
 
 	/**

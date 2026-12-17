@@ -77,11 +77,19 @@ Used to show the hosting location, network provider and public IP address of you
 * Terms of service: https://ipinfo.io/terms-of-service
 * Privacy policy: https://ipinfo.io/privacy-policy
 
-= rdap.org (optional, off by default) =
+= IANA and your domain registry (optional, off by default) =
 
-Used to show your domain's registrar, registration date, expiry date, nameservers and status. When enabled, your site's domain name is sent to `https://rdap.org/domain/{your-domain}`, which redirects the request to the official RDAP service run by your domain's registry.
+Used to show your domain's registrar, registration date, expiry date, nameservers and status, using RDAP (the replacement for WHOIS). When enabled:
 
-* About and privacy: https://about.rdap.org/
+1. Your server downloads IANA's public list of registry RDAP services from `https://data.iana.org/rdap/dns.json` (at most once a week). No site details are included, but IANA necessarily receives your server's public IP address. IANA is operated by PTI, an affiliate of ICANN.
+2. Your site's domain name is then sent to the RDAP service of the registry that runs your domain's ending, as given in that list (for example `https://rdap.verisign.com/com/v1/domain/{your-domain}` for .com, or Nominet's service for .uk). No other data is sent.
+
+* IANA / ICANN terms of service: https://www.icann.org/en/data-protection/terms-of-service
+* IANA / ICANN privacy policy: https://www.icann.org/en/data-protection/privacy-policy
+* Which registry runs each domain ending: https://www.iana.org/domains/root/db
+* About RDAP and the rules registries follow: https://www.icann.org/rdap
+
+Each registry publishes its own terms of use in its RDAP response; the widget shows which registry answered and links to its terms.
 
 = php.net (optional, off by default) =
 

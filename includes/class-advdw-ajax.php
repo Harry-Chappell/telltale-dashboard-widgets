@@ -530,6 +530,11 @@ class ADVDW_Ajax {
 				. esc_html__( 'Anyone can read it. Set WP_DEBUG_LOG to a path outside the web root, or block access in your server config.', 'telltale-dashboard-widgets' ) . '</p></div>';
 		} elseif ( false === $exposed ) {
 			$html = '<p class="advdw-footnote"><span class="dashicons dashicons-lock advdw-status advdw-status-good" aria-hidden="true"></span>' . esc_html__( 'Log is not publicly accessible from the web.', 'telltale-dashboard-widgets' ) . '</p>';
+		} else {
+			$html = '<p class="advdw-footnote"><span class="dashicons dashicons-warning advdw-status advdw-status-recommended" aria-hidden="true"></span>'
+				. esc_html__( 'Could not check whether your error log can be read from the web.', 'telltale-dashboard-widgets' ) . ' '
+				. '<a href="' . esc_url( $info['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Try the direct link', 'telltale-dashboard-widgets' ) . '</a>'
+				. '</p>';
 		}
 
 		wp_send_json_success( array( 'html' => $html ) );
