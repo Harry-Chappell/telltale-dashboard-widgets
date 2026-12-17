@@ -502,7 +502,7 @@ class ADVDW_Settings {
 							if ( $connected ) {
 								printf(
 									/* translators: %d: number of connected dashboards */
-									esc_html( _n( 'Lets your connected Telltale Console install the updates WordPress.org offers this site, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates WordPress.org offers this site, as you, one at a time.', $connected, 'telltale-dashboard-widgets' ) ),
+									esc_html( _n( 'Lets your %d connected Telltale Console install the updates WordPress.org offers this site, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates WordPress.org offers this site, as you, one at a time.', $connected, 'telltale-dashboard-widgets' ) ),
 									(int) $connected
 								);
 							} else {

@@ -60,10 +60,6 @@ class ADVDW_Remote_Update {
 		}
 		set_transient( self::LOCK, 1, 10 * MINUTE_IN_SECONDS );
 
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 600 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Not allowed on every host.
-		}
-
 		$previous = get_current_user_id();
 		wp_set_current_user( $user_id );
 		try {

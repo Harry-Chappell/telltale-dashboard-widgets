@@ -111,8 +111,8 @@ class ADVDW_Backup {
 		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
 			return null;
 		}
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from $wpdb->prefix.
-		$created = $wpdb->get_var( "SELECT MAX(created) FROM {$table} WHERE status >= 100" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Duplicator's own table; read once per cache period.
+		$created = $wpdb->get_var( "SELECT MAX(created) FROM {$wpdb->prefix}duplicator_packages WHERE status >= 100" );
 		$time    = $created ? strtotime( $created . ' UTC' ) : 0;
 		return $time ? array( 'time' => $time ) : null;
 	}
