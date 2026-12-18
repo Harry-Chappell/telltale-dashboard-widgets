@@ -204,6 +204,14 @@ class ADVDW_Dashboard {
 			return;
 		}
 
+		if ( 'settings_page_' . ADVDW_Settings::PAGE === $hook ) {
+			// The Connections section and approval screen only need the alpha label.
+			wp_register_style( 'advdw-settings', false, array(), ADVDW_VERSION );
+			wp_enqueue_style( 'advdw-settings' );
+			wp_add_inline_style( 'advdw-settings', '.advdw-alpha-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fcf0e3;color:#8a4d00;font-size:11px;font-weight:600;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}.advdw-preview-notice{max-width:900px}.advdw-preview-toggle{margin:24px 0 8px;color:#646970}.advdw-preview-toggle label{margin-right:8px}.advdw-preview-toggle .description{margin-top:4px}' );
+			return;
+		}
+
 		if ( 'index.php' !== $hook ) {
 			return;
 		}
@@ -653,9 +661,10 @@ class ADVDW_Dashboard {
 								esc_html_e( 'Not checked for updates yet', 'telltale-dashboard-widgets' );
 							}
 							?>
-							<button type="button" class="advdw-icon-button advdw-check-updates" title="<?php esc_attr_e( 'Check for updates now', 'telltale-dashboard-widgets' ); ?>">
-								<?php ADVDW_Icons::render( 'dashicons-update' ); ?>
-								<span class="screen-reader-text"><?php esc_html_e( 'Check for updates now', 'telltale-dashboard-widgets' ); ?></span>
+							<?php // A reload arrow, not the update icon: this only checks, it never installs anything. ?>
+							<button type="button" class="advdw-icon-button advdw-icon-button-text advdw-check-updates" title="<?php esc_attr_e( 'Check for updates now (nothing is installed)', 'telltale-dashboard-widgets' ); ?>">
+								<?php ADVDW_Icons::render( 'dashicons-image-rotate' ); ?>
+								<span><?php esc_html_e( 'Check now', 'telltale-dashboard-widgets' ); ?></span>
 							</button>
 						</span>
 					</div>
@@ -1195,7 +1204,7 @@ class ADVDW_Dashboard {
 	 *
 	 * @return array [ status, notes[], release|null, summary ]
 	 */
-	private static function php_state() {
+	public static function php_state() {
 		$server     = ADVDW_Data::server();
 		$php_status = $server['php_secure'] ? ( $server['php_recommended'] && version_compare( $server['php'], $server['php_recommended'], '<' ) ? 'recommended' : 'good' ) : 'critical';
 		$summary    = 'good' === $php_status ? '' : __( 'Update recommended', 'telltale-dashboard-widgets' );

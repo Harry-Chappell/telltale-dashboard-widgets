@@ -400,6 +400,10 @@ class ADVDW_Settings {
 			foreach ( self::service_keys() as $key ) {
 				$clean[ $key ] = ! empty( $input['external_services'] );
 			}
+			// And one for remote updates, stored with the connections rather than here.
+			if ( ! empty( $input['remote_updates_shown'] ) && current_user_can( 'manage_options' ) ) {
+				ADVDW_Connections::apply_update_choice( ! empty( $input['remote_updates'] ) );
+			}
 		}
 
 		// Drop cached lookups so the dashboard reflects the new settings straight away.
@@ -450,9 +454,14 @@ class ADVDW_Settings {
 			sprintf( $link, 'https://www.php.net/', 'php.net' ),
 			sprintf( $link, 'https://one.one.one.one/', 'Cloudflare' )
 		);
-		$allow = array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) );
+		$allow   = array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) );
+		$updates = ADVDW_Connections::enabled() && ADVDW_Connections::updates_allowed() && ADVDW_Connections::can_grant_updates();
+		if ( $updates ) {
+			$connected = count( ADVDW_Connections::all() );
+			$checked   = $connected ? ADVDW_Connections::all_allow_updates() : ADVDW_Connections::default_allows_updates();
+		}
 		?>
-		<form class="advdw-welcome-form" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
+		<form class="advdw-welcome-form<?php echo $updates ? ' has-updates' : ''; ?>" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 			<?php settings_fields( self::PAGE ); ?>
 			<input type="hidden" name="<?php echo esc_attr( self::OPTION . '[from_welcome]' ); ?>" value="1">
 			<?php
@@ -482,6 +491,26 @@ class ADVDW_Settings {
 				<?php self::render_access_radios( 'advdw_welcome_enabled_for' ); ?>
 				<span><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard.', 'telltale-dashboard-widgets' ); ?></span>
 			</fieldset>
+			<?php if ( $updates ) : ?>
+				<div class="advdw-welcome-setting advdw-welcome-updates">
+					<input type="hidden" name="<?php echo esc_attr( self::OPTION . '[remote_updates_shown]' ); ?>" value="1">
+					<input type="checkbox" id="advdw_welcome_remote_updates" name="<?php echo esc_attr( self::OPTION . '[remote_updates]' ); ?>" value="1" <?php checked( $checked ); ?>>
+					<label for="advdw_welcome_remote_updates">
+						<strong><?php esc_html_e( 'Let Telltale Console install updates', 'telltale-dashboard-widgets' ); ?> <?php echo wp_kses( ADVDW_Connections::alpha_badge(), array( 'span' => array( 'class' => true ) ) ); ?></strong>
+						<span>
+							<?php
+							if ( 1 === (int) $connected ) {
+								esc_html_e( 'Your connected Telltale Console can install the updates waiting on this site (WordPress, plugins, themes and translations). They\'re installed one at a time, using your WordPress account.', 'telltale-dashboard-widgets' );
+							} elseif ( $connected ) {
+								esc_html_e( 'Your connected Telltale Consoles can install the updates waiting on this site (WordPress, plugins, themes and translations). They\'re installed one at a time, using your WordPress account.', 'telltale-dashboard-widgets' );
+							} else {
+								esc_html_e( 'If you connect this site to Telltale Console, it can install the updates waiting here, one at a time, using your WordPress account. You\'ll still approve each connection.', 'telltale-dashboard-widgets' );
+							}
+							?>
+						</span>
+					</label>
+				</div>
+			<?php endif; ?>
 			<div class="advdw-welcome-actions">
 				<button type="submit" class="button button-hero advdw-welcome-primary" name="<?php echo esc_attr( self::OPTION . '[hide_settings_widget]' ); ?>" value="1"><?php esc_html_e( 'Save and close', 'telltale-dashboard-widgets' ); ?></button>
 				<a class="advdw-welcome-secondary" href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'More settings', 'telltale-dashboard-widgets' ); ?> &rarr;</a>
@@ -494,9 +523,14 @@ class ADVDW_Settings {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+		if ( ADVDW_Connections::is_connect_screen() ) {
+			ADVDW_Connections::render_connect_screen();
+			return;
+		}
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Telltale Widgets', 'telltale-dashboard-widgets' ); ?></h1>
+			<?php ADVDW_Connections::render_messages(); ?>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::PAGE );
@@ -504,6 +538,12 @@ class ADVDW_Settings {
 				submit_button();
 				?>
 			</form>
+			<?php if ( ADVDW_Connections::enabled() ) : ?>
+				<hr>
+				<?php ADVDW_Connections::render_settings_section(); ?>
+			<?php endif; ?>
+			<hr>
+			<?php ADVDW_Connections::render_preview_toggle(); ?>
 		</div>
 		<?php
 	}

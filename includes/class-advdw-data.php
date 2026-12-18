@@ -638,10 +638,18 @@ class ADVDW_Data {
 		// The explanation, as plain paragraphs (Site Health's own wording).
 		$description = array();
 		if ( 'good' !== $result['status'] && ! empty( $result['description'] ) ) {
-			$html = preg_replace( '#<(script|style)[^>]*>.*?</\1>#is', '', (string) $result['description'] );
-			foreach ( preg_split( '#</p>|<br\s*/?>|</li>#i', $html ) as $part ) {
+			// Direct tests are cleaned once on the server and come back from the
+			// browser already split into paragraphs; async tests arrive as HTML.
+			$parts = array();
+			if ( is_array( $result['description'] ) ) {
+				$parts = array_filter( $result['description'], 'is_scalar' );
+			} else {
+				$html  = preg_replace( '#<(script|style)[^>]*>.*?</\1>#is', '', (string) $result['description'] );
+				$parts = preg_split( '#</p>|<br\s*/?>|</li>#i', $html );
+			}
+			foreach ( $parts as $part ) {
 				// Decode entities first and strip tags after, so encoded markup can't come back.
-				$text = sanitize_text_field( html_entity_decode( wp_strip_all_tags( $part ), ENT_QUOTES, 'UTF-8' ) );
+				$text = sanitize_text_field( html_entity_decode( wp_strip_all_tags( (string) $part ), ENT_QUOTES, 'UTF-8' ) );
 				if ( '' !== $text ) {
 					$description[] = $text;
 				}

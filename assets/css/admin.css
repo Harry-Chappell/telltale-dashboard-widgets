@@ -1617,6 +1617,15 @@ a.advdw-stat:focus {
 	height: 16px;
 }
 
+/* Icon plus a short label, e.g. "Check now". */
+.advdw-icon-button.advdw-icon-button-text {
+	width: auto;
+	gap: 2px;
+	padding: 0 4px;
+	margin-left: 4px;
+	font-size: 12px;
+}
+
 .advdw-icon-button:hover,
 .advdw-icon-button:focus {
 	background: #f0f6fc;
@@ -2166,9 +2175,18 @@ fieldset.advdw-welcome-access {
 	color: var(--advdw-accent);
 }
 
+/* With the "Allow dashboard updates" switch: four settings, then the buttons. */
+.advdw-welcome-form.has-updates {
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr) auto;
+}
+
 @media screen and (max-width: 1400px) {
 	.advdw-welcome-form {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.advdw-welcome-form.has-updates {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	.advdw-welcome-panel .advdw-welcome-actions {
@@ -2178,8 +2196,17 @@ fieldset.advdw-welcome-access {
 	}
 }
 
+/* Two columns: "Enable for" starts the second row, so no divider on its left. */
+@media screen and (min-width: 1101px) and (max-width: 1400px) {
+	.advdw-welcome-form.has-updates .advdw-welcome-access {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+
 @media screen and (max-width: 1100px) {
-	.advdw-welcome-form {
+	.advdw-welcome-form,
+	.advdw-welcome-form.has-updates {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 18px;
 	}
@@ -2192,7 +2219,8 @@ fieldset.advdw-welcome-access {
 }
 
 @media screen and (max-width: 782px) {
-	.advdw-welcome-form {
+	.advdw-welcome-form,
+	.advdw-welcome-form.has-updates {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 18px;
 	}
@@ -2473,6 +2501,16 @@ fieldset.advdw-welcome-access {
 	display: none !important;
 }
 
+/* Dashicons' rotate arrow points anticlockwise; mirror it so "check now" reads as a clockwise refresh. */
+.advdw-check-updates .dashicons-image-rotate::before {
+	display: inline-block;
+	transform: scaleX(-1);
+}
+
+.advdw-check-updates svg.dashicons-image-rotate {
+	transform: scaleX(-1);
+}
+
 /* ---------- Line icons (WordPress 7.2+) ----------
  * Inline icons are SVGs with the "dashicons" class, so the sizes above
  * apply. Icons drawn in CSS use the same line icons as masks; the images
@@ -2519,3 +2557,23 @@ body.advdw-line-icons #advdw_email .hndle::before { --advdw-icon: var(--advdw-ic
 body.advdw-line-icons #advdw_health .hndle::before { --advdw-icon: var(--advdw-icon-health); }
 body.advdw-line-icons #advdw_notices .hndle::before { --advdw-icon: var(--advdw-icon-notices); }
 body.advdw-line-icons #advdw_debloat .hndle::before { --advdw-icon: var(--advdw-icon-debloat); }
+
+/* Connections are an alpha preview: label them wherever they appear. */
+.advdw-alpha-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #fcf0e3;
+	color: #8a4d00;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.advdw-preview-notice {
+	max-width: 900px;
+}
