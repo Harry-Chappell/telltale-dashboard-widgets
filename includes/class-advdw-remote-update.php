@@ -41,7 +41,7 @@ class ADVDW_Remote_Update {
 
 		if ( 'update' !== ADVDW_Connections::effective_access( $connection ) ) {
 			self::refuse( $connection, $type, $item );
-			return new WP_Error( 'advdw_no_update_access', 'This site hasn\'t allowed this dashboard to install updates.', array( 'status' => 403 ) );
+			return new WP_Error( 'advdw_no_update_access', 'This site hasn\'t allowed this Console to install updates.', array( 'status' => 403 ) );
 		}
 		if ( ! isset( self::TYPES[ $type ] ) ) {
 			return new WP_Error( 'advdw_bad_update', 'Unknown update type.', array( 'status' => 400 ) );

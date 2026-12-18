@@ -127,7 +127,7 @@ Telltale Console is a separate, free plugin that shows many sites running this p
 
 **Public REST routes.** While connections are available, the plugin adds two routes that work without a signature, under `/wp-json/advdw/v1/`. `hello` lets a Console check that this plugin is installed and find the page where an administrator approves a connection; it returns nothing else (no version numbers). `pair/exchange` completes a connection and is refused unless an administrator approved one in the last 5 minutes, and then only accepts the one-time code issued for that approval. All other routes need a signed request from a connected Console.
 
-**Installing updates (off unless you allow it).** Connections are read only. An administrator who can install updates can also allow a Console to install them: with the "Allow dashboard updates" switch in the welcome banner (which also pre-ticks the option for Consoles connected later), the tick box on the approval screen, or "Allow updates" under Settings → Telltale Widgets → Connections. Once allowed:
+**Installing updates (off unless you allow it).** Connections are read only. An administrator who can install updates can also allow a Console to install them: with the "Let Telltale Console install updates" switch in the welcome banner (which also pre-ticks the option for Consoles connected later), the tick box on the approval screen, or "Allow updates" under Settings → Telltale Widgets → Connections. Once allowed:
 
 * The Console can ask this site to install one update at a time, chosen from the updates already listed on this site's Dashboard → Updates screen: WordPress, plugins, themes and translations, from WordPress.org or from a premium plugin's or theme's own updater, exactly as when you click Update. It names the item to update, never a file or download address, so nothing that isn't already offered can be installed.
 * Updates use WordPress's own upgraders and run as the administrator who allowed them, so WordPress's normal capability checks apply exactly as if that person clicked Update. If that user loses the capability to install updates, or is deleted, the Console's update access stops automatically.
@@ -213,7 +213,7 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 == Changelog ==
 
 = 1.1.0 =
-* New: optional connections to Telltale Console, a self-hosted hub for many sites. Off until an administrator approves a connection. Read only, unless an administrator also allows the dashboard to install updates.
+* New: optional connections to Telltale Console, a self-hosted hub for many sites. Off until an administrator approves a connection. Read only, unless an administrator also lets the Console install updates.
 
 = 1.0.1 =
 * Icons now match the line icons WordPress 7.2 uses in the admin, with Dashicons kept for older versions.
@@ -230,7 +230,7 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 == Upgrade Notice ==
 
 = 1.1.0 =
-Adds optional connections to Telltale Console, read only unless you allow updates. Nothing changes until you connect a dashboard.
+Adds optional connections to Telltale Console, read only unless you allow updates. Nothing changes until you connect a Console.
 
 = 1.0.1 =
 Icons updated to match WordPress's new line icons, plus small fixes.

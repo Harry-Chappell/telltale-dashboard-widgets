@@ -496,17 +496,15 @@ class ADVDW_Settings {
 					<input type="hidden" name="<?php echo esc_attr( self::OPTION . '[remote_updates_shown]' ); ?>" value="1">
 					<input type="checkbox" id="advdw_welcome_remote_updates" name="<?php echo esc_attr( self::OPTION . '[remote_updates]' ); ?>" value="1" <?php checked( $checked ); ?>>
 					<label for="advdw_welcome_remote_updates">
-						<strong><?php esc_html_e( 'Allow dashboard updates', 'telltale-dashboard-widgets' ); ?></strong>
+						<strong><?php esc_html_e( 'Let Telltale Console install updates', 'telltale-dashboard-widgets' ); ?></strong>
 						<span>
 							<?php
-							if ( $connected ) {
-								printf(
-									/* translators: %d: number of connected dashboards */
-									esc_html( _n( 'Lets your %d connected Telltale Console install the updates listed on Dashboard → Updates, as you, one at a time.', 'Lets your %d connected Telltale Consoles install the updates listed on Dashboard → Updates, as you, one at a time.', $connected, 'telltale-dashboard-widgets' ) ),
-									(int) $connected
-								);
+							if ( 1 === (int) $connected ) {
+								esc_html_e( 'Your connected Telltale Console can install the updates waiting on this site (WordPress, plugins, themes and translations). They\'re installed one at a time, using your WordPress account.', 'telltale-dashboard-widgets' );
+							} elseif ( $connected ) {
+								esc_html_e( 'Your connected Telltale Consoles can install the updates waiting on this site (WordPress, plugins, themes and translations). They\'re installed one at a time, using your WordPress account.', 'telltale-dashboard-widgets' );
 							} else {
-								esc_html_e( 'If you connect this site to a Telltale Console, let it install the updates listed on Dashboard → Updates, as you, one at a time. You still approve each connection.', 'telltale-dashboard-widgets' );
+								esc_html_e( 'If you connect this site to Telltale Console, it can install the updates waiting here, one at a time, using your WordPress account. You\'ll still approve each connection.', 'telltale-dashboard-widgets' );
 							}
 							?>
 						</span>
