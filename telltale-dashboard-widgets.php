@@ -3,7 +3,7 @@
  * Plugin Name:       Telltale Dashboard Widgets
  * Plugin URI:        https://wordpress.org/plugins/telltale-dashboard-widgets/
  * Description:       Dashboard widgets for updates, plugins, themes, content, server, database, domain, email delivery, health checks and the PHP error log — with one-click update, activate, deactivate and delete actions, a de-bloat widget, and one tidy place for admin notices.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            Harry Chappell
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADVDW_VERSION', '1.0.0' );
+define( 'ADVDW_VERSION', '1.0.1' );
 define( 'ADVDW_FILE', __FILE__ );
 define( 'ADVDW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ADVDW_URL', plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,7 @@ require_once ADVDW_DIR . 'includes/class-advdw-dns.php';
 require_once ADVDW_DIR . 'includes/class-advdw-mail.php';
 require_once ADVDW_DIR . 'includes/class-advdw-cleanup.php';
 require_once ADVDW_DIR . 'includes/class-advdw-notices.php';
+require_once ADVDW_DIR . 'includes/class-advdw-icons.php';
 require_once ADVDW_DIR . 'includes/class-advdw-dashboard.php';
 require_once ADVDW_DIR . 'includes/class-advdw-ajax.php';
 
@@ -58,6 +59,7 @@ ADVDW_Data::init();
 
 if ( is_admin() ) {
 	ADVDW_Settings::init();
+	ADVDW_Icons::init();
 	ADVDW_Dashboard::init();
 	ADVDW_Ajax::init();
 	ADVDW_Error_Log::init();

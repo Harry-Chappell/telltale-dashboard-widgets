@@ -4,7 +4,7 @@ Tags: dashboard, updates, site health, error log, email
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,10 @@ Yes. It sends one short message to the address you enter, using whatever email s
 
 Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and `advdw_enable_doh_fallback`. For example: `add_filter( 'advdw_enable_ip_lookup', '__return_true' );`
 
+= What happens to my settings when I delete the plugin? =
+
+Deleting the plugin from the Plugins screen removes everything it stored: its settings, the notices each user hid, the failed-email log and all cached lookups. On multisite this covers every site in the network. Deactivating the plugin keeps everything, so you can switch it back on later.
+
 == Screenshots ==
 
 1. System Overview with update status, admin email and search engine visibility.
@@ -160,10 +164,22 @@ Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and
 
 == Changelog ==
 
+= 1.0.1 =
+* Icons now match the line icons WordPress 7.2 uses in the admin, with Dashicons kept for older versions.
+* Ticks, crosses and warnings stay solid so they're easy to read at small sizes.
+* System Overview icons sit in solid circles in their status colour.
+* New Telltale mark in the welcome banner.
+* The Error log and Failed emails sections start collapsed.
+* Deleting the plugin also removes each user's hidden notices, and on multisite clears the settings of every site.
+* Clearer wording in several places.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Icons updated to match WordPress's new line icons, plus small fixes.
 
 = 1.0.0 =
 Initial release.
