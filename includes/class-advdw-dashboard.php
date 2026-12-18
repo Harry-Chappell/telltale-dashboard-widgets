@@ -2882,23 +2882,27 @@ class ADVDW_Dashboard {
 		?>
 		<dialog id="advdw-update-dialog" class="advdw-dialog" aria-labelledby="advdw-dialog-title">
 			<div class="advdw-dialog-header">
-				<h2 id="advdw-dialog-title"><?php esc_html_e( 'Review updates', 'telltale-dashboard-widgets' ); ?></h2>
+				<div>
+					<h2 id="advdw-dialog-title"><?php esc_html_e( 'Review updates', 'telltale-dashboard-widgets' ); ?></h2>
+					<p class="advdw-dialog-subtitle"><?php esc_html_e( 'Choose what to update. Each one installs in turn.', 'telltale-dashboard-widgets' ); ?></p>
+				</div>
 				<button type="button" class="advdw-dialog-close" data-close>
 					<?php ADVDW_Icons::render( 'dashicons-no-alt' ); ?>
 					<span class="screen-reader-text"><?php esc_html_e( 'Close', 'telltale-dashboard-widgets' ); ?></span>
 				</button>
 			</div>
 			<div class="advdw-dialog-body">
-				<div class="inline notice notice-warning">
-					<p><?php esc_html_e( 'Back up your site before updating. Updates run one at a time — keep this window open until they finish.', 'telltale-dashboard-widgets' ); ?></p>
+				<div class="advdw-dialog-note">
+					<?php ADVDW_Icons::render( 'dashicons-backup' ); ?>
+					<p><?php esc_html_e( 'Back up your site before updating, and keep this window open until the updates finish.', 'telltale-dashboard-widgets' ); ?></p>
 				</div>
-				<table class="widefat striped advdw-dialog-table">
+				<table class="advdw-dialog-table">
 					<thead>
 						<tr>
-							<td class="check-column"><input type="checkbox" class="advdw-check-all" checked aria-label="<?php esc_attr_e( 'Select all', 'telltale-dashboard-widgets' ); ?>"></td>
+							<td class="advdw-col-check"><input type="checkbox" class="advdw-check-all" checked aria-label="<?php esc_attr_e( 'Select all', 'telltale-dashboard-widgets' ); ?>"></td>
 							<th scope="col"><?php esc_html_e( 'Item', 'telltale-dashboard-widgets' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Type', 'telltale-dashboard-widgets' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Version', 'telltale-dashboard-widgets' ); ?></th>
+							<th scope="col" class="advdw-col-type"><?php esc_html_e( 'Type', 'telltale-dashboard-widgets' ); ?></th>
+							<th scope="col" class="advdw-col-version"><?php esc_html_e( 'Version', 'telltale-dashboard-widgets' ); ?></th>
 							<th scope="col" class="advdw-col-status"><span class="screen-reader-text"><?php esc_html_e( 'Status', 'telltale-dashboard-widgets' ); ?></span></th>
 						</tr>
 					</thead>
