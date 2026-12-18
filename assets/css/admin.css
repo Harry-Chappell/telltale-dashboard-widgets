@@ -828,8 +828,11 @@ a.advdw-level-fatal:hover { color: #fff; }
 	max-height: calc(100vh - 64px);
 	padding: 0;
 	border: 0;
-	border-radius: 8px;
-	box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+	border-radius: 12px;
+	background: #fff;
+	color: #1d2327;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.08);
+	overflow: hidden;
 }
 
 .advdw-dialog[open] {
@@ -838,77 +841,186 @@ a.advdw-level-fatal:hover { color: #fff; }
 }
 
 .advdw-dialog::backdrop {
-	background: rgba(0, 0, 0, 0.6);
+	background: rgba(16, 20, 30, 0.55);
 }
 
 .advdw-dialog-header {
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: space-between;
-	padding: 0 0 0 16px;
-	border-bottom: 1px solid #dcdcde;
+	gap: 16px;
+	padding: 22px 20px 4px 24px;
 }
 
 .advdw-dialog-header h2 {
 	margin: 0;
-	font-size: 18px;
-	line-height: 50px;
+	font-size: 20px;
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.advdw-dialog-subtitle {
+	margin: 4px 0 0;
+	color: var(--advdw-muted, #646970);
+	font-size: 13px;
 }
 
 .advdw-dialog-close {
-	width: 50px;
-	height: 50px;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin: -4px -4px 0 0;
 	padding: 0;
 	border: 0;
-	border-left: 1px solid #dcdcde;
+	border-radius: 50%;
 	background: transparent;
 	color: #646970;
 	cursor: pointer;
 }
 
 .advdw-dialog-close:hover,
-.advdw-dialog-close:focus {
-	color: #135e96;
+.advdw-dialog-close:focus-visible {
+	color: #1d2327;
 	background: #f0f0f1;
 }
 
 .advdw-dialog-close .dashicons {
-	font-size: 24px;
-	width: 24px;
-	height: 24px;
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
 }
 
 .advdw-dialog-body {
 	flex: 1;
 	overflow-y: auto;
-	padding: 16px;
+	padding: 16px 24px 20px;
 }
 
-.advdw-dialog-body .notice {
-	margin: 0 0 12px;
+/* Backup reminder. */
+.advdw-dialog-note {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border-radius: 8px;
+	background: #fcf9e8;
+	color: #614a00;
 }
 
-.advdw-dialog-table .check-column {
-	width: 2.2em;
-	padding: 8px 0 0 10px;
-	vertical-align: top;
+.advdw-dialog-note .dashicons {
+	color: #8a6d00;
 }
 
-.advdw-dialog-table thead .check-column {
-	padding-top: 8px;
+.advdw-dialog-note p {
+	margin: 0;
+	font-size: 13px;
 }
 
-.advdw-dialog-table .check-column input {
+/* The update list. Every cell shares the same padding, so the checkboxes line up. */
+.advdw-dialog-table {
+	width: 100%;
+	border: 1px solid var(--advdw-border, #dcdcde);
+	border-radius: 8px;
+	border-spacing: 0;
+	overflow: hidden;
+}
+
+.advdw-dialog-table th,
+.advdw-dialog-table td {
+	padding: 12px 12px;
+	text-align: left;
+	vertical-align: middle;
+	font-size: 13px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.advdw-dialog-table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.advdw-dialog-table thead th,
+.advdw-dialog-table thead td {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	background: #f6f7f7;
+	border-bottom-color: var(--advdw-border, #dcdcde);
+	color: var(--advdw-muted, #646970);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.advdw-dialog-table tbody tr:hover > * {
+	background: #f6f7f7;
+}
+
+.advdw-dialog-table .advdw-col-check {
+	width: 16px;
+	padding-left: 16px;
+	padding-right: 4px;
+}
+
+.advdw-dialog-table .advdw-col-check input {
+	display: block;
 	margin: 0;
 }
 
-.advdw-dialog-table .advdw-version-cell {
+.advdw-dialog-table .advdw-col-item strong {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.advdw-dialog-table .advdw-col-item .advdw-item-meta,
+.advdw-dialog-table .advdw-col-item .advdw-text-error {
+	display: block;
+	margin-top: 2px;
+}
+
+.advdw-dialog-table .advdw-col-type {
+	width: 1%;
+	white-space: nowrap;
+}
+
+.advdw-type-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.advdw-dialog-table .advdw-col-version {
+	width: 1%;
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
 }
 
+.advdw-ver-from {
+	color: var(--advdw-muted, #646970);
+}
+
+.advdw-ver-arrow {
+	margin: 0 6px;
+	color: #a7aaad;
+}
+
+.advdw-ver-to {
+	font-weight: 600;
+	color: #1d2327;
+}
+
 .advdw-dialog-table .advdw-col-status {
-	width: 28px;
+	width: 24px;
+	padding-left: 4px;
+	padding-right: 16px;
 	text-align: center;
 }
 
@@ -922,12 +1034,16 @@ a.advdw-level-fatal:hover { color: #fff; }
 	font-weight: 600;
 }
 
+.advdw-dialog-summary:empty {
+	display: none;
+}
+
 .advdw-dialog-footer {
 	display: flex;
 	justify-content: flex-end;
 	gap: 8px;
-	padding: 12px 16px;
-	border-top: 1px solid #dcdcde;
+	padding: 14px 24px;
+	border-top: 1px solid #f0f0f1;
 	background: #f6f7f7;
 }
 

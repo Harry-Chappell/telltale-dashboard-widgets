@@ -553,14 +553,25 @@
 		if ( ! enabled ) {
 			$check.attr( 'data-locked', '1' );
 		}
-		$tr.append( $( '<th scope="row" class="check-column">' ).append( $check ) );
-		var $name = $( '<td>' ).append( $( '<strong>' ).text( label ) );
+		$tr.append( $( '<th scope="row" class="advdw-col-check">' ).append( $check ) );
+		var $name = $( '<td class="advdw-col-item">' ).append( $( '<strong>' ).text( label ) );
 		if ( note ) {
-			$name.append( $( '<br>' ), $( '<span class="advdw-item-meta">' ).text( note ) );
+			$name.append( $( '<span class="advdw-item-meta">' ).text( note ) );
 		}
 		$tr.append( $name );
-		$tr.append( $( '<td>' ).text( type ) );
-		$tr.append( $( '<td class="advdw-version-cell">' ).text( from ? from + ' → ' + to : to ) );
+		$tr.append( $( '<td class="advdw-col-type">' ).append( $( '<span class="advdw-type-pill">' ).text( type ) ) );
+		var $version = $( '<td class="advdw-col-version">' );
+		if ( from ) {
+			$version.append(
+				$( '<span class="advdw-ver-from">' ).text( from ),
+				$( '<span class="advdw-ver-arrow" aria-hidden="true">' ).text( '→' ),
+				$( '<span class="screen-reader-text">' ).text( ' → ' ),
+				$( '<span class="advdw-ver-to">' ).text( to )
+			);
+		} else {
+			$version.append( $( '<span class="advdw-ver-to">' ).text( to ) );
+		}
+		$tr.append( $version );
 		$tr.append( '<td class="advdw-col-status"></td>' );
 		return $tr;
 	}
@@ -650,7 +661,7 @@
 			$cell.append( $( '<span class="screen-reader-text">' ).text( i18n.updated ) );
 		} else if ( status === 'error' ) {
 			$cell.append( $( '<span class="advdw-status-tip">' ).attr( 'title', message ).html( icons.critical ) );
-			$dialog.find( 'tr[data-key="' + key + '"] td' ).eq( 0 ).append( $( '<br>' ), $( '<span class="advdw-text-error">' ).text( message ) );
+			$dialog.find( 'tr[data-key="' + key + '"] .advdw-col-item' ).append( $( '<span class="advdw-text-error">' ).text( message ) );
 		}
 	}
 

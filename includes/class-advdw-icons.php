@@ -182,8 +182,8 @@ class ADVDW_Icons {
 	public static function logo( $classes = '' ) {
 		return '<svg class="' . esc_attr( $classes ) . '" viewBox="0 0 526 369" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
 			. '<rect x="252" y="6" width="25" height="76" rx="12.5"/>'
-			. '<rect x="451.176" y="88.5015" width="76" height="25" rx="12.5" transform="rotate(135 451.176 88.5015)"/>'
-			. '<rect x="440" y="245" width="76" height="25" rx="12.5"/>'
+			. '<rect opacity="0.35" x="451.176" y="88.5015" width="76" height="25" rx="12.5" transform="rotate(135 451.176 88.5015)"/>'
+			. '<rect opacity="0.35" x="440" y="245" width="76" height="25" rx="12.5"/>'
 			. '<rect x="13" y="245" width="76" height="25" rx="12.5"/>'
 			. '<rect x="131.564" y="142.242" width="76" height="25" rx="12.5" transform="rotate(-135 131.564 142.242)"/>'
 			. '<path d="M338.658 129.824C347.218 119.302 363.518 130.569 356.7 142.294L246.39 332H174.189L338.658 129.824Z"/>'
@@ -238,6 +238,7 @@ class ADVDW_Icons {
 			'stroke-linecap'  => true,
 			'stroke-linejoin' => true,
 			'transform'       => true,
+			'opacity'         => true,
 		);
 		return array(
 			'span'   => array(

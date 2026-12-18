@@ -158,9 +158,10 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 2. The "Update all" review window, showing every update with its version numbers.
 3. Plugins widget with per-plugin update, deactivate and delete actions.
 4. Content widget with post type, media and user summaries.
-5. Server, PHP & Database widget with domain and DNS details.
+5. Server, PHP & Database widget with hosting, server and PHP details.
 6. Email Delivery widget with SPF, DKIM and DMARC checks and a test email.
 7. Debugging & Error Log widget.
+8. Health Checks widget with WordPress's own Site Health results.
 
 == Changelog ==
 
@@ -169,6 +170,7 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 * Ticks, crosses and warnings stay solid so they're easy to read at small sizes.
 * System Overview icons sit in solid circles in their status colour.
 * New Telltale mark in the welcome banner.
+* Redesigned the Review updates window, with the checkboxes lined up.
 * The Error log and Failed emails sections start collapsed.
 * Deleting the plugin also removes each user's hidden notices, and on multisite clears the settings of every site.
 * Clearer wording in several places.
