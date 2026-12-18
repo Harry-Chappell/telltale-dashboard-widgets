@@ -2557,3 +2557,23 @@ body.advdw-line-icons #advdw_email .hndle::before { --advdw-icon: var(--advdw-ic
 body.advdw-line-icons #advdw_health .hndle::before { --advdw-icon: var(--advdw-icon-health); }
 body.advdw-line-icons #advdw_notices .hndle::before { --advdw-icon: var(--advdw-icon-notices); }
 body.advdw-line-icons #advdw_debloat .hndle::before { --advdw-icon: var(--advdw-icon-debloat); }
+
+/* Connections are an alpha preview: label them wherever they appear. */
+.advdw-alpha-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #fcf0e3;
+	color: #8a4d00;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.advdw-preview-notice {
+	max-width: 900px;
+}

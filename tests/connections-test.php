@@ -82,6 +82,11 @@ function check( $name, $cond ) {
 	if ( $cond ) { $pass++; } else { $fail++; echo "FAIL: $name\n"; }
 }
 
+/* ---------- Alpha preview: off unless the site opts in ---------- */
+check( 'connections off by default', ! ADVDW_Connections::enabled() );
+define( 'ADVDW_ENABLE_CONNECTIONS', true );
+check( 'connections on once opted in', ADVDW_Connections::enabled() );
+
 /* ---------- Encoding ---------- */
 $bin = random_bytes( 40 );
 check( 'b64url round trip', ADVDW_Crypto::b64url_decode( ADVDW_Crypto::b64url_encode( $bin ) ) === $bin );

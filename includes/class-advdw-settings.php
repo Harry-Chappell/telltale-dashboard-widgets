@@ -496,7 +496,7 @@ class ADVDW_Settings {
 					<input type="hidden" name="<?php echo esc_attr( self::OPTION . '[remote_updates_shown]' ); ?>" value="1">
 					<input type="checkbox" id="advdw_welcome_remote_updates" name="<?php echo esc_attr( self::OPTION . '[remote_updates]' ); ?>" value="1" <?php checked( $checked ); ?>>
 					<label for="advdw_welcome_remote_updates">
-						<strong><?php esc_html_e( 'Let Telltale Console install updates', 'telltale-dashboard-widgets' ); ?></strong>
+						<strong><?php esc_html_e( 'Let Telltale Console install updates', 'telltale-dashboard-widgets' ); ?> <?php echo wp_kses( ADVDW_Connections::alpha_badge(), array( 'span' => array( 'class' => true ) ) ); ?></strong>
 						<span>
 							<?php
 							if ( 1 === (int) $connected ) {
