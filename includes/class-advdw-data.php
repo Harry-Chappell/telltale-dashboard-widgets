@@ -471,7 +471,7 @@ class ADVDW_Data {
 				$themes   = self::themes();
 				$inactive = $themes['total'] - 1 - ( wp_get_theme()->parent() ? 1 : 0 );
 				$checks[] = array(
-					'label'  => __( 'Unused code', 'telltale-dashboard-widgets' ),
+					'label'  => __( 'Inactive plugins & themes', 'telltale-dashboard-widgets' ),
 					'status' => ( $plugins['inactive'] > 0 || $inactive > 1 ) ? 'recommended' : 'good',
 					'value'  => sprintf(
 						/* translators: 1: inactive plugins, 2: inactive themes */

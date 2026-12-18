@@ -4,6 +4,7 @@
 
 	var S = window.advdwData || {};
 	var i18n = S.i18n || {};
+	var icons = S.icons || {};
 
 	// wp_localize_script() turns top-level numbers into strings, and "0" is truthy.
 	S.translations = parseInt( S.translations, 10 ) || 0;
@@ -220,7 +221,7 @@
 				$( this ).text( sprintf( n === 1 ? i18n.nUpdateShort : i18n.nUpdatesShort, n ) );
 			} else {
 				$( this ).replaceWith(
-					$( '<span class="advdw-pill advdw-pill-good">' ).append( '<span class="dashicons dashicons-yes" aria-hidden="true"></span>', document.createTextNode( i18n.upToDate ) )
+					$( '<span class="advdw-pill advdw-pill-good">' ).append( icons.yes, document.createTextNode( i18n.upToDate ) )
 				);
 			}
 		} );
@@ -233,7 +234,7 @@
 			$banner.find( '[data-banner-title]' ).text( sprintf( pending === 1 ? i18n.nUpdate : i18n.nUpdates, pending ) );
 		} else if ( $banner.hasClass( 'is-update' ) ) {
 			$banner.removeClass( 'is-update' ).addClass( 'is-good' );
-			$banner.find( '.advdw-banner-icon .dashicons' ).removeClass( 'dashicons-update' ).addClass( 'dashicons-yes' );
+			$banner.find( '.advdw-banner-icon' ).html( icons.yes );
 			$banner.find( '[data-banner-title]' ).text( i18n.everythingUpToDate );
 		}
 
@@ -250,7 +251,7 @@
 		} );
 	}
 
-	var OK_ICON = '<span class="dashicons dashicons-yes-alt advdw-status advdw-status-good" aria-hidden="true"></span>';
+	var OK_ICON = icons.good;
 
 	/** Keeps the System Overview update rows and tiles in step with S.updates. */
 	function refreshOverviewRows() {
@@ -645,10 +646,10 @@
 		if ( status === 'running' ) {
 			$cell.append( '<span class="spinner is-active"></span>' );
 		} else if ( status === 'ok' ) {
-			$cell.append( '<span class="dashicons dashicons-yes-alt advdw-status-good" aria-hidden="true"></span>' );
+			$cell.append( icons.good );
 			$cell.append( $( '<span class="screen-reader-text">' ).text( i18n.updated ) );
 		} else if ( status === 'error' ) {
-			$cell.append( $( '<span class="dashicons dashicons-dismiss advdw-status-critical">' ).attr( 'title', message ) );
+			$cell.append( $( '<span class="advdw-status-tip">' ).attr( 'title', message ).html( icons.critical ) );
 			$dialog.find( 'tr[data-key="' + key + '"] td' ).eq( 0 ).append( $( '<br>' ), $( '<span class="advdw-text-error">' ).text( message ) );
 		}
 	}

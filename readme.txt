@@ -196,6 +196,10 @@ This site's connection key is encrypted with them, so existing connections stop 
 
 Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and `advdw_enable_doh_fallback`. For example: `add_filter( 'advdw_enable_ip_lookup', '__return_true' );`
 
+= What happens to my settings when I delete the plugin? =
+
+Deleting the plugin from the Plugins screen removes everything it stored: its settings, the notices each user hid, the failed-email log and all cached lookups. On multisite this covers every site in the network. Deactivating the plugin keeps everything, so you can switch it back on later.
+
 == Screenshots ==
 
 1. System Overview with update status, admin email and search engine visibility.
@@ -211,6 +215,15 @@ Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and
 = 1.1.0 =
 * New: optional connections to Telltale Console, a self-hosted hub for many sites. Off until an administrator approves a connection. Read only, unless an administrator also allows the dashboard to install updates.
 
+= 1.0.1 =
+* Icons now match the line icons WordPress 7.2 uses in the admin, with Dashicons kept for older versions.
+* Ticks, crosses and warnings stay solid so they're easy to read at small sizes.
+* System Overview icons sit in solid circles in their status colour.
+* New Telltale mark in the welcome banner.
+* The Error log and Failed emails sections start collapsed.
+* Deleting the plugin also removes each user's hidden notices, and on multisite clears the settings of every site.
+* Clearer wording in several places.
+
 = 1.0.0 =
 * Initial release.
 
@@ -218,6 +231,9 @@ Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and
 
 = 1.1.0 =
 Adds optional connections to Telltale Console, read only unless you allow updates. Nothing changes until you connect a dashboard.
+
+= 1.0.1 =
+Icons updated to match WordPress's new line icons, plus small fixes.
 
 = 1.0.0 =
 Initial release.

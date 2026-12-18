@@ -29,6 +29,7 @@ require_once ADVDW_DIR . 'includes/class-advdw-dns.php';
 require_once ADVDW_DIR . 'includes/class-advdw-mail.php';
 require_once ADVDW_DIR . 'includes/class-advdw-cleanup.php';
 require_once ADVDW_DIR . 'includes/class-advdw-notices.php';
+require_once ADVDW_DIR . 'includes/class-advdw-icons.php';
 require_once ADVDW_DIR . 'includes/class-advdw-dashboard.php';
 require_once ADVDW_DIR . 'includes/class-advdw-ajax.php';
 require_once ADVDW_DIR . 'includes/class-advdw-crypto.php';
@@ -67,6 +68,7 @@ ADVDW_Rest::init();
 
 if ( is_admin() ) {
 	ADVDW_Settings::init();
+	ADVDW_Icons::init();
 	ADVDW_Dashboard::init();
 	ADVDW_Ajax::init();
 	ADVDW_Error_Log::init();

@@ -267,7 +267,7 @@ class ADVDW_Settings {
 			<legend class="screen-reader-text"><?php esc_html_e( 'Enable for', 'telltale-dashboard-widgets' ); ?></legend>
 			<?php self::render_access_radios( 'advdw_enabled_for', true ); ?>
 		</fieldset>
-		<p class="description"><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard, without this plugin\'s widgets, tools or welcome banner. This settings page stays available to all administrators, so access can always be changed here. If your IP address changes, the plugin switches off until you choose your new one.', 'telltale-dashboard-widgets' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Everyone else sees the standard WordPress dashboard, without this plugin\'s widgets, tools or welcome banner. Every administrator can still open this settings page to change it. If you pick an IP address and yours changes, the plugin switches off until you select the new one here.', 'telltale-dashboard-widgets' ); ?></p>
 		<?php
 	}
 
