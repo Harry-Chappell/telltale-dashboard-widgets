@@ -84,6 +84,10 @@ function check( $name, $cond ) {
 
 /* ---------- Alpha preview: off unless the site opts in ---------- */
 check( 'connections off by default', ! ADVDW_Connections::enabled() );
+$GLOBALS['opts']['advdw_connections_preview'] = true;
+check( 'connections on with the tick box', ADVDW_Connections::enabled() );
+unset( $GLOBALS['opts']['advdw_connections_preview'] );
+check( 'connections off again without it', ! ADVDW_Connections::enabled() );
 define( 'ADVDW_ENABLE_CONNECTIONS', true );
 check( 'connections on once opted in', ADVDW_Connections::enabled() );
 

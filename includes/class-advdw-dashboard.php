@@ -208,7 +208,7 @@ class ADVDW_Dashboard {
 			// The Connections section and approval screen only need the alpha label.
 			wp_register_style( 'advdw-settings', false, array(), ADVDW_VERSION );
 			wp_enqueue_style( 'advdw-settings' );
-			wp_add_inline_style( 'advdw-settings', '.advdw-alpha-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fcf0e3;color:#8a4d00;font-size:11px;font-weight:600;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}.advdw-preview-notice{max-width:900px}' );
+			wp_add_inline_style( 'advdw-settings', '.advdw-alpha-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fcf0e3;color:#8a4d00;font-size:11px;font-weight:600;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}.advdw-preview-notice{max-width:900px}.advdw-preview-toggle{margin:24px 0 8px;color:#646970}.advdw-preview-toggle label{margin-right:8px}.advdw-preview-toggle .description{margin-top:4px}' );
 			return;
 		}
 

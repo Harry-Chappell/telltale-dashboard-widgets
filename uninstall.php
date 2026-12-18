@@ -23,6 +23,7 @@ function advdw_uninstall_site() {
 	delete_option( 'advdw_connection_log' );
 	delete_option( 'advdw_connect_allow_updates' );
 	delete_option( 'advdw_pairing_open_until' );
+	delete_option( 'advdw_connections_preview' );
 	delete_transient( 'advdw_media_size' );
 	delete_transient( 'advdw_site_health' );
 

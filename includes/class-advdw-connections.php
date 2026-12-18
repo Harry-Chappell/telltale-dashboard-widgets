@@ -26,6 +26,9 @@ class ADVDW_Connections {
 	/** Until when /pair/exchange accepts requests (set when an administrator approves). */
 	const PAIRING_OPEN_OPTION = 'advdw_pairing_open_until';
 
+	/** Whether this site has opted in to the alpha preview (tick box at the bottom of the settings screen). */
+	const PREVIEW_OPTION = 'advdw_connections_preview';
+
 	public static function init() {
 		if ( ! is_admin() ) {
 			return;
@@ -35,25 +38,95 @@ class ADVDW_Connections {
 		add_action( 'admin_post_advdw_connect_return', array( __CLASS__, 'handle_return' ) );
 		add_action( 'admin_post_advdw_disconnect', array( __CLASS__, 'handle_disconnect' ) );
 		add_action( 'admin_post_advdw_connection_access', array( __CLASS__, 'handle_access' ) );
+		add_action( 'admin_post_advdw_connections_preview', array( __CLASS__, 'handle_preview' ) );
 	}
 
 	/**
 	 * Whether connections can be used on this site.
 	 *
 	 * Connections are an alpha preview while Telltale Console is being
-	 * tested, so they are off unless a site opts in with
-	 * define( 'ADVDW_ENABLE_CONNECTIONS', true ) in wp-config.php (or the
-	 * 'advdw_connections_enabled' filter). ADVDW_DISABLE_CONNECTIONS always
-	 * wins.
+	 * tested, so they are off unless an administrator ticks the box at the
+	 * bottom of the settings screen (or ADVDW_ENABLE_CONNECTIONS is defined,
+	 * or the 'advdw_connections_enabled' filter allows it).
+	 * ADVDW_DISABLE_CONNECTIONS always wins.
 	 *
 	 * @return bool
 	 */
 	public static function enabled() {
-		if ( defined( 'ADVDW_DISABLE_CONNECTIONS' ) && ADVDW_DISABLE_CONNECTIONS ) {
+		if ( self::forced_off() ) {
 			return false;
 		}
-		$opted_in = defined( 'ADVDW_ENABLE_CONNECTIONS' ) && ADVDW_ENABLE_CONNECTIONS;
+		$opted_in = self::forced_on() || (bool) get_option( self::PREVIEW_OPTION, false );
 		return ADVDW_Crypto::available() && (bool) apply_filters( 'advdw_connections_enabled', $opted_in );
+	}
+
+	/**
+	 * @return bool Whether wp-config.php turns connections off.
+	 */
+	private static function forced_off() {
+		return defined( 'ADVDW_DISABLE_CONNECTIONS' ) && ADVDW_DISABLE_CONNECTIONS;
+	}
+
+	/**
+	 * @return bool Whether wp-config.php turns connections on.
+	 */
+	private static function forced_on() {
+		return defined( 'ADVDW_ENABLE_CONNECTIONS' ) && ADVDW_ENABLE_CONNECTIONS;
+	}
+
+	/**
+	 * The opt-in tick box, shown quietly at the bottom of the settings screen.
+	 */
+	public static function render_preview_toggle() {
+		if ( self::forced_off() ) {
+			return;
+		}
+		$supported = ADVDW_Crypto::available();
+		$checked   = self::forced_on() || (bool) get_option( self::PREVIEW_OPTION, false );
+		$locked    = self::forced_on() || ! $supported;
+		?>
+		<form class="advdw-preview-toggle" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="advdw_connections_preview">
+			<?php wp_nonce_field( 'advdw_connections_preview' ); ?>
+			<label>
+				<input type="checkbox" name="enabled" value="1" <?php checked( $checked ); ?> <?php disabled( $locked ); ?>>
+				<?php esc_html_e( 'Turn on connections to Telltale Console', 'telltale-dashboard-widgets' ); ?>
+				<?php echo wp_kses( self::alpha_badge(), array( 'span' => array( 'class' => true ) ) ); ?>
+			</label>
+			<?php if ( ! $locked ) : ?>
+				<button type="submit" class="button button-small"><?php esc_html_e( 'Save', 'telltale-dashboard-widgets' ); ?></button>
+			<?php endif; ?>
+			<p class="description">
+				<?php
+				if ( ! $supported ) {
+					esc_html_e( 'This server doesn\'t have the libsodium encryption functions that connections need.', 'telltale-dashboard-widgets' );
+				} elseif ( self::forced_on() ) {
+					esc_html_e( 'Turned on in wp-config.php.', 'telltale-dashboard-widgets' );
+				} else {
+					esc_html_e( 'Telltale Console hasn\'t been released to the public yet. Only turn this on if you\'re helping to test it.', 'telltale-dashboard-widgets' );
+				}
+				?>
+			</p>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Saves the opt-in tick box.
+	 */
+	public static function handle_preview() {
+		check_admin_referer( 'advdw_connections_preview' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
+		}
+		$on = ! empty( $_POST['enabled'] );
+		if ( $on ) {
+			update_option( self::PREVIEW_OPTION, true, false );
+		} else {
+			delete_option( self::PREVIEW_OPTION );
+		}
+		wp_safe_redirect( add_query_arg( 'advdw_msg', $on ? 'preview_on' : 'preview_off', ADVDW_Settings::url() ) . ( $on ? '#advdw-connections' : '' ) );
+		exit;
 	}
 
 	/**
@@ -64,7 +137,7 @@ class ADVDW_Connections {
 		<div class="notice notice-info inline advdw-preview-notice">
 			<p>
 				<strong><?php esc_html_e( 'Alpha preview.', 'telltale-dashboard-widgets' ); ?></strong>
-				<?php esc_html_e( 'Telltale Console hasn\'t been released to the public yet. Connections are turned on here for testing only and may change before release, so don\'t rely on them for live client sites.', 'telltale-dashboard-widgets' ); ?>
+				<?php esc_html_e( 'Telltale Console hasn\'t been released to the public yet. Connections are turned on here for testing only and may change before release, so don\'t rely on them for live client sites. Turn them off at the bottom of this page.', 'telltale-dashboard-widgets' ); ?>
 			</p>
 		</div>
 		<?php
@@ -895,7 +968,7 @@ class ADVDW_Connections {
 
 	private static function error_message( $code ) {
 		$messages = array(
-			'disabled'        => __( 'Connections to Telltale Console are an alpha preview and are turned off on this site. To test them, add define( \'ADVDW_ENABLE_CONNECTIONS\', true ); to wp-config.php. This server also needs the libsodium encryption functions.', 'telltale-dashboard-widgets' ),
+			'disabled'        => __( 'Connections to Telltale Console are an alpha preview and are turned off on this site. To test them, tick "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets.', 'telltale-dashboard-widgets' ),
 			'insecure'        => __( 'The Console\'s address must start with https://.', 'telltale-dashboard-widgets' ),
 			'invalid'         => __( 'That connection request isn\'t valid. Start again from your Telltale Console.', 'telltale-dashboard-widgets' ),
 			'hub_unreachable' => __( 'The Console couldn\'t be reached. Check the address and try again.', 'telltale-dashboard-widgets' ),
@@ -920,6 +993,8 @@ class ADVDW_Connections {
 			'cancelled'    => array( 'info', __( 'The connection was cancelled.', 'telltale-dashboard-widgets' ) ),
 			'access_update' => array( 'success', __( 'The Console can now install updates on this site, using your WordPress account.', 'telltale-dashboard-widgets' ) ),
 			'access_read'   => array( 'success', __( 'The Console can now only read information from this site.', 'telltale-dashboard-widgets' ) ),
+			'preview_on'    => array( 'success', __( 'Connections to Telltale Console are turned on.', 'telltale-dashboard-widgets' ) ),
+			'preview_off'   => array( 'success', __( 'Connections to Telltale Console are turned off. Any connected Console can no longer reach this site.', 'telltale-dashboard-widgets' ) ),
 			'error'        => array( 'error', self::error_message( $err ) ),
 		);
 		if ( isset( $notices[ $msg ] ) ) {

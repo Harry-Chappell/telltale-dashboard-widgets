@@ -66,7 +66,7 @@ Telltale Widgets adds a set of dashboard widgets that give you a clear, at-a-gla
 
 **Connect to Telltale Console (alpha preview, off by default)**
 
-Telltale Console hasn't been released to the public yet. Connections are hidden and turned off unless a site opts in for testing by adding `define( 'ADVDW_ENABLE_CONNECTIONS', true );` to wp-config.php. They may change before release, so don't rely on them for live sites yet.
+Telltale Console hasn't been released to the public yet. Connections are hidden and turned off unless an administrator opts in for testing by ticking "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets. They may change before release, so don't rely on them for live sites yet.
 
 * See this site alongside your other sites in Telltale Console, a separate free plugin you install on a WordPress site you control
 * Nothing is connected or sent until an administrator here approves a connection. Connections are read only unless an administrator also allows the Console to install updates
@@ -116,7 +116,7 @@ DNS records for the domain panel and the SPF/DKIM/DMARC email checks are normall
 
 = Telltale Console (alpha preview, off by default) =
 
-Connections are an alpha preview and are turned off unless `ADVDW_ENABLE_CONNECTIONS` is defined as `true` in wp-config.php. Without it, the plugin adds no connection routes or settings and never contacts a Console. When it is turned on, the following applies.
+Connections are an alpha preview and are turned off unless an administrator ticks "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets. Until then, the plugin adds no connection routes or settings and never contacts a Console. When it is turned on, the following applies.
 
 Telltale Console is a separate, free plugin that shows many sites running this plugin in one place. It runs on a WordPress site that you, or someone you choose such as your web agency, install and control. It is not run by the author of this plugin, and no data is ever sent to the author. Information goes only to the Console an administrator of this site approves, so only connect to a Console you trust.
 
@@ -138,7 +138,7 @@ Telltale Console is a separate, free plugin that shows many sites running this p
 * Only one update runs at a time, the site is briefly in maintenance mode while WordPress itself is updated (as with any core update), and every update, refusal and failure is recorded in the connection activity log.
 * You can switch a connection back to read only at any time. To turn remote updates off for every connection, add `define( 'ADVDW_DISABLE_REMOTE_UPDATES', true );` to wp-config.php, or use the `advdw_remote_updates_enabled` filter. `DISALLOW_FILE_MODS`, and anything else that blocks updates through WordPress's `file_mod_allowed` filter, also turns them off.
 
-**Turning connections off.** You can disconnect a Console at any time. To turn the feature off again, including its REST routes, remove `ADVDW_ENABLE_CONNECTIONS` from wp-config.php. `define( 'ADVDW_DISABLE_CONNECTIONS', true );` always turns it off, whatever else is set, and the `advdw_connections_enabled` filter can turn it on or off.
+**Turning connections off.** You can disconnect a Console at any time. To turn the feature off again, including its REST routes, untick the box at the bottom of Settings → Telltale Widgets. In wp-config.php, `define( 'ADVDW_ENABLE_CONNECTIONS', true );` turns it on and `define( 'ADVDW_DISABLE_CONNECTIONS', true );` turns it off (and hides the tick box), whatever else is set. The `advdw_connections_enabled` filter can also turn it on or off.
 
 = WordPress.org =
 
@@ -182,7 +182,7 @@ Yes. It sends one short message to the address you enter, using whatever email s
 
 = How do I try Telltale Console? =
 
-Connections are an alpha preview while Telltale Console is being tested. To try them on a test site, add `define( 'ADVDW_ENABLE_CONNECTIONS', true );` to that site's wp-config.php. A Connections section then appears under Settings → Telltale Widgets, marked Alpha. Please don't use it on live client sites yet.
+Connections are an alpha preview while Telltale Console is being tested. To try them on a test site, tick "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets and save. A Connections section then appears under Settings → Telltale Widgets, marked Alpha. Please don't use it on live client sites yet.
 
 = What can a connected Telltale Console do? =
 
@@ -222,7 +222,7 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 == Changelog ==
 
 = 1.1.0 =
-* New (alpha preview, off by default): connections to Telltale Console, a self-hosted hub for many sites. Hidden unless a site adds `ADVDW_ENABLE_CONNECTIONS` to wp-config.php, and then nothing connects until an administrator approves it. Read only, unless an administrator also lets the Console install updates.
+* New (alpha preview, off by default): connections to Telltale Console, a self-hosted hub for many sites. Hidden unless an administrator ticks a box at the bottom of the settings screen, and then nothing connects until an administrator approves it. Read only, unless an administrator also lets the Console install updates.
 
 = 1.0.1 =
 * Icons now match the line icons WordPress 7.2 uses in the admin, with Dashicons kept for older versions.

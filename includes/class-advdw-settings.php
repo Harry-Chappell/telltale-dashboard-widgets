@@ -538,8 +538,12 @@ class ADVDW_Settings {
 				submit_button();
 				?>
 			</form>
+			<?php if ( ADVDW_Connections::enabled() ) : ?>
+				<hr>
+				<?php ADVDW_Connections::render_settings_section(); ?>
+			<?php endif; ?>
 			<hr>
-			<?php ADVDW_Connections::render_settings_section(); ?>
+			<?php ADVDW_Connections::render_preview_toggle(); ?>
 		</div>
 		<?php
 	}
