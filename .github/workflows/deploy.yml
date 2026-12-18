@@ -1,0 +1,33 @@
+name: Deploy to WordPress.org
+
+# Pushing a tag such as v1.0.1 publishes that release to the WordPress.org
+# plugin directory (SVN trunk + tags/1.0.1). Files listed in .distignore are
+# left out. Needs the SVN_USERNAME and SVN_PASSWORD repository secrets.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION=$(grep -m1 -E '^\s*\*?\s*Version:' telltale-dashboard-widgets.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          STABLE=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:\s*//' | tr -d '[:space:]')
+          echo "tag=$TAG plugin=$VERSION stable=$STABLE"
+          if [ "$TAG" != "$VERSION" ] || [ "$TAG" != "$STABLE" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME must match Version ($VERSION) and Stable tag ($STABLE)"
+            exit 1
+          fi
+
+      - name: Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: telltale-dashboard-widgets

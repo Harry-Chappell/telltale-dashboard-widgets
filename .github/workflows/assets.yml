@@ -1,0 +1,26 @@
+name: Update WordPress.org readme and assets
+
+# Pushes readme.txt and .wordpress-org/ (banner, icon, screenshots) to
+# WordPress.org without a new release. Runs when .wordpress-org/ changes on
+# main, or by hand from the Actions tab (e.g. after a readme-only edit).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.wordpress-org/**'
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update readme and assets
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: telltale-dashboard-widgets
+          IGNORE_OTHER_FILES: true
