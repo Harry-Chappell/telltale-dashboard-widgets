@@ -112,8 +112,10 @@ class ADVDW_Dashboard {
 
 		self::prefix_screen_options_labels( $widgets );
 
-		// Optionally hide WordPress's own dashboard widgets (the Welcome panel isn't a widget, so it stays).
+		// Optionally hide WordPress's own dashboard widgets and its Welcome panel.
 		if ( ADVDW_Settings::enabled( 'hide_core_widgets' ) ) {
+			// With nothing hooked to welcome_panel, WordPress skips the panel and its Screen Options checkbox.
+			remove_action( 'welcome_panel', 'wp_welcome_panel' );
 			$core_widgets = array(
 				'dashboard_site_health',
 				'dashboard_right_now',
@@ -1585,7 +1587,11 @@ class ADVDW_Dashboard {
 							<p class="advdw-toolbar">
 								<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::page_url() ); ?>"><?php esc_html_e( 'View full log', 'telltale-dashboard-widgets' ); ?></a>
 								<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::download_url() ); ?>"><?php esc_html_e( 'Download', 'telltale-dashboard-widgets' ); ?></a>
+								<?php if ( $summary['total'] ) : ?>
+									<a class="button button-small" href="<?php echo esc_url( ADVDW_Error_Log::clear_url() ); ?>" title="<?php esc_attr_e( 'Hide everything logged so far. The log file itself is not changed.', 'telltale-dashboard-widgets' ); ?>"><?php esc_html_e( 'Clear', 'telltale-dashboard-widgets' ); ?></a>
+								<?php endif; ?>
 							</p>
+							<?php ADVDW_Error_Log::render_cleared_note(); ?>
 						</div>
 
 						<?php if ( $summary['recent'] ) : ?>
@@ -1620,7 +1626,7 @@ class ADVDW_Dashboard {
 								<?php endforeach; ?>
 							</ul>
 						<?php else : ?>
-							<p class="advdw-pad advdw-item-meta"><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php esc_html_e( 'The log is empty.', 'telltale-dashboard-widgets' ); ?></p>
+							<p class="advdw-pad advdw-item-meta"><?php echo wp_kses( self::status_icon( 'good' ), self::allowed_html() ); ?><?php ADVDW_Error_Log::cleared() ? esc_html_e( 'Nothing new since the log was cleared.', 'telltale-dashboard-widgets' ) : esc_html_e( 'The log is empty.', 'telltale-dashboard-widgets' ); ?></p>
 						<?php endif; ?>
 					<?php endif; ?>
 				</div>

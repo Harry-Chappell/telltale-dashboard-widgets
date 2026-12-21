@@ -18,6 +18,7 @@ function advdw_uninstall_site() {
 
 	delete_option( 'advdw_settings' );
 	delete_option( 'advdw_mail_failures' );
+	delete_option( 'advdw_error_log_cleared' );
 	delete_option( 'advdw_mail_last_success' );
 	delete_option( 'advdw_connections' );
 	delete_option( 'advdw_connection_log' );

@@ -3,7 +3,7 @@
  * Plugin Name:       Telltale Dashboard Widgets
  * Plugin URI:        https://wordpress.org/plugins/telltale-dashboard-widgets/
  * Description:       Dashboard widgets for updates, plugins, themes, content, server, database, domain, email delivery, health checks and the PHP error log — with one-click update, activate, deactivate and delete actions, a de-bloat widget, and one tidy place for admin notices.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            Harry Chappell
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADVDW_VERSION', '1.1.0' );
+define( 'ADVDW_VERSION', '1.2.0' );
 define( 'ADVDW_FILE', __FILE__ );
 define( 'ADVDW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ADVDW_URL', plugin_dir_url( __FILE__ ) );

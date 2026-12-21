@@ -4,7 +4,7 @@ Tags: dashboard, updates, site health, error log, email
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,7 @@ Telltale Widgets adds a set of dashboard widgets that give you a clear, at-a-gla
 * Error counts for the last 24 hours and by type (fatal, warning, notice, deprecated, database)
 * Recent errors grouped by message, with stack traces
 * View or download the log; a full log viewer lives under Tools → Error Log
+* Clear the log to start afresh: older entries are hidden from the widgets and the viewer (the file itself is never changed), and Show everything brings them back
 * Warns you if your debug.log can be downloaded by anyone from the web
 * All debug-related settings (WP_DEBUG, WP_DEBUG_LOG, WP_DEBUG_DISPLAY and more) at a glance
 
@@ -164,6 +165,14 @@ You can rearrange, collapse or hide any widget using the dashboard's Screen Opti
 
 Users with the `manage_options` capability (Administrators by default). Change this with the `advdw_capability` filter. Individual actions such as updating or deleting also require the matching WordPress capability.
 
+= Does "Clear" delete my error log? =
+
+No. Telltale Widgets never writes to or empties the log file. Clear remembers where the log ended, and from then on the widgets, the counts and Tools → Error Log show only newer entries. Click Show everything to see the older ones again. Download always gives you the whole file.
+
+= Can it hide the "Welcome to WordPress" panel? =
+
+Yes. "Hide default dashboard widgets" in Settings → Telltale Widgets (on by default) hides the Welcome panel along with WordPress's At a Glance, Activity, Quick Draft, Site Health Status and Events & News widgets. Turn it off to bring them back.
+
 = Why is the error log section empty? =
 
 WordPress only writes a log when logging is enabled. Add `define( 'WP_DEBUG', true );` and `define( 'WP_DEBUG_LOG', true );` to wp-config.php. To avoid showing errors to visitors, also add `define( 'WP_DEBUG_DISPLAY', false );`.
@@ -221,6 +230,10 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 
 == Changelog ==
 
+= 1.2.0 =
+* "Hide default dashboard widgets" now also hides the "Welcome to WordPress" panel.
+* New: a Clear button for the error log, in the widget and under Tools → Error Log. It hides everything logged so far without touching the log file, and Show everything brings it back.
+
 = 1.1.0 =
 * New (alpha preview, off by default): connections to Telltale Console, a self-hosted hub for many sites. Hidden unless an administrator ticks a box at the bottom of the settings screen, and then nothing connects until an administrator approves it. Read only, unless an administrator also lets the Console install updates.
 
@@ -238,6 +251,9 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Hides the Welcome to WordPress panel along with the other default widgets, and adds a Clear button to the error log that never changes the log file.
 
 = 1.1.0 =
 Adds an alpha preview of connections to Telltale Console. It's off by default, so nothing changes unless you turn it on for testing.

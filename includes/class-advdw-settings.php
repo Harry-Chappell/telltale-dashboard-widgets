@@ -31,7 +31,7 @@ class ADVDW_Settings {
 			'hide_core_widgets' => array(
 				'section'     => 'dashboard',
 				'label'       => __( 'Hide default dashboard widgets', 'telltale-dashboard-widgets' ),
-				'description' => __( 'Hides WordPress\'s At a Glance, Activity, Quick Draft, Site Health Status and Events & News widgets, since this plugin covers the same information. The Welcome panel and widgets from other plugins are not affected.', 'telltale-dashboard-widgets' ),
+				'description' => __( 'Hides the "Welcome to WordPress" panel and WordPress\'s At a Glance, Activity, Quick Draft, Site Health Status and Events & News widgets, since this plugin covers the same information. Widgets from other plugins are not affected.', 'telltale-dashboard-widgets' ),
 			),
 			'disable_comments'  => array(
 				'section'     => 'cleanup',

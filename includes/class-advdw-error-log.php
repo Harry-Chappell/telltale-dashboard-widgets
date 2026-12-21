@@ -11,9 +11,91 @@ class ADVDW_Error_Log {
 
 	const PAGE = 'advdw-error-log';
 
+	/** Where the log ended when someone last clicked Clear: path, byte offset and time. */
+	const CLEARED_OPTION = 'advdw_error_log_cleared';
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_page' ) );
 		add_action( 'admin_post_advdw_download_log', array( __CLASS__, 'download' ) );
+		add_action( 'admin_post_advdw_clear_log', array( __CLASS__, 'handle_clear' ) );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Clearing: never writes to the log. It remembers where the log ended,
+	 * and only entries written after that point are shown and counted.
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * The current clear point, if it still applies to the current log.
+	 *
+	 * @return array|null { offset, time } or null when nothing is hidden.
+	 */
+	public static function cleared() {
+		$marker = get_option( self::CLEARED_OPTION );
+		$path   = self::path();
+		if ( ! is_array( $marker ) || ! $path || empty( $marker['path'] ) || $marker['path'] !== $path ) {
+			return null;
+		}
+		// A smaller file means the log was emptied or rotated since, so everything in it is new.
+		if ( (int) filesize( $path ) < (int) $marker['offset'] ) {
+			return null;
+		}
+		return array(
+			'offset' => (int) $marker['offset'],
+			'time'   => (int) $marker['time'],
+		);
+	}
+
+	/**
+	 * @param bool $restore True for the link that shows everything again.
+	 * @return string
+	 */
+	public static function clear_url( $restore = false ) {
+		return wp_nonce_url( admin_url( 'admin-post.php?action=advdw_clear_log' . ( $restore ? '&restore=1' : '' ) ), 'advdw_clear_log' );
+	}
+
+	public static function handle_clear() {
+		if ( ! current_user_can( advdw_capability() ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'telltale-dashboard-widgets' ), 403 );
+		}
+		check_admin_referer( 'advdw_clear_log' );
+
+		$path = self::path();
+		if ( isset( $_GET['restore'] ) || ! $path ) {
+			delete_option( self::CLEARED_OPTION );
+		} else {
+			clearstatcache( true, $path );
+			update_option(
+				self::CLEARED_OPTION,
+				array(
+					'path'   => $path,
+					'offset' => (int) filesize( $path ),
+					'time'   => time(),
+				),
+				false
+			);
+		}
+
+		$back = wp_get_referer();
+		wp_safe_redirect( $back ? remove_query_arg( 'advdw_log', $back ) : self::page_url() );
+		exit;
+	}
+
+	/** One line under the log's buttons, saying what's hidden and how to bring it back. */
+	public static function render_cleared_note() {
+		$cleared = self::cleared();
+		if ( ! $cleared ) {
+			return;
+		}
+		?>
+		<p class="advdw-item-meta advdw-log-cleared">
+			<?php
+			/* translators: %s: human time diff, e.g. "2 hours" */
+			printf( esc_html__( 'Cleared %s ago. Only entries written since then are shown; the log file itself is unchanged.', 'telltale-dashboard-widgets' ), esc_html( human_time_diff( $cleared['time'] ) ) );
+			?>
+			<a href="<?php echo esc_url( self::clear_url( true ) ); ?>"><?php esc_html_e( 'Show everything', 'telltale-dashboard-widgets' ); ?></a>
+		</p>
+		<?php
 	}
 
 	/* ------------------------------------------------------------------
@@ -113,10 +195,14 @@ class ADVDW_Error_Log {
 			return '';
 		}
 
-		$size = filesize( $path );
-		if ( $size > $bytes ) {
+		$size    = filesize( $path );
+		$cleared = self::cleared();
+		$from    = $cleared ? $cleared['offset'] : 0;
+		if ( $size - $from > $bytes ) {
 			fseek( $handle, -$bytes, SEEK_END );
 			fgets( $handle ); // Discard the partial first line.
+		} elseif ( $from ) {
+			fseek( $handle, $from ); // The clear point is always at the end of a line.
 		}
 
 		$data = stream_get_contents( $handle );
@@ -396,8 +482,10 @@ class ADVDW_Error_Log {
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Error Log', 'telltale-dashboard-widgets' ); ?></h1>
 			<?php if ( $info ) : ?>
 				<a href="<?php echo esc_url( self::download_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Download', 'telltale-dashboard-widgets' ); ?></a>
+				<a href="<?php echo esc_url( self::clear_url() ); ?>" class="page-title-action" title="<?php esc_attr_e( 'Hide everything logged so far. The log file itself is not changed.', 'telltale-dashboard-widgets' ); ?>"><?php esc_html_e( 'Clear', 'telltale-dashboard-widgets' ); ?></a>
 			<?php endif; ?>
 			<hr class="wp-header-end">
+			<?php self::render_cleared_note(); ?>
 
 			<?php if ( ! $info ) : ?>
 				<div class="notice notice-info inline"><p>
