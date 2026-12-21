@@ -100,6 +100,29 @@ class ADVDW_Report {
 				'php_secure'      => (bool) $server['php_secure'],
 				'disk_free_ratio' => $server['disk_free'] && $server['disk_total'] ? round( $server['disk_free'] / $server['disk_total'], 3 ) : null,
 			) : null,
+			// Added in 1.2. Older Consoles ignore keys they don't know.
+			'security'  => self::safely( array( 'ADVDW_Security', 'summary' ) ),
+			'abandoned' => array_values(
+				array_map(
+					function ( $plugin ) {
+						return array(
+							'name'   => (string) $plugin['name'],
+							'status' => (string) $plugin['status'],
+							'reason' => (string) $plugin['reason'],
+						);
+					},
+					(array) self::safely( array( 'ADVDW_Updates', 'abandoned' ) )
+				)
+			),
+			'tag'         => self::safely( array( 'ADVDW_Site', 'tag' ) ),
+			'maintenance' => ADVDW_Settings::enabled( 'maintenance_mode' ),
+			// What was updated and when, without who (the summary never includes usernames).
+			'recent_updates' => array_map(
+				function ( $row ) {
+					return array_intersect_key( $row, array_flip( array( 'time', 'type', 'name', 'from', 'to', 'auto' ) ) );
+				},
+				array_slice( ADVDW_Updates::history(), 0, 10 )
+			),
 		);
 	}
 

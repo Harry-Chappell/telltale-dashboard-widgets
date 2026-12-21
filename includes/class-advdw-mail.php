@@ -218,7 +218,7 @@ class ADVDW_Mail {
 	 * @param string $hook Hook name.
 	 * @return array
 	 */
-	private static function hook_owners( $hook ) {
+	public static function hook_owners( $hook ) {
 		global $wp_filter;
 
 		$owners = array();

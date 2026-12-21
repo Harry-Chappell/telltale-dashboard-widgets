@@ -30,14 +30,15 @@ class ADVDW_Error_Log {
 	 *
 	 * @return array|null { offset, time } or null when nothing is hidden.
 	 */
-	public static function cleared() {
-		$marker = get_option( self::CLEARED_OPTION );
-		$path   = self::path();
-		if ( ! is_array( $marker ) || ! $path || empty( $marker['path'] ) || $marker['path'] !== $path ) {
+	public static function cleared( $path = null ) {
+		$path    = null === $path ? self::path() : $path;
+		$markers = self::markers();
+		$marker  = $path && isset( $markers[ md5( $path ) ] ) ? $markers[ md5( $path ) ] : null;
+		if ( ! $marker ) {
 			return null;
 		}
 		// A smaller file means the log was emptied or rotated since, so everything in it is new.
-		if ( (int) filesize( $path ) < (int) $marker['offset'] ) {
+		if ( (int) @filesize( $path ) < (int) $marker['offset'] ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			return null;
 		}
 		return array(
@@ -46,12 +47,24 @@ class ADVDW_Error_Log {
 		);
 	}
 
+	/** @return array md5( path ) => { path, offset, time }. Reads the 1.2 single-log format too. */
+	private static function markers() {
+		$saved = get_option( self::CLEARED_OPTION );
+		if ( ! is_array( $saved ) ) {
+			return array();
+		}
+		if ( isset( $saved['path'] ) ) {
+			return array( md5( $saved['path'] ) => $saved );
+		}
+		return $saved;
+	}
+
 	/**
 	 * @param bool $restore True for the link that shows everything again.
 	 * @return string
 	 */
 	public static function clear_url( $restore = false ) {
-		return wp_nonce_url( admin_url( 'admin-post.php?action=advdw_clear_log' . ( $restore ? '&restore=1' : '' ) ), 'advdw_clear_log' );
+		return wp_nonce_url( admin_url( 'admin-post.php?action=advdw_clear_log&source=' . self::selected() . ( $restore ? '&restore=1' : '' ) ), 'advdw_clear_log' );
 	}
 
 	public static function handle_clear() {
@@ -60,20 +73,25 @@ class ADVDW_Error_Log {
 		}
 		check_admin_referer( 'advdw_clear_log' );
 
-		$path = self::path();
-		if ( isset( $_GET['restore'] ) || ! $path ) {
-			delete_option( self::CLEARED_OPTION );
-		} else {
-			clearstatcache( true, $path );
-			update_option(
-				self::CLEARED_OPTION,
-				array(
+		self::select_from_request();
+		$path    = self::path();
+		$markers = self::markers();
+		if ( $path ) {
+			if ( isset( $_GET['restore'] ) ) {
+				unset( $markers[ md5( $path ) ] );
+			} else {
+				clearstatcache( true, $path );
+				$markers[ md5( $path ) ] = array(
 					'path'   => $path,
 					'offset' => (int) filesize( $path ),
 					'time'   => time(),
-				),
-				false
-			);
+				);
+			}
+		}
+		if ( $markers ) {
+			update_option( self::CLEARED_OPTION, $markers, false );
+		} else {
+			delete_option( self::CLEARED_OPTION );
 		}
 
 		$back = wp_get_referer();
@@ -102,35 +120,91 @@ class ADVDW_Error_Log {
 	 * Discovery & reading
 	 * ------------------------------------------------------------------ */
 
+	/** The log being shown: a key from sources(). Empty means the first one. */
+	private static $source = '';
+
 	/**
-	 * Path of the log PHP is currently writing to (or a leftover debug.log).
+	 * Every readable log, keyed by where it comes from: 'php' for the log
+	 * PHP writes to (error_log in php.ini, which WordPress points at
+	 * debug.log when WP_DEBUG_LOG is on) and 'wp' for WordPress's debug.log
+	 * when that's a different file. The same file is only listed once.
+	 *
+	 * @return array key => path
+	 */
+	public static function sources() {
+		$candidates = array();
+
+		$ini = ini_get( 'error_log' );
+		if ( $ini && 'syslog' !== $ini ) {
+			$candidates['php'] = $ini;
+		}
+		if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && ! in_array( strtolower( WP_DEBUG_LOG ), array( 'true', 'false', '1', '0', '' ), true ) ) {
+			$candidates['wp'] = WP_DEBUG_LOG;
+		} else {
+			$candidates['wp'] = WP_CONTENT_DIR . '/debug.log';
+		}
+
+		$found = array();
+		$real  = array();
+		foreach ( $candidates as $key => $candidate ) {
+			if ( @is_file( $candidate ) && @is_readable( $candidate ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				$resolved = realpath( $candidate );
+				if ( $resolved && in_array( $resolved, $real, true ) ) {
+					continue;
+				}
+				$real[]        = $resolved;
+				$found[ $key ] = $candidate;
+			}
+		}
+
+		$filtered = apply_filters( 'advdw_error_log_path', $found ? reset( $found ) : '' );
+		if ( $filtered && ( ! $found || reset( $found ) !== $filtered ) ) {
+			// A path set by filter replaces the first log found.
+			$first           = $found ? key( $found ) : 'php';
+			$found[ $first ] = $filtered;
+		}
+		return (array) apply_filters( 'advdw_error_log_sources', array_filter( $found ) );
+	}
+
+	/** @return array key => label */
+	public static function source_labels() {
+		return array(
+			'php' => __( 'PHP error log', 'telltale-dashboard-widgets' ),
+			'wp'  => __( 'WordPress debug.log', 'telltale-dashboard-widgets' ),
+		);
+	}
+
+	/**
+	 * Choose which log path(), info(), tail() and the URLs use.
+	 *
+	 * @param string $source Key from sources().
+	 */
+	public static function select( $source ) {
+		self::$source = isset( self::sources()[ $source ] ) ? $source : '';
+	}
+
+	/** @return string The selected source key. */
+	public static function selected() {
+		$sources = self::sources();
+		return self::$source && isset( $sources[ self::$source ] ) ? self::$source : (string) key( $sources );
+	}
+
+	private static function select_from_request() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which log to show; actions check their own nonce.
+		self::select( isset( $_GET['source'] ) ? sanitize_key( wp_unslash( $_GET['source'] ) ) : '' );
+	}
+
+	/**
+	 * Path of the selected log.
 	 *
 	 * @return string Empty string if no readable log exists.
 	 */
 	public static function path() {
-		$candidates = array();
-
-		// wp_debug_mode() points error_log at WP_DEBUG_LOG, so this is usually the live log.
-		$ini = ini_get( 'error_log' );
-		if ( $ini && 'syslog' !== $ini ) {
-			$candidates[] = $ini;
+		$sources = self::sources();
+		if ( self::$source && isset( $sources[ self::$source ] ) ) {
+			return $sources[ self::$source ];
 		}
-
-		if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && ! in_array( strtolower( WP_DEBUG_LOG ), array( 'true', 'false', '1', '0', '' ), true ) ) {
-			$candidates[] = WP_DEBUG_LOG;
-		}
-
-		$candidates[] = WP_CONTENT_DIR . '/debug.log';
-
-		$found = '';
-		foreach ( $candidates as $candidate ) {
-			if ( @is_file( $candidate ) && @is_readable( $candidate ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
-				$found = $candidate;
-				break;
-			}
-		}
-
-		return (string) apply_filters( 'advdw_error_log_path', $found );
+		return $sources ? (string) reset( $sources ) : '';
 	}
 
 	public static function info() {
@@ -179,13 +253,15 @@ class ADVDW_Error_Log {
 	}
 
 	/**
-	 * Reads the last $bytes of the log, starting at a line boundary.
+	 * Reads the last $bytes of a log, starting at a line boundary.
 	 *
-	 * @param int $bytes Max bytes.
+	 * @param int         $bytes        Max bytes.
+	 * @param string|null $path         Log path (default: the selected log).
+	 * @param bool        $after_clear  Skip what was there when someone clicked Clear.
 	 * @return string
 	 */
-	public static function tail( $bytes = 262144 ) {
-		$path = self::path();
+	public static function tail( $bytes = 262144, $path = null, $after_clear = true ) {
+		$path = null === $path ? self::path() : $path;
 		if ( ! $path ) {
 			return '';
 		}
@@ -196,7 +272,7 @@ class ADVDW_Error_Log {
 		}
 
 		$size    = filesize( $path );
-		$cleared = self::cleared();
+		$cleared = $after_clear ? self::cleared( $path ) : null;
 		$from    = $cleared ? $cleared['offset'] : 0;
 		if ( $size - $from > $bytes ) {
 			fseek( $handle, -$bytes, SEEK_END );
@@ -209,6 +285,25 @@ class ADVDW_Error_Log {
 		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 
 		return (string) $data;
+	}
+
+	/**
+	 * Reads part of a log, ending at the last complete line.
+	 *
+	 * @param string $path   Log path.
+	 * @param int    $offset Start byte.
+	 * @param int    $length Max bytes.
+	 * @return string
+	 */
+	public static function read_range( $path, $offset, $length ) {
+		$handle = @fopen( $path, 'rb' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions
+		if ( ! $handle ) {
+			return '';
+		}
+		fseek( $handle, max( 0, (int) $offset ) );
+		$data = (string) fread( $handle, max( 1, (int) $length ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		return $data;
 	}
 
 	/**
@@ -296,8 +391,9 @@ class ADVDW_Error_Log {
 	 */
 	public static function summary( $limit = 8 ) {
 		static $cache = array();
-		if ( isset( $cache[ $limit ] ) ) {
-			return $cache[ $limit ];
+		$ckey = self::path() . '|' . $limit;
+		if ( isset( $cache[ $ckey ] ) ) {
+			return $cache[ $ckey ];
 		}
 
 		$entries = self::parse( self::tail( 512 * KB_IN_BYTES ) );
@@ -333,7 +429,7 @@ class ADVDW_Error_Log {
 			}
 		);
 
-		$cache[ $limit ] = array(
+		$cache[ $ckey ] = array(
 			'total'  => count( $entries ),
 			'day'    => $day,
 			'counts' => $counts,
@@ -341,7 +437,7 @@ class ADVDW_Error_Log {
 			'recent' => array_slice( array_values( $groups ), 0, $limit ),
 		);
 
-		return $cache[ $limit ];
+		return $cache[ $ckey ];
 	}
 
 	/**
@@ -429,11 +525,15 @@ class ADVDW_Error_Log {
 	 * ------------------------------------------------------------------ */
 
 	public static function page_url( $args = array() ) {
-		return add_query_arg( array_merge( array( 'page' => self::PAGE ), $args ), admin_url( 'tools.php' ) );
+		$base = array( 'page' => self::PAGE );
+		if ( count( self::sources() ) > 1 ) {
+			$base['source'] = self::selected();
+		}
+		return add_query_arg( array_merge( $base, $args ), admin_url( 'tools.php' ) );
 	}
 
 	public static function download_url() {
-		return wp_nonce_url( admin_url( 'admin-post.php?action=advdw_download_log' ), 'advdw_download_log' );
+		return wp_nonce_url( admin_url( 'admin-post.php?action=advdw_download_log&source=' . self::selected() ), 'advdw_download_log' );
 	}
 
 	/* ------------------------------------------------------------------
@@ -456,6 +556,7 @@ class ADVDW_Error_Log {
 		}
 		check_admin_referer( 'advdw_download_log' );
 
+		self::select_from_request();
 		$path = self::path();
 		if ( ! $path ) {
 			wp_die( esc_html__( 'No error log was found.', 'telltale-dashboard-widgets' ), 404 );
@@ -470,6 +571,7 @@ class ADVDW_Error_Log {
 	}
 
 	public static function render_page() {
+		self::select_from_request();
 		$info   = self::info();
 		$levels = self::levels();
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only view filters.
@@ -485,6 +587,13 @@ class ADVDW_Error_Log {
 				<a href="<?php echo esc_url( self::clear_url() ); ?>" class="page-title-action" title="<?php esc_attr_e( 'Hide everything logged so far. The log file itself is not changed.', 'telltale-dashboard-widgets' ); ?>"><?php esc_html_e( 'Clear', 'telltale-dashboard-widgets' ); ?></a>
 			<?php endif; ?>
 			<hr class="wp-header-end">
+			<?php if ( count( self::sources() ) > 1 ) : ?>
+				<nav class="nav-tab-wrapper advdw-log-sources">
+					<?php foreach ( self::sources() as $key => $source_path ) : ?>
+						<a class="nav-tab<?php echo self::selected() === $key ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'page' => self::PAGE, 'source' => $key ), admin_url( 'tools.php' ) ) ); ?>"><?php echo esc_html( self::source_labels()[ $key ] ); ?></a>
+					<?php endforeach; ?>
+				</nav>
+			<?php endif; ?>
 			<?php self::render_cleared_note(); ?>
 
 			<?php if ( ! $info ) : ?>

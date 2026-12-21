@@ -38,15 +38,19 @@ require_once ADVDW_DIR . 'includes/class-advdw-backup.php';
 require_once ADVDW_DIR . 'includes/class-advdw-report.php';
 require_once ADVDW_DIR . 'includes/class-advdw-rest.php';
 require_once ADVDW_DIR . 'includes/class-advdw-remote-update.php';
+require_once ADVDW_DIR . 'includes/class-advdw-alerts.php';
+require_once ADVDW_DIR . 'includes/class-advdw-updates.php';
+require_once ADVDW_DIR . 'includes/class-advdw-activity.php';
+require_once ADVDW_DIR . 'includes/class-advdw-security.php';
+require_once ADVDW_DIR . 'includes/class-advdw-site.php';
+require_once ADVDW_DIR . 'includes/class-advdw-markdown.php';
+require_once ADVDW_DIR . 'includes/class-advdw-notes.php';
+require_once ADVDW_DIR . 'includes/class-advdw-pagespeed.php';
+require_once ADVDW_DIR . 'includes/class-advdw-server-info.php';
+require_once ADVDW_DIR . 'includes/class-advdw-appearance.php';
+require_once ADVDW_DIR . 'includes/class-advdw-transfer.php';
+require_once ADVDW_DIR . 'includes/class-advdw-setup.php';
 
-/**
- * Capability required to see the widgets and the error log viewer.
- *
- * Individual actions (update, delete, activate…) additionally check the
- * matching core capability, so DISALLOW_FILE_MODS etc. are respected.
- *
- * @return string
- */
 /**
  * Capability needed to use the plugin. 'do_not_allow' when the "Enable for"
  * setting switches the plugin off for the current user or IP address.
@@ -63,6 +67,22 @@ ADVDW_Mail::init();
 ADVDW_Cleanup::init();
 ADVDW_Data::init();
 
+// Alerts, update rules, the activity log and site tools also run on cron and the front end.
+ADVDW_Alerts::init();
+ADVDW_Updates::init();
+ADVDW_Activity::init();
+ADVDW_Site::init();
+ADVDW_Transfer::init();
+
+register_activation_hook( __FILE__, array( 'ADVDW_Setup', 'activated' ) );
+register_deactivation_hook( __FILE__, 'advdw_deactivate' );
+
+/** Stops Telltale's scheduled tasks. Settings and data are kept until the plugin is deleted. */
+function advdw_deactivate() {
+	ADVDW_Alerts::unschedule();
+	ADVDW_Updates::unschedule();
+}
+
 // Connections to Telltale Console (inactive until an administrator approves one).
 ADVDW_Rest::init();
 
@@ -74,4 +94,8 @@ if ( is_admin() ) {
 	ADVDW_Error_Log::init();
 	ADVDW_Notices::init();
 	ADVDW_Connections::init();
+	ADVDW_Notes::init();
+	ADVDW_Server_Info::init();
+	ADVDW_Appearance::init();
+	ADVDW_Setup::init();
 }
