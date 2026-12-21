@@ -1,0 +1,571 @@
+/*
+ * Telltale Widgets: dark mode for wp-admin.
+ * Covers WordPress's own screens and Telltale's widgets. Other plugins'
+ * screens use WordPress's standard classes, so most follow along.
+ * Loaded only for people who choose dark (or "match my computer").
+ */
+
+body.wp-admin {
+	--advdw-dark-bg: #16191d;
+	--advdw-dark-surface: #1f2328;
+	--advdw-dark-raised: #262b31;
+	--advdw-dark-line: #343a42;
+	--advdw-dark-text: #e6e8eb;
+	--advdw-dark-muted: #a2a8b0;
+	--advdw-dark-link: #8cb8ef;
+	color-scheme: dark;
+	background: var(--advdw-dark-bg);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin #wpwrap,
+body.wp-admin #wpcontent,
+body.wp-admin #wpbody,
+body.wp-admin #wpbody-content {
+	background: var(--advdw-dark-bg);
+}
+
+body.wp-admin,
+body.wp-admin p,
+body.wp-admin li,
+body.wp-admin td,
+body.wp-admin th,
+body.wp-admin label,
+body.wp-admin legend,
+body.wp-admin dt,
+body.wp-admin dd,
+body.wp-admin .wrap h1,
+body.wp-admin .wrap h2,
+body.wp-admin .wrap h3,
+body.wp-admin h1,
+body.wp-admin h2,
+body.wp-admin h3,
+body.wp-admin h4 {
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin a,
+body.wp-admin .button-link {
+	color: var(--advdw-dark-link);
+}
+
+body.wp-admin a:hover,
+body.wp-admin a:focus {
+	color: #b5d2f6;
+}
+
+body.wp-admin .description,
+body.wp-admin p.description,
+body.wp-admin .form-table td p.description,
+body.wp-admin .howto,
+body.wp-admin .subsubsub,
+body.wp-admin .count,
+body.wp-admin .displaying-num {
+	color: var(--advdw-dark-muted);
+}
+
+/* Boxes, cards and panels */
+body.wp-admin .postbox,
+body.wp-admin .card,
+body.wp-admin .stuffbox,
+body.wp-admin .welcome-panel,
+body.wp-admin #screen-meta,
+body.wp-admin .notice,
+body.wp-admin div.error,
+body.wp-admin div.updated,
+body.wp-admin .health-check-accordion,
+body.wp-admin .health-check-body .site-health-copy-buttons,
+body.wp-admin .site-health-issues-wrapper .health-check-accordion,
+body.wp-admin .privacy-settings-header,
+body.wp-admin .health-check-header,
+body.wp-admin .metabox-holder .postbox-container .empty-container {
+	background: var(--advdw-dark-surface);
+	border-color: var(--advdw-dark-line);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .postbox .postbox-header,
+body.wp-admin .postbox .hndle {
+	border-color: var(--advdw-dark-line);
+}
+
+body.wp-admin .postbox .handle-order-higher,
+body.wp-admin .postbox .handle-order-lower,
+body.wp-admin .postbox .handlediv {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin #screen-meta-links .show-settings {
+	background: var(--advdw-dark-surface);
+	border-color: var(--advdw-dark-line);
+	color: var(--advdw-dark-muted);
+}
+
+/* Tables */
+body.wp-admin .widefat,
+body.wp-admin .wp-list-table,
+body.wp-admin .widefat thead td,
+body.wp-admin .widefat thead th,
+body.wp-admin .widefat tfoot td,
+body.wp-admin .widefat tfoot th,
+body.wp-admin .widefat td,
+body.wp-admin .widefat th {
+	background: var(--advdw-dark-surface);
+	border-color: var(--advdw-dark-line);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .striped > tbody > :nth-child(odd),
+body.wp-admin ul.striped > :nth-child(odd),
+body.wp-admin .alternate {
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin .wp-list-table tr:hover td {
+	background: #2b3138;
+}
+
+body.wp-admin .plugins tr.active td,
+body.wp-admin .plugins tr.active th,
+body.wp-admin .plugins .active.update td,
+body.wp-admin .plugins .active th.check-column {
+	background: #1f2a35;
+}
+
+body.wp-admin .plugins .inactive td,
+body.wp-admin .plugins .inactive th {
+	background: var(--advdw-dark-surface);
+}
+
+body.wp-admin .plugin-update-tr .plugin-update .update-message,
+body.wp-admin .update-message {
+	background: #2e2a1f;
+	color: var(--advdw-dark-text);
+}
+
+/* Forms */
+body.wp-admin input[type="text"],
+body.wp-admin input[type="search"],
+body.wp-admin input[type="email"],
+body.wp-admin input[type="url"],
+body.wp-admin input[type="password"],
+body.wp-admin input[type="number"],
+body.wp-admin input[type="tel"],
+body.wp-admin input[type="date"],
+body.wp-admin input[type="time"],
+body.wp-admin input[type="datetime-local"],
+body.wp-admin select,
+body.wp-admin textarea {
+	background-color: var(--advdw-dark-raised);
+	border-color: #4a515a;
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin input::placeholder,
+body.wp-admin textarea::placeholder {
+	color: #7c838c;
+}
+
+body.wp-admin input[type="checkbox"],
+body.wp-admin input[type="radio"] {
+	background: var(--advdw-dark-raised);
+	border-color: #5a626c;
+}
+
+body.wp-admin .form-table th,
+body.wp-admin .form-wrap label {
+	color: var(--advdw-dark-text);
+}
+
+/* Buttons (primary buttons keep the admin colour scheme) */
+body.wp-admin .button:not(.button-primary),
+body.wp-admin .button-secondary {
+	background: var(--advdw-dark-raised);
+	border-color: #4a515a;
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .button:not(.button-primary):hover,
+body.wp-admin .button-secondary:hover {
+	background: #30363d;
+	border-color: #5a626c;
+	color: #fff;
+}
+
+body.wp-admin .page-title-action {
+	background: transparent;
+	border-color: var(--advdw-dark-link);
+	color: var(--advdw-dark-link);
+}
+
+/* Tabs */
+body.wp-admin .nav-tab-wrapper,
+body.wp-admin .wrap h2.nav-tab-wrapper {
+	border-color: var(--advdw-dark-line);
+}
+
+body.wp-admin .nav-tab {
+	background: var(--advdw-dark-surface);
+	border-color: var(--advdw-dark-line);
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .nav-tab-active,
+body.wp-admin .nav-tab-active:hover,
+body.wp-admin .nav-tab-active:focus {
+	background: var(--advdw-dark-bg);
+	border-bottom-color: var(--advdw-dark-bg);
+	color: var(--advdw-dark-text);
+}
+
+/* Misc */
+body.wp-admin code,
+body.wp-admin kbd {
+	background: rgba(255, 255, 255, 0.08);
+	color: #e6e8eb;
+}
+
+body.wp-admin hr {
+	border-color: var(--advdw-dark-line);
+}
+
+body.wp-admin #wpfooter,
+body.wp-admin #wpfooter p {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .theme-browser .theme .theme-name,
+body.wp-admin .theme-browser .theme {
+	background: var(--advdw-dark-surface);
+	color: var(--advdw-dark-text);
+}
+
+/* ---------- Telltale widgets ---------- */
+
+body.wp-admin .advdw-widget {
+	--advdw-border: var(--advdw-dark-line);
+	--advdw-muted: var(--advdw-dark-muted);
+	--advdw-bg: var(--advdw-dark-raised);
+	--advdw-update-text: #ffa45c;
+}
+
+body.wp-admin .advdw-stat,
+body.wp-admin .advdw-card,
+body.wp-admin .advdw-fact,
+body.wp-admin .advdw-banner,
+body.wp-admin .advdw-accordion,
+body.wp-admin .advdw-boxed,
+body.wp-admin .advdw-items .advdw-item,
+body.wp-admin .advdw-pagespeed-card,
+body.wp-admin .advdw-allclear {
+	background: var(--advdw-dark-raised);
+	border-color: var(--advdw-dark-line);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-accordion > summary,
+body.wp-admin .advdw-accordion-body {
+	background: transparent;
+	border-color: var(--advdw-dark-line);
+}
+
+body.wp-admin #dashboard-widgets .advdw-widget h3.advdw-section-title,
+body.wp-admin .advdw-stat-label,
+body.wp-admin .advdw-card-label,
+body.wp-admin .advdw-item-meta,
+body.wp-admin .advdw-footnote,
+body.wp-admin .advdw-accordion-meta {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .advdw-badge {
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-log-switch {
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin .advdw-log-tab {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .advdw-log-tab.is-active {
+	background: var(--advdw-dark-surface);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-log-entries pre,
+body.wp-admin .advdw-check-body {
+	background: var(--advdw-dark-bg);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-activity-list li,
+body.wp-admin .advdw-pagespeed-card {
+	border-color: var(--advdw-dark-line);
+}
+
+body.wp-admin .advdw-activity-text span {
+	color: var(--advdw-dark-muted);
+}
+
+/* Notes keep their colours, slightly dimmed. */
+body.wp-admin .advdw-note {
+	filter: brightness(0.86) saturate(0.9);
+}
+
+body.wp-admin .advdw-note-text,
+body.wp-admin .advdw-note-text p,
+body.wp-admin .advdw-note-text li,
+body.wp-admin .advdw-note-text label,
+body.wp-admin .advdw-note-text h1,
+body.wp-admin .advdw-note-text h2,
+body.wp-admin .advdw-note-text h3,
+body.wp-admin .advdw-note-text h4,
+body.wp-admin .advdw-note-text h5,
+body.wp-admin .advdw-note-text h6,
+body.wp-admin .advdw-note-text td,
+body.wp-admin .advdw-note-text th,
+body.wp-admin .advdw-note-text code {
+	color: #1d2327;
+}
+
+body.wp-admin .advdw-note-editor {
+	background: var(--advdw-dark-surface);
+	border-color: var(--advdw-dark-line);
+}
+
+body.wp-admin .advdw-note-editor textarea {
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin .advdw-welcome-banner {
+	filter: brightness(0.9);
+}
+
+body.wp-admin .advdw-welcome-banner.advdw-setup-banner {
+	filter: none;
+}
+
+/* Text the light styles set in near-black or grey. */
+body.wp-admin .advdw-card-value,
+body.wp-admin .advdw-stat-value,
+body.wp-admin .advdw-item-name,
+body.wp-admin .advdw-accordion > summary,
+body.wp-admin .advdw-accordion-title,
+body.wp-admin .advdw-count,
+body.wp-admin .advdw-popover,
+body.wp-admin .advdw-dialog,
+body.wp-admin .advdw-log-message,
+body.wp-admin .advdw-ver-to,
+body.wp-admin .advdw-banner-text strong,
+body.wp-admin .advdw-content-total,
+body.wp-admin .advdw-tab:hover,
+body.wp-admin .advdw-tab[aria-selected="true"],
+body.wp-admin .advdw-tab-count,
+body.wp-admin .advdw-allclear strong,
+body.wp-admin .advdw-db-label,
+body.wp-admin .advdw-overview-wide strong {
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-stat-sub,
+body.wp-admin .advdw-item-version,
+body.wp-admin .advdw-upgrade-notice,
+body.wp-admin .advdw-popover-meta,
+body.wp-admin .advdw-table th[scope="row"],
+body.wp-admin .advdw-level,
+body.wp-admin .advdw-check-value,
+body.wp-admin .advdw-dialog-close,
+body.wp-admin .advdw-type-pill,
+body.wp-admin .advdw-auth-pill,
+body.wp-admin .advdw-tab,
+body.wp-admin .advdw-tab-label,
+body.wp-admin .advdw-note-private,
+body.wp-admin .advdw-notes-message,
+body.wp-admin .advdw-pagespeed-metrics dt,
+body.wp-admin .advdw-setup-intro,
+body.wp-admin .advdw-settings-form th {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .advdw-check-detail > summary .advdw-check-label,
+body.wp-admin .advdw-info,
+body.wp-admin .advdw-icon-button,
+body.wp-admin .advdw-log-table details summary,
+body.wp-admin .advdw-transcript summary,
+body.wp-admin .advdw-level-notice,
+body.wp-admin .advdw-overview-wide .button-link,
+body.wp-admin .advdw-overview-wide .button-link span {
+	color: var(--advdw-dark-link);
+}
+
+body.wp-admin .advdw-count,
+body.wp-admin .advdw-tab-count {
+	background: rgba(255, 255, 255, 0.12);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-pill-update {
+	background: #b04b00;
+}
+
+body.wp-admin .advdw-item-flag.advdw-flag-old {
+	color: #f0c33c;
+}
+
+body.wp-admin .advdw-note a {
+	color: #135e96;
+}
+
+body.wp-admin .subsubsub a.current {
+	color: var(--advdw-dark-text);
+}
+
+/* Screen Options widget picker. */
+body.wp-admin #screen-options-wrap label.advdw-picker-card {
+	border-color: var(--advdw-dark-line);
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin #screen-options-wrap label.advdw-picker-card.is-on {
+	border-color: #4a5058;
+	background: var(--advdw-dark-surface);
+}
+
+body.wp-admin .is-on .advdw-picker-icon {
+	background: rgba(140, 184, 239, 0.14);
+	color: var(--advdw-dark-link);
+}
+
+body.wp-admin .advdw-picker-icon {
+	background: var(--advdw-dark-surface);
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .advdw-picker-name {
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-picker-card:not(.is-on) .advdw-picker-name,
+body.wp-admin .advdw-picker-desc,
+body.wp-admin .advdw-picker-intro p,
+body.wp-admin .advdw-picker-count,
+body.wp-admin #screen-options-wrap .advdw-picker-group-title {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin #screen-options-wrap input.advdw-switch[type="checkbox"] {
+	background: #4a5058;
+}
+
+/* Setup in the welcome banner. */
+body.wp-admin .advdw-welcome-banner.advdw-setup-banner {
+	border-color: var(--advdw-dark-line);
+	background: var(--advdw-dark-surface);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-setup-head {
+	filter: brightness(0.9);
+}
+
+body.wp-admin .advdw-setup-nav-item.is-current {
+	background: var(--advdw-dark-surface);
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-setup-nav-item.is-current .advdw-setup-nav-icon {
+	color: var(--advdw-dark-link);
+}
+
+body.wp-admin .advdw-opt {
+	border-bottom-color: var(--advdw-dark-line);
+}
+
+body.wp-admin .advdw-opt-subs {
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin .advdw-opt-label,
+body.wp-admin .advdw-setup-finished h3 {
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-setup-intro,
+body.wp-admin .advdw-opt-unit,
+body.wp-admin .advdw-setup-status,
+body.wp-admin .advdw-setup-finished p {
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .advdw-opt-icon {
+	background: rgba(140, 184, 239, 0.14);
+	color: var(--advdw-dark-link);
+}
+
+body.wp-admin .advdw-segmented,
+body.wp-admin .advdw-chip span {
+	border-color: #4a5058;
+	background: var(--advdw-dark-bg);
+}
+
+body.wp-admin .advdw-segment-face,
+body.wp-admin .advdw-chip span {
+	color: var(--advdw-dark-text);
+}
+
+body.wp-admin .advdw-segment:hover .advdw-segment-face {
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin .advdw-segmented-visual .advdw-segment input:checked + .advdw-segment-face,
+body.wp-admin .advdw-chip input:checked + span {
+	border-color: var(--advdw-dark-link);
+	background: rgba(140, 184, 239, 0.14);
+	color: var(--advdw-dark-link);
+	box-shadow: inset 0 0 0 1px var(--advdw-dark-link);
+}
+
+body.wp-admin .advdw-chip input:checked + span {
+	box-shadow: none;
+}
+
+body.wp-admin .advdw-tip-button {
+	border-color: #4a5058;
+	background: var(--advdw-dark-surface);
+	color: var(--advdw-dark-muted);
+}
+
+body.wp-admin .advdw-setup-banner input.advdw-switch[type="checkbox"] {
+	border-color: #8a9099;
+	background: var(--advdw-dark-bg);
+}
+
+body.wp-admin .advdw-setup-banner input.advdw-switch[type="checkbox"]::before {
+	background: #c3c8cf;
+}
+
+body.wp-admin .advdw-setup-banner input.advdw-switch[type="checkbox"]:checked {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	background: var(--wp-admin-theme-color, #2271b1);
+}
+
+body.wp-admin .advdw-setup-banner input.advdw-switch[type="checkbox"]:checked::before {
+	background: #fff;
+}
+
+body.wp-admin .advdw-setup-footer {
+	border-top-color: var(--advdw-dark-line);
+	background: var(--advdw-dark-raised);
+}
+
+body.wp-admin .advdw-tip {
+	background: #0b0d0f;
+}
+
+body.wp-admin .advdw-tip::before {
+	border-bottom-color: #0b0d0f;
+}

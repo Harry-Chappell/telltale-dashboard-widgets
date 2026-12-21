@@ -1,14 +1,14 @@
 === Telltale Dashboard Widgets ===
 Contributors: HarryChapp
-Tags: dashboard, updates, site health, error log, email
+Tags: dashboard, updates, security, error log, activity log
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Dashboard widgets for updates, plugins, themes, content, server, domain, email delivery, health checks and the PHP error log, all at a glance.
+Dashboard widgets for updates, security, plugins, content, server, email, health and the error log, with alerts, update rules and an activity log.
 
 == Description ==
 
@@ -31,50 +31,98 @@ Telltale Widgets adds a set of dashboard widgets that give you a clear, at-a-gla
 
 **Content**
 
-* Totals for every post type, including custom post types, with published, draft, pending, scheduled, private and trashed counts
-* When each type was last edited, what was edited and by whom
-* Media library totals by type, unattached files and total size on disk
-* Users by role, and comment moderation counts
+* Totals for every post type with status counts, and when each was last edited and by whom
+* Media totals by type, unattached files and size on disk; users by role; comment counts
 
 **Server, PHP and Database**
 
-* Web server, operating system, disk space and timezone
-* PHP version (with recommended-version check), memory and upload limits, OPcache and missing extensions
-* Database server, version, name, host, size, table count and character set
-* Domain details: DNS records (A, AAAA, CNAME, MX, NS, TXT, CAA, SOA) and SSL certificate issuer, expiry and validity
-* Optional: hosting location and provider, and domain registration and expiry dates (see External services below)
+* Web server, operating system, disk space, timezone, PHP version and limits, OPcache and missing extensions
+* Database server, version, size, tables and character set
+* DNS records and SSL certificate details for your domain
+* Optional: hosting location and provider, and domain registration dates (see External services)
 
 **Email Delivery**
 
-* Detects which plugin is sending your email (WP Mail SMTP, FluentSMTP, Post SMTP and many more) and shows its mailer, host, port and encryption. Passwords are never read.
-* Records failed emails and shows errors reported by your SMTP plugin
-* Checks your sending domain's SPF, DKIM and DMARC records
-* Send a test email and see the result, including the SMTP conversation with credentials removed
+* Detects your sending plugin (WP Mail SMTP, FluentSMTP, Post SMTP and more) and its settings. Passwords are never read.
+* Failed emails, SMTP errors, and SPF, DKIM and DMARC checks
+* Send a test email and see the SMTP conversation, with credentials removed
 
 **Debugging and Error Log**
 
-* Error counts for the last 24 hours and by type (fatal, warning, notice, deprecated, database)
-* Recent errors grouped by message, with stack traces
-* View or download the log; a full log viewer lives under Tools → Error Log
-* Warns you if your debug.log can be downloaded by anyone from the web
-* All debug-related settings (WP_DEBUG, WP_DEBUG_LOG, WP_DEBUG_DISPLAY and more) at a glance
+* Error counts for the last 24 hours and by type, with recent errors grouped and stack traces
+* View, download or clear the log (clearing hides older entries; the file is never changed), with a full viewer under Tools → Error Log
+* Separate tabs when PHP and WordPress write to different logs
+* Warns if debug.log can be downloaded, and shows every debug setting at a glance
 
 **Health Checks**
 
-* Your latest WordPress Site Health results, plus extra checks for HTTPS, object caching, autoloaded options, overdue cron events, background updates, the file editor, administrator accounts, unused plugins and themes, and disk space
+* Your latest WordPress Site Health results, plus extra checks for unused plugins and themes, and disk space
 * Passed checks are tucked away so problems stand out
+* Optional: PageSpeed scores and Core Web Vitals for your home page, from Google PageSpeed Insights (see External services below)
+
+**Security**
+
+* A report, not a firewall: it checks and recommends, and never changes anything
+* Security plugin, login limits, two-factor (and which administrators lack it), an "admin" account, administrator count and open registration
+* HTTPS, the file editor, errors shown on pages, XML-RPC, the database prefix, leftover backups, folder listings, REST API usernames and security headers
+* WordPress core files checked against WordPress.org's checksums, on request
+
+**Notes**
+
+* Coloured notes on the dashboard, shared or just for you
+* Written in Markdown: headings, bold and italic, lists, links, tables, quotes and code. Start a line with - [ ] for a checklist you can tick off
+
+**Activity log (off by default)**
+
+* Logins, failed logins, and changes to users, published content, plugins, themes, WordPress and important settings
+* A dashboard widget and a searchable log under Tools → Activity Log
+* You choose how long to keep entries (30 days to forever) and the most to keep (1,000 to 50,000, or no limit), and can empty it at any time
+* IP addresses are only recorded if you turn that on
+
+**Alerts and emails (all off by default)**
+
+* Email when new errors of the types you choose appear in the error log, checked hourly, twice a day or daily
+* Email when the error log grows past a size you set
+* Email when new updates are waiting, and a weekly or monthly summary of updates, errors and anything flagged
+* Switch off WordPress's own update emails, and see which ones another plugin already switches off
+* Warns you when WordPress's scheduled tasks are running late, which would delay alerts
+
+**Update rules**
+
+* Wait a number of days before plugin and theme updates install automatically, so problems in new releases can be found first
+* Run automatic updates once a day at a time you choose
+* Choose how WordPress updates itself: security releases only, every release, or never
+* Turn automatic translation updates on or off
+* Flags plugins that have been closed on WordPress.org or not updated for two years
+* A history of recent updates, showing who installed them or whether they were automatic
+
+**Site tools**
+
+* A site tag such as "Staging" or "Live" in the toolbar, with the toolbar tinted to match, and optionally on the site itself as a frame, a banner, a corner ribbon or a floating circle
+* Maintenance mode with your own heading and message, served with the correct "temporarily unavailable" status for search engines
+* Publish scheduled posts that WordPress missed
+* Remove the emoji and embed scripts from every page
+* Limit how many revisions are kept, and clean up old revisions, auto-drafts, the trash and expired transients from the De-bloat widget
+
+**Dashboard and setup**
+
+* Choose up to how many columns the dashboard uses. On narrower screens the columns are spread so they end up about the same height
+* Show the Content, Notes and Notices widgets to other roles, such as editors
+* Optional dark mode for wp-admin. Everyone starts in light mode until they choose otherwise
+* A short visual setup in the dashboard's welcome banner, offered after activation
+* A visual Screen Options picker for which widgets show, including WordPress's own, with Show all and Hide all
+* Export and import settings, and WP-CLI commands (`wp telltale export` and `wp telltale import`) for setting up many sites
+* Live server load (CPU, memory, OPcache and database connections, where the server reports them), and full PHP information and database variables, with passwords and keys hidden
 
 **Connect to Telltale Console (alpha preview, off by default)**
 
-Telltale Console hasn't been released to the public yet. Connections are hidden and turned off unless an administrator opts in for testing by ticking "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets. They may change before release, so don't rely on them for live sites yet.
+Telltale Console isn't released yet. Connections stay off unless an administrator ticks "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets, and may change before release.
 
-* See this site alongside your other sites in Telltale Console, a separate free plugin you install on a WordPress site you control
-* Nothing is connected or sent until an administrator here approves a connection. Connections are read only unless an administrator also allows the Console to install updates
-* A Console can never log in, see passwords, or change settings or content
-* Every request is signed and checked, and appears in a connection activity log
-* Disconnect at any time under Settings → Telltale Widgets
+* See this site alongside your others in Telltale Console, a separate free plugin on a site you control
+* Nothing is sent until an administrator approves a connection; connections are read only unless updates are also allowed
+* A Console can never log in, see passwords, or change settings or content; every request is signed and logged
 
-The widgets are only shown to users who can manage options, and every action checks the matching WordPress capability, so `DISALLOW_FILE_MODS` and similar settings are respected.
+The widgets are only shown to users who can manage options (plus any widgets you choose to share with other roles), and every action checks the matching WordPress capability, so `DISALLOW_FILE_MODS` and similar settings are respected.
 
 == External services ==
 
@@ -114,55 +162,98 @@ DNS records for the domain panel and the SPF/DKIM/DMARC email checks are normall
 * Privacy policy: https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/
 * Terms of use: https://www.cloudflare.com/website-terms/
 
+= Google PageSpeed Insights (optional, off by default) =
+
+Used to show your home page's PageSpeed performance score and Core Web Vitals in the Health Checks widget. When enabled, a test only runs when an administrator clicks "Run test" or "Test again". Your server then requests `https://www.googleapis.com/pagespeedinsights/v5/runPagespeed` with your home page's address, the device type (mobile or desktop) and, if you've added one, your own PageSpeed API key. Google then loads your home page to test it. Results are kept on your site until the next test. Sites with local or private addresses are never sent.
+
+* Terms of service: https://developers.google.com/terms
+* Privacy policy: https://policies.google.com/privacy
+
 = Telltale Console (alpha preview, off by default) =
 
-Connections are an alpha preview and are turned off unless an administrator ticks "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets. Until then, the plugin adds no connection routes or settings and never contacts a Console. When it is turned on, the following applies.
+Connections are an alpha preview, off unless an administrator ticks "Turn on connections to Telltale Console" at the bottom of Settings → Telltale Widgets. Until then the plugin adds no connection routes and never contacts a Console.
 
-Telltale Console is a separate, free plugin that shows many sites running this plugin in one place. It runs on a WordPress site that you, or someone you choose such as your web agency, install and control. It is not run by the author of this plugin, and no data is ever sent to the author. Information goes only to the Console an administrator of this site approves, so only connect to a Console you trust.
+Telltale Console is a separate, free plugin that shows many sites in one place. It runs on a WordPress site that you, or someone you choose such as your web agency, control. It is not run by the author of this plugin, and nothing is ever sent to the author. Only connect to a Console you trust.
 
-**When something is sent.** Nothing is sent, and no Console can make requests, until an administrator of this site approves a connection, either on the approval screen a Console sends them to or under Settings → Telltale Widgets → Connections. While connecting, this site requests the Console's name and public key from the address entered or approved. After that, the Console asks this site for information (this site does not send anything on a schedule), and this site tells the Console when you disconnect.
+**When something is sent.** Nothing, until an administrator of this site approves a connection. While connecting, this site requests the Console's name and public key. After that the Console asks this site for information (nothing is sent on a schedule), and this site tells the Console when you disconnect.
 
 **What a connected Console can request.**
 
-* A summary, which the Console may store: the site's name, address, icon and admin email address; its environment type, language and search engine visibility setting; WordPress and PHP versions; the active theme's name, version and screenshot; the name, slug and version of each installed plugin and theme, and whether it has an update; update counts; error log counts by type and the time of the last fatal error; Site Health counts; SSL certificate expiry; domain expiry date; email sending status (the sending plugin's name, failures in the last 7 days, SPF, DKIM and DMARC results); backup plugin status; and free disk space. It contains no other email addresses, usernames, post content or log contents.
-* Full details, the same information these widgets show, while someone is viewing this site in the Console. The Console displays them and does not store them. They can include the server's host name and IP address, recent post titles and the display name of whoever last edited them, the recipient addresses and subjects of failed emails, and recent error log messages. Database names, hosts, usernames and table prefix, the error log's location on the server, passwords and keys are never sent.
+* A summary, which it may store: the site's name, address, icon, admin email, environment type, language and search engine setting; WordPress and PHP versions; theme and plugin names, slugs, versions and updates; error log counts and the time of the last fatal error; Site Health counts; SSL and domain expiry; email sending status (sending plugin, failures in 7 days, SPF/DKIM/DMARC); backup plugin status; free disk space; Security widget results; abandoned plugins; the site tag; whether maintenance mode is on; and the last 10 updates (what and when, not who). No other email addresses, usernames, post content or log contents.
+* Full details, the same as these widgets show, only while someone is viewing this site in the Console, and not stored. These can include the server's host name and IP, recent post titles and their last editors' display names, failed email recipients and subjects, and recent error log messages. Database details, the log's location, passwords and keys are never sent.
 
-**How requests are protected.** Connecting uses a one-time code and a PKCE check approved by an administrator on both sides. Each connection then has its own Ed25519 key pair. Every request from the Console must be signed with that connection's key, include a timestamp within 5 minutes, and use a nonce that has not been seen before, so requests cannot be forged or replayed. Only HTTPS addresses are accepted; plain HTTP is allowed only on sites whose environment type is local or development, or where `ADVDW_ALLOW_INSECURE_CONNECTIONS` is defined for testing. This site's private key is stored encrypted with the security keys in wp-config.php.
+**Protection.** Connecting needs a one-time code and a PKCE check approved by an administrator on both sides. Each connection has its own Ed25519 key pair; every request must be signed, timestamped within 5 minutes and use a fresh nonce. Only HTTPS is accepted, except on local or development sites or when `ADVDW_ALLOW_INSECURE_CONNECTIONS` is defined. The private key is stored encrypted with wp-config.php's security keys.
 
-**Public REST routes.** While connections are available, the plugin adds two routes that work without a signature, under `/wp-json/advdw/v1/`. `hello` lets a Console check that this plugin is installed and find the page where an administrator approves a connection; it returns nothing else (no version numbers). `pair/exchange` completes a connection and is refused unless an administrator approved one in the last 5 minutes, and then only accepts the one-time code issued for that approval. All other routes need a signed request from a connected Console.
+**Public routes.** Two routes under `/wp-json/advdw/v1/` work without a signature: `hello` tells a Console the plugin is installed and where to approve a connection (no version numbers), and `pair/exchange` completes a connection an administrator approved in the last 5 minutes. Everything else needs a signed request.
 
-**Installing updates (off unless you allow it).** Connections are read only. An administrator who can install updates can also allow a Console to install them: with the "Let Telltale Console install updates" switch in the welcome banner (which also pre-ticks the option for Consoles connected later), the tick box on the approval screen, or "Allow updates" under Settings → Telltale Widgets → Connections. Once allowed:
+**Installing updates (off unless allowed).** Connections are read only. An administrator who can install updates can allow a Console to install them (in the welcome banner, on the approval screen, or under Connections). The Console can then ask for one update at a time from those already offered on Dashboard → Updates; it names the item, never a file or address. Updates use WordPress's own upgraders as that administrator, stop if they lose the capability, and are logged. Turn this off for every connection with `define( 'ADVDW_DISABLE_REMOTE_UPDATES', true );`, the `advdw_remote_updates_enabled` filter, or `DISALLOW_FILE_MODS`.
 
-* The Console can ask this site to install one update at a time, chosen from the updates already listed on this site's Dashboard → Updates screen: WordPress, plugins, themes and translations, from WordPress.org or from a premium plugin's or theme's own updater, exactly as when you click Update. It names the item to update, never a file or download address, so nothing that isn't already offered can be installed.
-* Updates use WordPress's own upgraders and run as the administrator who allowed them, so WordPress's normal capability checks apply exactly as if that person clicked Update. If that user loses the capability to install updates, or is deleted, the Console's update access stops automatically.
-* Only one update runs at a time, the site is briefly in maintenance mode while WordPress itself is updated (as with any core update), and every update, refusal and failure is recorded in the connection activity log.
-* You can switch a connection back to read only at any time. To turn remote updates off for every connection, add `define( 'ADVDW_DISABLE_REMOTE_UPDATES', true );` to wp-config.php, or use the `advdw_remote_updates_enabled` filter. `DISALLOW_FILE_MODS`, and anything else that blocks updates through WordPress's `file_mod_allowed` filter, also turns them off.
-
-**Turning connections off.** You can disconnect a Console at any time. To turn the feature off again, including its REST routes, untick the box at the bottom of Settings → Telltale Widgets. In wp-config.php, `define( 'ADVDW_ENABLE_CONNECTIONS', true );` turns it on and `define( 'ADVDW_DISABLE_CONNECTIONS', true );` turns it off (and hides the tick box), whatever else is set. The `advdw_connections_enabled` filter can also turn it on or off.
+**Turning connections off.** Disconnect a Console at any time, or untick the box in Settings to remove the feature and its routes. `define( 'ADVDW_ENABLE_CONNECTIONS', true );` or `define( 'ADVDW_DISABLE_CONNECTIONS', true );` in wp-config.php, or the `advdw_connections_enabled` filter, override the setting.
 
 = WordPress.org =
 
 When you open a changelog tooltip for an available update, the plugin requests that plugin's or theme's details from the WordPress.org API (`https://api.wordpress.org`), exactly as WordPress's own "View details" links do. The plugin or theme slug is sent. Update checks themselves are performed by WordPress core.
 
+To flag abandoned plugins (on by default, and can be turned off under Settings → Telltale Widgets → Updates), the plugin asks the same API about each installed plugin once a week. Only the plugin's slug is sent. Plugins with their own update server are skipped.
+
+When you click "Check WordPress files" in the Security widget, the plugin downloads the official checksums for your WordPress version from `https://api.wordpress.org/core/checksums/`, using WordPress's own function for this. The WordPress version and language are sent.
+
 * Privacy policy: https://wordpress.org/about/privacy/
 
 = Your own site =
 
-To check whether your SSL certificate is valid and whether your debug.log file is publicly downloadable, the plugin makes requests to your own site's address. No third party is involved.
+To check whether your SSL certificate is valid, whether your debug.log file is publicly downloadable, and for the Security widget's checks (security headers on the home page, the REST API user list, folder listing in the uploads folder), the plugin makes requests to your own site's address. No third party is involved.
+
+= Emails =
+
+Alerts and summaries are only sent if an administrator turns them on, and only to the addresses entered under Settings → Telltale Widgets → Emails & alerts (or the site's admin email). They're sent by your site's own email setup through `wp_mail()`. No other service is involved.
 
 == Installation ==
 
 1. Upload the `telltale-dashboard-widgets` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
 2. Activate the plugin through the Plugins screen.
 3. Visit your Dashboard. WordPress's default widgets are hidden automatically. Use the welcome banner (or Settings → Telltale Widgets) to bring them back or enable the external lookups, then click Save and close.
+4. Optionally, run setup (offered on the Plugins screen, or "Run setup" in Settings → Telltale Widgets). It opens in the dashboard's welcome banner, where you can choose alerts, update rules and the rest.
 
-You can rearrange, collapse or hide any widget using the dashboard's Screen Options, just like WordPress's own widgets.
+Choose which widgets show in Screen Options, at the top right of the Dashboard, and drag or collapse them just like WordPress's own widgets.
 
 == Frequently Asked Questions ==
 
 = Who can see the widgets? =
 
-Users with the `manage_options` capability (Administrators by default). Change this with the `advdw_capability` filter. Individual actions such as updating or deleting also require the matching WordPress capability.
+Users with the `manage_options` capability (Administrators by default). Change this with the `advdw_capability` filter. Under Settings → Telltale Widgets → Dashboard you can also show the Content, Notes and Notices widgets to other roles. Individual actions such as updating or deleting also require the matching WordPress capability.
+
+= Does the Security widget protect my site? =
+
+No. It's a report: it checks for common problems and explains what to do, but it never changes anything and isn't a firewall or malware scanner. If it finds no security plugin, it suggests some well-maintained free ones.
+
+= Will the activity log fill up my database? =
+
+Not unless you want it to. It's off by default. When on, you choose how long entries are kept and the most entries to keep, and the oldest are removed first. Each entry is around 0.3 KB, so the default of 10,000 entries is about 3 MB. The settings screen shows the log's current size, and you can empty it at any time. Deleting the plugin removes the log's table.
+
+= Why didn't an alert arrive on time? =
+
+Alerts are sent by WordPress's scheduled tasks, which run when someone visits the site. On a quiet site they can run late. The Emails & alerts settings tab warns you when this is happening; a server cron job that calls wp-cron.php fixes it.
+
+= Will delaying updates stop security fixes? =
+
+The delay only applies to plugins and themes you've set to update automatically, and only to automatic updates. You can still install any update straight away from the dashboard. WordPress's own security releases aren't delayed.
+
+= Does maintenance mode affect search engines? =
+
+Visitors get a "back soon" page with the HTTP 503 status and a Retry-After header, which tells search engines the site is only temporarily unavailable. Administrators (or everyone logged in, if you choose) still see the site, and the login page and admin keep working.
+
+= Where does the site tag's "From WordPress's environment type" come from? =
+
+WordPress's `WP_ENVIRONMENT_TYPE` setting in wp-config.php: production, staging, development or local. Production shows as "Live".
+
+= Does "Clear" delete my error log? =
+
+No. Telltale Widgets never writes to or empties the log file. Clear remembers where the log ended, and from then on the widgets, the counts and Tools → Error Log show only newer entries. Click Show everything to see the older ones again. Download always gives you the whole file.
+
+= Can it hide the "Welcome to WordPress" panel? =
+
+Yes. "Hide default dashboard widgets" in Settings → Telltale Widgets (on by default) hides the Welcome panel along with WordPress's At a Glance, Activity, Quick Draft, Site Health Status and Events & News widgets. Turn it off to bring them back.
 
 = Why is the error log section empty? =
 
@@ -206,7 +297,7 @@ Yes, each has a filter: `advdw_enable_ip_lookup`, `advdw_enable_rdap_lookup` and
 
 = What happens to my settings when I delete the plugin? =
 
-Deleting the plugin from the Plugins screen removes everything it stored: its settings, the notices each user hid, the failed-email log and all cached lookups. On multisite this covers every site in the network. Deactivating the plugin keeps everything, so you can switch it back on later.
+Deleting the plugin from the Plugins screen removes everything it stored: its settings, notes, update history, the activity log and its table, the notices each user hid and their light/dark choice, the failed-email log, its scheduled tasks and all cached lookups. On multisite this covers every site in the network. Deactivating the plugin stops its scheduled tasks but keeps everything else, so you can switch it back on later.
 
 == Screenshots ==
 
@@ -220,6 +311,27 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 8. Health Checks widget with WordPress's own Site Health results.
 
 == Changelog ==
+
+= 1.2.0 =
+* WordPress's own dashboard widgets and Welcome panel can start hidden, and anyone can bring them back in Screen Options.
+* New: a Clear button for the error log, in the widget and under Tools → Error Log. It hides everything logged so far without touching the log file, and Show everything brings it back.
+* New: the PHP error log and WordPress's debug.log are shown separately when they're different files.
+* New: Security widget, a report of login, configuration, file and header checks with recommendations, including a check of WordPress's core files.
+* New: Notes widget, with colours, private notes, Markdown and checklists.
+* New: activity log (off by default), with your choice of how much to keep.
+* New: email alerts for new errors and a large error log, emails for new updates and a weekly or monthly summary, and switches for WordPress's own update emails. All off by default.
+* New: update rules: wait before automatic updates, run them at a set time, and choose how WordPress and translations update.
+* New: flags for plugins closed on WordPress.org or not updated for two years, and a history of recent updates.
+* New: site tag in the toolbar and optionally on the site, maintenance mode, publishing missed scheduled posts, removing the emoji and embed scripts, and a revisions limit.
+* New: database clean-up in the De-bloat widget.
+* New: live server load and an advanced section with full PHP information and database variables.
+* New: optional PageSpeed scores (Google PageSpeed Insights, off by default).
+* New: a dashboard column setting, and columns now balance their heights on narrower screens.
+* New: show the Content, Notes and Notices widgets to other roles.
+* New: optional dark mode, light by default for everyone.
+* New: Screen Options on the dashboard is now a visual picker for its widgets.
+* New: settings are split into tabs, with a visual setup in the welcome banner, import and export, and WP-CLI commands.
+* The file editor and administrator account checks moved from Health Checks to the Security widget.
 
 = 1.1.0 =
 * New (alpha preview, off by default): connections to Telltale Console, a self-hosted hub for many sites. Hidden unless an administrator ticks a box at the bottom of the settings screen, and then nothing connects until an administrator approves it. Read only, unless an administrator also lets the Console install updates.
@@ -238,6 +350,9 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds Security and Notes widgets, an activity log, email alerts, update rules, site tags, maintenance mode and more. Everything that sends email or changes how WordPress behaves is off until you turn it on.
 
 = 1.1.0 =
 Adds an alpha preview of connections to Telltale Console. It's off by default, so nothing changes unless you turn it on for testing.

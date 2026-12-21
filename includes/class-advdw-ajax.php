@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 class ADVDW_Ajax {
 
 	public static function init() {
-		$actions = array( 'changelog', 'update_core', 'update_translations', 'toggle_plugin', 'activate_theme', 'force_check', 'geo', 'domain', 'media_size', 'email_auth', 'test_email', 'log_exposure', 'site_health_start', 'site_health_save', 'cleanup', 'notices' );
+		$actions = array( 'changelog', 'update_core', 'update_translations', 'toggle_plugin', 'activate_theme', 'force_check', 'geo', 'domain', 'media_size', 'email_auth', 'test_email', 'log_exposure', 'site_health_start', 'site_health_save', 'cleanup', 'notices', 'security', 'security_core', 'pagespeed', 'live', 'db_clean' );
 		foreach ( $actions as $action ) {
 			add_action( 'wp_ajax_advdw_' . $action, array( __CLASS__, $action ) );
 		}
@@ -632,11 +632,74 @@ class ADVDW_Ajax {
 	 * ------------------------------------------------------------------ */
 
 	public static function notices() {
-		self::verify();
+		if ( ! current_user_can( advdw_capability() ) && in_array( 'advdw_notices', ADVDW_Settings::shared_widgets_for_current(), true ) ) {
+			check_ajax_referer( 'advdw_action' );
+		} else {
+			self::verify();
+		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in verify(); values are validated in ADVDW_Notices::update().
 		$add    = isset( $_POST['hide'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['hide'] ) ) : array();
 		$remove = isset( $_POST['show'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['show'] ) ) : array();
 		// phpcs:enable
 		wp_send_json_success( array( 'hidden' => ADVDW_Notices::update( $add, $remove ) ) );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Security, PageSpeed, live load, database clean-up
+	 * ------------------------------------------------------------------ */
+
+	public static function security() {
+		self::verify( 'manage_options' );
+		if ( self::post( 'refresh' ) ) {
+			delete_site_transient( ADVDW_Security::REMOTE_CACHE );
+		}
+		ob_start();
+		ADVDW_Security::render_body( true );
+		wp_send_json_success( array( 'html' => ob_get_clean() ) );
+	}
+
+	public static function security_core() {
+		self::verify( 'manage_options' );
+		ADVDW_Security::core_files( true );
+		ob_start();
+		ADVDW_Security::render_body( true );
+		wp_send_json_success( array( 'html' => ob_get_clean() ) );
+	}
+
+	public static function pagespeed() {
+		self::verify( 'manage_options' );
+		$result = ADVDW_PageSpeed::run( self::post( 'strategy' ) );
+		ob_start();
+		ADVDW_PageSpeed::render_body( is_wp_error( $result ) ? $result->get_error_message() : '' );
+		$results = ADVDW_PageSpeed::results();
+		wp_send_json_success(
+			array(
+				'html'    => ob_get_clean(),
+				/* translators: %d: score out of 100 */
+				'summary' => isset( $results['mobile']['score'] ) ? sprintf( __( 'Mobile %d / 100', 'telltale-dashboard-widgets' ), (int) $results['mobile']['score'] ) : '',
+			)
+		);
+	}
+
+	public static function live() {
+		self::verify();
+		ob_start();
+		ADVDW_Server_Info::render_live();
+		wp_send_json_success( array( 'html' => ob_get_clean() ) );
+	}
+
+	public static function db_clean() {
+		self::verify( 'manage_options' );
+		$result = ADVDW_Site::clean( sanitize_key( self::post( 'op' ) ) );
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( array( 'errorMessage' => $result->get_error_message() ) );
+		}
+		$html = '';
+		if ( ! $result['more'] ) {
+			ob_start();
+			ADVDW_Dashboard::render_debloat_body();
+			$html = ob_get_clean();
+		}
+		wp_send_json_success( $result + array( 'html' => $html ) );
 	}
 }

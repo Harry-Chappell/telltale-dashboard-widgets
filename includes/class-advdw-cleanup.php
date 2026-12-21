@@ -119,7 +119,7 @@ class ADVDW_Cleanup {
 	 */
 	public static function is_clear( $d = null ) {
 		$d = $d ? $d : self::data();
-		return ! $d['inactive_plugins'] && ! $d['inactive_themes'] && ! $d['likely_unused'] && ! $d['comments']['spam'] && ! $d['comments']['trash'];
+		return ! $d['inactive_plugins'] && ! $d['inactive_themes'] && ! $d['likely_unused'] && ! $d['comments']['spam'] && ! $d['comments']['trash'] && ! ( current_user_can( 'manage_options' ) && ADVDW_Site::db_has_work() );
 	}
 
 	/**

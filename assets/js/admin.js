@@ -1207,7 +1207,7 @@
 			if ( /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE|INPUT|BR|HR)$/.test( el.tagName ) || skipIds.indexOf( el.id ) !== -1 ) {
 				return false;
 			}
-			if ( $( el ).is( '.clear, .hidden, .wp-header-end, .advdw-notice-item' ) || el.style.display === 'none' ) {
+			if ( $( el ).is( '.clear, .hidden, .wp-header-end, .advdw-notice-item, .page-title-action' ) || el.style.display === 'none' ) {
 				return false;
 			}
 			return fingerprint( el ) !== '';

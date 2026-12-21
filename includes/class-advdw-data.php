@@ -443,28 +443,7 @@ class ADVDW_Data {
 				// Extra checks that Site Health doesn't cover. WordPress's own
 				// Site Health tests are run separately (see site_health()).
 
-				// File editing.
-				$file_edit = ! ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) && ! ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS );
-				$checks[]  = array(
-					'label'  => __( 'Theme/plugin file editor', 'telltale-dashboard-widgets' ),
-					'status' => $file_edit ? 'recommended' : 'good',
-					'value'  => $file_edit ? __( 'Enabled (consider DISALLOW_FILE_EDIT)', 'telltale-dashboard-widgets' ) : __( 'Disabled', 'telltale-dashboard-widgets' ),
-				);
-
-				// Administrator accounts.
-				$admins   = get_users(
-					array(
-						'role'   => 'administrator',
-						'fields' => 'user_login',
-					)
-				);
-				$has_user = in_array( 'admin', $admins, true );
-				$checks[] = array(
-					'label'  => __( 'Administrator accounts', 'telltale-dashboard-widgets' ),
-					'status' => $has_user ? 'recommended' : 'good',
-					'value'  => number_format_i18n( count( $admins ) ) . ( $has_user ? ' · ' . __( 'an account named "admin" exists', 'telltale-dashboard-widgets' ) : '' ),
-					'link'   => admin_url( 'users.php?role=administrator' ),
-				);
+				// File editing and administrator accounts are in the Security widget.
 
 				// Inactive plugins/themes are an unnecessary attack surface.
 				$plugins  = self::plugins();
