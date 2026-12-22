@@ -1015,6 +1015,9 @@
 		post( 'advdw_test_email', { to: $form.find( 'input[type=email]' ).val() } )
 			.done( function ( data ) {
 				$result.html( data.html );
+				if ( data.handler ) {
+					$form.closest( '.advdw-email' ).find( '.advdw-mail-handler' ).replaceWith( data.handler );
+				}
 				speak( data.sent ? i18n.testSent : i18n.testFailed );
 			} )
 			.fail( function ( message ) {
@@ -1022,6 +1025,22 @@
 			} )
 			.always( function () {
 				setBusy( $btn, false );
+			} );
+	} );
+
+	$doc.on( 'click', '.advdw-mail-clear', function () {
+		var $btn = $( this );
+		var $widget = $btn.closest( '.advdw-email' );
+		setBusy( $btn, true );
+		post( 'advdw_mail_clear' )
+			.done( function ( data ) {
+				$widget.find( '.advdw-mail-handler' ).replaceWith( data.handler );
+				$btn.closest( 'details' ).remove();
+				speak( i18n.mailCleared );
+			} )
+			.fail( function ( message ) {
+				setBusy( $btn, false );
+				window.alert( message ); // eslint-disable-line no-alert
 			} );
 	} );
 
@@ -1266,6 +1285,14 @@
 			$count = $( '<span class="advdw-count advdw-count-alert">' ).appendTo( $title );
 		}
 		$count.text( shown ).prop( 'hidden', shown === 0 );
+
+		// Nothing to show (and nothing hidden to bring back): leave the widget out.
+		var empty = shown === 0 && hidden === 0;
+		var $box = $( '#advdw_notices' );
+		if ( $box.hasClass( 'advdw-no-notices' ) !== empty ) {
+			$box.toggleClass( 'advdw-no-notices', empty );
+			$( window ).trigger( 'resize' ); // Re-balances the dashboard columns.
+		}
 	}
 
 	function collectNotices() {

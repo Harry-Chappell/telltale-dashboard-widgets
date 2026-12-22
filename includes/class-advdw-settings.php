@@ -40,6 +40,7 @@ class ADVDW_Settings {
 			'hide_settings_widget'  => array( 'bool', false, 'dashboard' ),
 			'dashboard_columns'     => array( 'select', 'auto', 'dashboard', array( 'auto', '1', '2', '3', '4' ) ),
 			'dark_mode'             => array( 'bool', false, 'dashboard' ),
+			'ai_prompt'             => array( 'bool', true, 'dashboard' ),
 			'widget_roles'          => array( 'roles', array(), 'dashboard' ),
 
 			// Emails & alerts.
@@ -270,6 +271,11 @@ class ADVDW_Settings {
 				'section'     => 'dashboard',
 				'label'       => __( 'Offer a dark mode', 'telltale-dashboard-widgets' ),
 				'description' => __( 'Adds a light/dark switch to the toolbar and each person\'s profile. Everyone starts in light mode, whatever their computer is set to, until they choose otherwise.', 'telltale-dashboard-widgets' ),
+			),
+			'ai_prompt'             => array(
+				'section'     => 'dashboard',
+				'label'       => __( 'Show "Copy AI prompt"', 'telltale-dashboard-widgets' ),
+				'description' => __( 'A link at the foot of the System Overview that copies everything Telltale has flagged, written as a prompt you can paste into an AI assistant to plan and fix it. Nothing is sent anywhere: it only goes to your clipboard. Only administrators see it.', 'telltale-dashboard-widgets' ),
 			),
 			'widget_roles'          => array(
 				'section' => 'roles',

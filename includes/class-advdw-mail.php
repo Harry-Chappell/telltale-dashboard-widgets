@@ -41,6 +41,17 @@ class ADVDW_Mail {
 		'wp-mail-bank/wp-mail-bank.php'                              => 'Mail Bank',
 	);
 
+	/**
+	 * Plugins that do many things, one of which is sending email. They only
+	 * count as the email handler while that part is switched on.
+	 *
+	 * @var array basename => label
+	 */
+	private static $modules = array(
+		'admin-site-enhancements/admin-site-enhancements.php'         => 'Admin and Site Enhancements (ASE)',
+		'admin-site-enhancements-pro/admin-site-enhancements.php'     => 'Admin and Site Enhancements (ASE) Pro',
+	);
+
 	public static function init() {
 		add_action( 'wp_mail_failed', array( __CLASS__, 'record_failure' ) );
 		add_action( 'wp_mail_succeeded', array( __CLASS__, 'record_success' ) );
@@ -71,15 +82,41 @@ class ADVDW_Mail {
 	}
 
 	public static function record_success() {
-		// Throttle DB writes on busy sites: only store once every 5 minutes.
-		$last = (int) get_option( self::SUCCESS_OPTION, 0 );
-		if ( time() - $last > 5 * MINUTE_IN_SECONDS ) {
+		// Throttle DB writes on busy sites: only store once every 5 minutes,
+		// unless something failed since, so a fix shows straight away.
+		$last     = (int) get_option( self::SUCCESS_OPTION, 0 );
+		$failures = self::failures();
+		$failed   = $failures && isset( $failures[0]['time'] ) && $failures[0]['time'] >= $last;
+		if ( $failed || time() - $last > 5 * MINUTE_IN_SECONDS ) {
 			update_option( self::SUCCESS_OPTION, time(), false );
 		}
 	}
 
 	public static function failures() {
 		return (array) get_option( self::FAILURES_OPTION, array() );
+	}
+
+	/**
+	 * Failures that still matter: within the time given, and with no
+	 * successful send since (an email going out means it was fixed).
+	 *
+	 * @param int $within Seconds.
+	 * @return array
+	 */
+	public static function open_failures( $within = WEEK_IN_SECONDS ) {
+		$after = max( time() - $within, (int) get_option( self::SUCCESS_OPTION, 0 ) );
+		return array_values(
+			array_filter(
+				self::failures(),
+				function ( $failure ) use ( $after ) {
+					return isset( $failure['time'] ) && $failure['time'] > $after;
+				}
+			)
+		);
+	}
+
+	public static function clear_failures() {
+		delete_option( self::FAILURES_OPTION );
 	}
 
 	/* ------------------------------------------------------------------
@@ -125,7 +162,22 @@ class ADVDW_Mail {
 			}
 		}
 
-		// 3. Known plugins that are active (they may only hook in on send).
+		// 3. All-in-one plugins whose email delivery part is switched on.
+		foreach ( self::$modules as $basename => $label ) {
+			if ( is_plugin_active( $basename ) && self::module_sends( $basename ) ) {
+				$plugins = get_plugins();
+				$name    = isset( $plugins[ $basename ] ) ? $plugins[ $basename ]['Name'] : $label;
+				$handlers[ $name ] = array(
+					'name'  => $name,
+					'type'  => 'plugin',
+					'file'  => $basename,
+					'how'   => __( 'SMTP email delivery', 'telltale-dashboard-widgets' ),
+					'known' => true,
+				);
+			}
+		}
+
+		// 4. Known plugins that are active (they may only hook in on send).
 		foreach ( self::$known as $basename => $label ) {
 			if ( is_plugin_active( $basename ) ) {
 				$plugins = get_plugins();
@@ -149,11 +201,11 @@ class ADVDW_Mail {
 		$primary  = null;
 		$delivers = array();
 		foreach ( $handlers as $handler ) {
-			$is_known = isset( $handler['file'] ) && isset( self::$known[ $handler['file'] ] );
+			$is_known = ! empty( $handler['known'] ) || ( isset( $handler['file'] ) && isset( self::$known[ $handler['file'] ] ) );
 			if ( $is_known && ! $primary ) {
 				$primary = $handler;
 			}
-			if ( $is_known || 'configures PHPMailer' !== $handler['how'] || preg_match( '/smtp|mail/i', $handler['name'] ) ) {
+			if ( $is_known || 'configures PHPMailer' !== $handler['how'] || ! empty( $handler['mailish'] ) || preg_match( '/smtp|mail/i', $handler['name'] ) ) {
 				$delivers[] = $handler;
 			}
 		}
@@ -231,12 +283,38 @@ class ADVDW_Mail {
 				$file  = self::callback_file( $callback['function'] );
 				$owner = $file ? self::owner_from_file( $file ) : null;
 				if ( $owner && ! ( isset( $owner['file'] ) && plugin_basename( ADVDW_FILE ) === $owner['file'] ) ) {
+					// A callback named like deliver_email_via_smtp() is sending the mail, not just tweaking it.
+					$owner['mailish'] = ! empty( $owners[ $owner['name'] ]['mailish'] ) || (bool) preg_match( '/smtp|mail|deliver/i', self::callback_name( $callback['function'] ) );
 					$owners[ $owner['name'] ] = $owner;
 				}
 			}
 		}
 
 		return $owners;
+	}
+
+	private static function callback_name( $callback ) {
+		if ( is_string( $callback ) ) {
+			return $callback;
+		}
+		if ( is_array( $callback ) && isset( $callback[1] ) && is_string( $callback[1] ) ) {
+			return $callback[1];
+		}
+		return '';
+	}
+
+	/**
+	 * Whether an all-in-one plugin's email delivery is switched on.
+	 *
+	 * @param string $basename Plugin basename.
+	 * @return bool
+	 */
+	private static function module_sends( $basename ) {
+		if ( 0 === strpos( $basename, 'admin-site-enhancements' ) ) {
+			$options = get_option( 'admin_site_enhancements', array() );
+			return is_array( $options ) && ! empty( $options['smtp_email_delivery'] );
+		}
+		return false;
 	}
 
 	private static function callback_file( $callback ) {
@@ -343,9 +421,30 @@ class ADVDW_Mail {
 			$config['from']       = ! empty( $mail['from_email_force'] ) && ! empty( $mail['from_email'] ) ? $mail['from_email'] : '';
 			$config['from_name']  = ! empty( $mail['from_name_force'] ) && ! empty( $mail['from_name'] ) ? $mail['from_name'] : '';
 
-			$debug = get_option( 'wp_mail_smtp_debug', array() );
-			foreach ( array_slice( (array) $debug, -3 ) as $entry ) {
-				$config['errors'][] = is_array( $entry ) ? wp_strip_all_tags( implode( ' ', array_map( 'strval', array_filter( $entry, 'is_scalar' ) ) ) ) : wp_strip_all_tags( (string) $entry );
+			// WP Mail SMTP 4.x keeps the current failure per connection, and
+			// clears it once an email goes out again.
+			$state = get_option( 'wp_mail_smtp_email_sending_debug', null );
+			if ( is_array( $state ) ) {
+				foreach ( $state as $record ) {
+					if ( is_array( $record ) && isset( $record['status'] ) && 'failed' === $record['status'] && ! empty( $record['error_message'] ) ) {
+						// Keep the sentences, not the raw JSON the mail service sent back.
+						$lines = array_filter( array_map( 'trim', preg_split( '/\R/', wp_strip_all_tags( (string) $record['error_message'] ) ) ) );
+						$words = array_filter(
+							$lines,
+							function ( $line ) {
+								return ! preg_match( '/^[\[\]{}"]/', $line );
+							}
+						);
+						$config['errors'][] = implode( ' ', array_slice( $words ? $words : $lines, 0, 3 ) );
+					}
+				}
+			} else {
+				// Older versions: a list of messages. Numbers there are IDs of
+				// WP Mail SMTP's debug events, not messages, so they're skipped.
+				$debug = get_option( 'wp_mail_smtp_debug', array() );
+				foreach ( array_slice( array_filter( (array) $debug, 'is_string' ), -3 ) as $entry ) {
+					$config['errors'][] = wp_strip_all_tags( $entry );
+				}
 			}
 			$config['settings_url'] = admin_url( 'easy-wp-smtp' === $dir ? 'admin.php?page=easy-wp-smtp' : 'admin.php?page=wp-mail-smtp' );
 		} elseif ( 'fluent-smtp' === $dir ) {
@@ -389,6 +488,24 @@ class ADVDW_Mail {
 			$config['from']         = isset( $option['sender_email'] ) ? $option['sender_email'] : '';
 			$config['from_name']    = isset( $option['sender_name'] ) ? $option['sender_name'] : '';
 			$config['settings_url'] = admin_url( 'admin.php?page=postman' );
+		} elseif ( 0 === strpos( $dir, 'admin-site-enhancements' ) ) {
+			$option = get_option( 'admin_site_enhancements', array() );
+			$option = is_array( $option ) ? $option : array();
+			$get    = function ( $key ) use ( $option ) {
+				return isset( $option[ $key ] ) && is_scalar( $option[ $key ] ) ? (string) $option[ $key ] : '';
+			};
+
+			$config['mailer']       = 'SMTP';
+			$config['host']         = $get( 'smtp_host' );
+			$config['port']         = $get( 'smtp_port' );
+			$config['encryption']   = in_array( $get( 'smtp_security' ), array( '', 'none' ), true ) ? '' : strtoupper( $get( 'smtp_security' ) );
+			$config['auth']         = 'disable' !== $get( 'smtp_authentication' ) && '' !== $get( 'smtp_username' );
+			$config['from']         = ! empty( $option['smtp_force_from'] ) ? $get( 'smtp_default_from_email' ) : '';
+			$config['from_name']    = ! empty( $option['smtp_force_from'] ) ? $get( 'smtp_default_from_name' ) : '';
+			$config['settings_url'] = admin_url( 'tools.php?page=admin-site-enhancements' );
+			if ( '' === $config['host'] ) {
+				$config['errors'][] = __( 'ASE\'s Email Delivery is on, but no SMTP host is filled in, so email may not send.', 'telltale-dashboard-widgets' );
+			}
 		} else {
 			$config['settings_url'] = '';
 		}
