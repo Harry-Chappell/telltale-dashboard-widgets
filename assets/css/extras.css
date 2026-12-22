@@ -1710,3 +1710,81 @@ ul:not(.advdw-note-checklist) > li.advdw-task {
 		transition: none;
 	}
 }
+
+/* Copy AI prompt */
+.advdw-ai-panel {
+	position: relative;
+	margin: 10px 0 0;
+	padding-right: 38px;
+}
+.advdw-ai-text {
+	margin: 0 0 10px;
+}
+.advdw-ai-text summary {
+	cursor: pointer;
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+.advdw-ai-text textarea {
+	margin-top: 8px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* The Notices widget stays out of the way when there are none. */
+#advdw_notices.advdw-no-notices {
+	display: none !important;
+}
+
+/* A quiet line at the foot of the System Overview. */
+.advdw-ai-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	margin: 12px 0 0;
+	padding-top: 10px;
+	border-top: 1px solid #f0f0f1;
+	font-size: 12px;
+}
+.advdw-ai-row .dashicons,
+.advdw-ai-row .advdw-line-icon {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: #8c8f94;
+}
+.advdw-ai-row .advdw-ai-prompt {
+	font-size: 12px;
+	text-decoration: none;
+}
+.advdw-ai-row .advdw-ai-prompt:hover,
+.advdw-ai-row .advdw-ai-prompt:focus {
+	text-decoration: underline;
+}
+.advdw-ai-row .advdw-item-meta {
+	font-size: 12px;
+}
+
+/* The Notices widget stays out of the way when there are none. */
+#advdw_notices.advdw-no-notices {
+	display: none !important;
+}
+
+/* A quiet text link beside the heading, not a button. */
+.wrap > .advdw-ai-prompt.button-link {
+	margin-left: 10px;
+	padding: 0;
+	font-size: 12px;
+	line-height: 1;
+	vertical-align: 2px;
+	color: #646970;
+	text-decoration: none;
+}
+.wrap > .advdw-ai-prompt.button-link:hover,
+.wrap > .advdw-ai-prompt.button-link:focus {
+	color: var(--wp-admin-theme-color, #2271b1);
+	text-decoration: underline;
+}
+.wrap > .advdw-ai-prompt.button-link:disabled {
+	color: #a7aaad;
+}

@@ -382,6 +382,15 @@ class ADVDW_Dashboard {
 					'cleaning'          => __( 'Cleaning…', 'telltale-dashboard-widgets' ),
 					/* translators: %s: number removed */
 					'cleaned'           => __( 'Removed %s.', 'telltale-dashboard-widgets' ),
+					'promptButton'      => __( 'Copy AI prompt', 'telltale-dashboard-widgets' ),
+					'promptBuilding'    => __( 'Gathering issues…', 'telltale-dashboard-widgets' ),
+					'promptCopied'      => __( 'Copied', 'telltale-dashboard-widgets' ),
+					/* translators: %s: number of issues */
+					'promptDone'        => __( 'Copied a prompt listing %s issues. Paste it into an AI assistant, such as ChatGPT, Claude or Gemini, to get a plan for fixing them.', 'telltale-dashboard-widgets' ),
+					'promptManual'      => __( 'Your browser didn\'t allow copying. Select the text below and copy it yourself.', 'telltale-dashboard-widgets' ),
+					'promptPrivacy'     => __( 'It includes your site\'s address, plugin names and recent error messages, but no passwords or email addresses. Have a read before you paste it anywhere.', 'telltale-dashboard-widgets' ),
+					'promptShow'        => __( 'Show prompt', 'telltale-dashboard-widgets' ),
+					'promptClose'       => __( 'Dismiss', 'telltale-dashboard-widgets' ),
 				),
 			)
 		);
@@ -504,6 +513,7 @@ class ADVDW_Dashboard {
 					'sending'          => __( 'Sending…', 'telltale-dashboard-widgets' ),
 					'testSent'         => __( 'Test email sent.', 'telltale-dashboard-widgets' ),
 					'testFailed'       => __( 'Test email failed.', 'telltale-dashboard-widgets' ),
+					'mailCleared'      => __( 'Failed emails cleared.', 'telltale-dashboard-widgets' ),
 					'nothingSelected'  => __( 'Nothing selected.', 'telltale-dashboard-widgets' ),
 					/* translators: %d: number of updates */
 					'updateSelected'   => __( 'Update selected (%d)', 'telltale-dashboard-widgets' ),
@@ -905,6 +915,14 @@ class ADVDW_Dashboard {
 			</div>
 
 			<?php self::render_update_history(); ?>
+
+			<?php if ( current_user_can( 'manage_options' ) && ADVDW_Settings::enabled( 'ai_prompt' ) ) : ?>
+				<p class="advdw-ai-row">
+					<?php ADVDW_Icons::render( 'dashicons-clipboard' ); ?>
+					<button type="button" class="button-link advdw-ai-prompt"><?php esc_html_e( 'Copy AI prompt', 'telltale-dashboard-widgets' ); ?></button>
+					<span class="advdw-item-meta"><?php esc_html_e( 'Everything flagged here, written up for an AI assistant to plan the fixes.', 'telltale-dashboard-widgets' ); ?></span>
+				</p>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
@@ -970,12 +988,7 @@ class ADVDW_Dashboard {
 
 		// Email delivery.
 		$mail     = ADVDW_Mail::detect();
-		$failures = array_filter(
-			ADVDW_Mail::failures(),
-			function ( $failure ) {
-				return $failure['time'] > time() - WEEK_IN_SECONDS;
-			}
-		);
+		$failures = ADVDW_Mail::open_failures();
 		$errors   = ! empty( $mail['config']['errors'] );
 		if ( $failures || $errors ) {
 			$status = 'critical';
@@ -2355,6 +2368,9 @@ class ADVDW_Dashboard {
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<?php if ( count( array_filter( wp_list_pluck( $rows, 1 ) ) ) > 1 ) : ?>
+				<p class="advdw-toolbar"><button type="button" class="button advdw-db-clean-all advdw-button-danger" data-confirm="<?php echo esc_attr( $db['trashed'] ? __( 'Remove everything listed above permanently, including the posts and pages in the trash? This cannot be undone, so make sure you have a recent backup.', 'telltale-dashboard-widgets' ) : __( 'Remove everything listed above permanently? Make sure you have a recent backup.', 'telltale-dashboard-widgets' ) ); ?>"><?php esc_html_e( 'Remove all', 'telltale-dashboard-widgets' ); ?></button></p>
+			<?php endif; ?>
 		<?php endif; ?>
 
 		<h3 class="advdw-section-title"><?php ADVDW_Icons::render( 'dashicons-admin-comments' ); ?><?php esc_html_e( 'Comments', 'telltale-dashboard-widgets' ); ?></h3>
@@ -2709,12 +2725,17 @@ class ADVDW_Dashboard {
 	 * Widget: Email Delivery
 	 * ------------------------------------------------------------------ */
 
-	public static function render_email() {
-		$mail     = ADVDW_Mail::detect();
-		$failures = ADVDW_Mail::failures();
-		$primary  = $mail['primary'];
-		$config   = $mail['config'];
-		$user     = wp_get_current_user();
+	/**
+	 * The "Email handled by" line, with a status that turns good again once
+	 * an email has gone out since the last failure.
+	 *
+	 * @param array|null $mail From ADVDW_Mail::detect().
+	 * @return string
+	 */
+	public static function mail_handler_html( $mail = null ) {
+		$mail    = $mail ? $mail : ADVDW_Mail::detect();
+		$primary = $mail['primary'];
+		$config  = $mail['config'];
 
 		$transport = array_filter(
 			array(
@@ -2723,10 +2744,9 @@ class ADVDW_Dashboard {
 				! empty( $config['encryption'] ) && 'NONE' !== $config['encryption'] ? $config['encryption'] : '',
 			)
 		);
-		$recent_fail = $failures && $failures[0]['time'] > time() - WEEK_IN_SECONDS;
-		$status      = ! $primary ? 'recommended' : ( $recent_fail || ! empty( $config['errors'] ) ? 'critical' : 'good' );
+		$status = ! $primary ? 'recommended' : ( ADVDW_Mail::open_failures() || ! empty( $config['errors'] ) ? 'critical' : 'good' );
+		ob_start();
 		?>
-		<div class="advdw-widget advdw-email">
 			<div class="advdw-mail-handler advdw-stat-<?php echo esc_attr( $status ); ?>">
 				<?php echo wp_kses( self::status_icon( $status ), self::allowed_html() ); ?>
 				<div>
@@ -2742,6 +2762,20 @@ class ADVDW_Dashboard {
 					<?php endif; ?>
 				</div>
 			</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	public static function render_email() {
+		$mail     = ADVDW_Mail::detect();
+		$failures = ADVDW_Mail::failures();
+		$open     = ADVDW_Mail::open_failures( YEAR_IN_SECONDS );
+		$primary  = $mail['primary'];
+		$config   = $mail['config'];
+		$user     = wp_get_current_user();
+		?>
+		<div class="advdw-widget advdw-email">
+			<?php echo self::mail_handler_html( $mail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped as it is built. ?>
 
 			<?php if ( ! empty( $config['errors'] ) ) : ?>
 				<div class="inline notice notice-error">
@@ -2829,12 +2863,24 @@ class ADVDW_Dashboard {
 						<span class="advdw-count"><?php echo esc_html( number_format_i18n( count( $failures ) ) ); ?></span>
 						<span class="advdw-accordion-meta">
 							<?php
-							/* translators: %s: human time diff */
-							printf( esc_html__( 'last %s ago', 'telltale-dashboard-widgets' ), esc_html( human_time_diff( $failures[0]['time'] ) ) );
+							if ( $open ) {
+								/* translators: %s: human time diff */
+								printf( esc_html__( 'last %s ago', 'telltale-dashboard-widgets' ), esc_html( human_time_diff( $failures[0]['time'] ) ) );
+							} else {
+								esc_html_e( 'emails have sent since', 'telltale-dashboard-widgets' );
+							}
 							?>
 						</span>
 					</summary>
 					<div class="advdw-accordion-body">
+						<?php if ( ! $open && $mail['last_success'] ) : ?>
+							<p class="advdw-pad advdw-item-meta">
+								<?php
+								/* translators: %s: human time diff */
+								printf( esc_html__( 'An email went out successfully %s ago, after these failed, so whatever caused them looks fixed.', 'telltale-dashboard-widgets' ), esc_html( human_time_diff( $mail['last_success'] ) ) );
+								?>
+							</p>
+						<?php endif; ?>
 						<ul class="advdw-log-entries advdw-mail-failures">
 							<?php foreach ( $failures as $failure ) : ?>
 								<li class="advdw-log-entry advdw-log-fatal">
@@ -2856,6 +2902,9 @@ class ADVDW_Dashboard {
 								</li>
 							<?php endforeach; ?>
 						</ul>
+						<?php if ( current_user_can( 'manage_options' ) ) : ?>
+							<p class="advdw-toolbar"><button type="button" class="button advdw-mail-clear"><?php esc_html_e( 'Clear failed emails', 'telltale-dashboard-widgets' ); ?></button></p>
+						<?php endif; ?>
 					</div>
 				</details>
 			<?php endif; ?>

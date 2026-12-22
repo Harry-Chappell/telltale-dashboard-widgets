@@ -569,3 +569,7 @@ body.wp-admin .advdw-tip {
 body.wp-admin .advdw-tip::before {
 	border-bottom-color: #0b0d0f;
 }
+
+body.wp-admin .advdw-ai-row {
+	border-top-color: #3c434a;
+}

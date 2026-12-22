@@ -4,7 +4,7 @@ Tags: dashboard, updates, security, error log, activity log
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,7 @@ Telltale Widgets adds a set of dashboard widgets that give you a clear, at-a-gla
 * Show the Content, Notes and Notices widgets to other roles, such as editors
 * Optional dark mode for wp-admin. Everyone starts in light mode until they choose otherwise
 * A short visual setup in the dashboard's welcome banner, offered after activation
+* Copy AI prompt: everything Telltale flagged, as a prompt for an AI assistant to plan the fixes. Only copied to your clipboard
 * A visual Screen Options picker for which widgets show, including WordPress's own, with Show all and Hide all
 * Export and import settings, and WP-CLI commands (`wp telltale export` and `wp telltale import`) for setting up many sites
 * Live server load (CPU, memory, OPcache and database connections, where the server reports them), and full PHP information and database variables, with passwords and keys hidden
@@ -311,6 +312,15 @@ Deleting the plugin from the Plugins screen removes everything it stored: its se
 8. Health Checks widget with WordPress's own Site Health results.
 
 == Changelog ==
+
+= 1.2.1 =
+* New: Copy AI prompt, at the foot of the System Overview. It copies everything Telltale has flagged, written as a prompt to paste into an AI assistant for a plan to fix it. It only goes to your clipboard, leaves out email addresses, and can be turned off in Settings.
+* The Notices widget hides itself when there are no notices.
+* New: Remove all in the De-bloat widget's Database section, which runs every clean-up listed there in turn.
+* New: Clear failed emails in the Email Delivery widget. A successful send after a failure now also marks the failures as fixed, so the widget turns green again.
+* Email Delivery now recognises Admin and Site Enhancements (ASE) when its Email Delivery module is on, and shows its SMTP host and From address.
+* Plugins that send email through a callback named for SMTP or mail now count as the email handler, even if the plugin's own name doesn't say so.
+* WP Mail SMTP errors show the actual message again, instead of a list of numbers.
 
 = 1.2.0 =
 * WordPress's own dashboard widgets and Welcome panel can start hidden, and anyone can bring them back in Screen Options.

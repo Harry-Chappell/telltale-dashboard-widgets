@@ -68,7 +68,7 @@
 	}
 
 	function isEmpty( container ) {
-		return ! container.querySelector( '.postbox:not(.hide-if-js):not([style*="display: none"])' );
+		return ! container.querySelector( '.postbox:not(.hide-if-js):not(.advdw-no-notices):not([style*="display: none"])' );
 	}
 
 	/**
@@ -427,38 +427,55 @@
 	 * Database clean-up (in batches until done)
 	 * ------------------------------------------------------------------ */
 
-	$doc.on( 'click', '.advdw-db-clean-run', function () {
-		var $button = $( this );
+	// Runs each clean-up in turn, in batches, then redraws the widget.
+	function cleanDatabase( $button, ops ) {
 		var confirmText = $button.data( 'confirm' );
 		if ( confirmText && ! window.confirm( confirmText ) ) { // eslint-disable-line no-alert
 			return;
 		}
-		var op = $button.data( 'op' );
 		var total = 0;
-		$button.prop( 'disabled', true ).addClass( 'updating-message' ).text( i18n.cleaning );
 		var $message = $( '.advdw-debloat-message' );
+		$( '.advdw-db-clean-run, .advdw-db-clean-all' ).prop( 'disabled', true );
+		$button.addClass( 'updating-message' ).text( i18n.cleaning );
+		var fail = function ( message ) {
+			$( '.advdw-db-clean-run, .advdw-db-clean-all' ).prop( 'disabled', false );
+			$button.removeClass( 'updating-message' );
+			$message.text( message );
+		};
 		var step = function () {
-			post( 'advdw_db_clean', { op: op } )
+			post( 'advdw_db_clean', { op: ops[ 0 ] } )
 				.done( function ( data ) {
 					total += data.done || 0;
-					if ( data.more ) {
-						$message.text( ( i18n.cleaned || '%s' ).replace( '%s', total.toLocaleString() ) );
+					var text = ( i18n.cleaned || '%s' ).replace( '%s', total.toLocaleString() );
+					if ( ! data.more ) {
+						ops.shift();
+					}
+					if ( ops.length ) {
+						$message.text( text );
 						step();
 						return;
 					}
-					var text = ( i18n.cleaned || '%s' ).replace( '%s', total.toLocaleString() );
 					if ( data.html ) {
 						$( '#advdw-debloat-body' ).html( data.html );
 					}
 					$( '.advdw-debloat-message' ).text( text );
 					speak( text );
 				} )
-				.fail( function ( message ) {
-					$button.prop( 'disabled', false ).removeClass( 'updating-message' );
-					$message.text( message );
-				} );
+				.fail( fail );
 		};
 		step();
+	}
+
+	$doc.on( 'click', '.advdw-db-clean-run', function () {
+		cleanDatabase( $( this ), [ $( this ).data( 'op' ) ] );
+	} );
+	$doc.on( 'click', '.advdw-db-clean-all', function () {
+		var ops = $( '.advdw-db-clean-run' ).map( function () {
+			return $( this ).data( 'op' );
+		} ).get();
+		if ( ops.length ) {
+			cleanDatabase( $( this ), ops );
+		}
 	} );
 	/* ------------------------------------------------------------------
 	 * Screen Options: a visual widget picker
@@ -640,6 +657,99 @@
 	if ( document.body.classList.contains( 'index-php' ) ) {
 		buildPicker();
 	}
+
+	/* ------------------------------------------------------------------
+	 * "Copy AI prompt": the server lists everything the widgets flagged,
+	 * written as a prompt, and it goes to the clipboard. A panel says what
+	 * was copied and shows the text, in case copying isn't allowed.
+	 * ------------------------------------------------------------------ */
+
+	function copyText( text ) {
+		if ( navigator.clipboard && window.isSecureContext ) {
+			return navigator.clipboard.writeText( text ).then( function () {
+				return true;
+			}, function () {
+				return false;
+			} );
+		}
+		// Older browsers, and http:// sites, where the Clipboard API is missing.
+		var area = el( 'textarea' );
+		area.value = text;
+		area.setAttribute( 'readonly', '' );
+		area.style.position = 'fixed';
+		area.style.opacity = '0';
+		document.body.appendChild( area );
+		area.select();
+		var ok = false;
+		try {
+			ok = document.execCommand( 'copy' );
+		} catch ( e ) {
+			ok = false;
+		}
+		area.remove();
+		return Promise.resolve( ok );
+	}
+
+	function promptPanel( text, count, copied ) {
+		var old = document.querySelector( '.advdw-ai-panel' );
+		if ( old ) {
+			old.remove();
+		}
+		var panel = el( 'div', 'advdw-ai-panel notice inline ' + ( copied ? 'notice-success' : 'notice-warning' ) );
+		var lead = el( 'p' );
+		lead.appendChild( el( 'strong', '', copied ? ( i18n.promptDone || '%s' ).replace( '%s', count ) : i18n.promptManual ) );
+		lead.appendChild( document.createTextNode( ' ' + i18n.promptPrivacy ) );
+		panel.appendChild( lead );
+
+		var details = el( 'details', 'advdw-ai-text' );
+		details.appendChild( el( 'summary', '', i18n.promptShow ) );
+		var area = el( 'textarea', 'large-text code' );
+		area.readOnly = true;
+		area.rows = 14;
+		area.value = text;
+		area.addEventListener( 'focus', function () {
+			area.select();
+		} );
+		details.appendChild( area );
+		details.open = ! copied;
+		panel.appendChild( details );
+
+		var close = el( 'button', 'notice-dismiss' );
+		close.type = 'button';
+		close.appendChild( el( 'span', 'screen-reader-text', i18n.promptClose ) );
+		close.addEventListener( 'click', function () {
+			panel.remove();
+		} );
+		panel.appendChild( close );
+
+		var anchor = document.querySelector( '.advdw-ai-row' );
+		anchor.insertAdjacentElement( 'afterend', panel );
+		speak( lead.textContent );
+	}
+
+	$doc.on( 'click', '.advdw-ai-prompt', function () {
+		var button = this;
+		button.disabled = true;
+		button.textContent = i18n.promptBuilding;
+		post( 'advdw_ai_prompt' )
+			.done( function ( data ) {
+				copyText( data.text ).then( function ( ok ) {
+					button.textContent = ok ? i18n.promptCopied : i18n.promptButton;
+					promptPanel( data.text, data.count, ok );
+					setTimeout( function () {
+						button.textContent = i18n.promptButton;
+					}, 3000 );
+				} );
+			} )
+			.fail( function ( message ) {
+				button.textContent = i18n.promptButton;
+				window.alert( message ); // eslint-disable-line no-alert
+			} )
+			.always( function () {
+				button.disabled = false;
+			} );
+	} );
+
 	/* ------------------------------------------------------------------
 	 * "i" buttons: an explanation that opens on click (it can hold links,
 	 * so it's a small pop-over rather than a hover tooltip). Escape or a

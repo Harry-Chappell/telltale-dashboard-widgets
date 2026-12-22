@@ -194,13 +194,7 @@ class ADVDW_Report {
 
 	/** @return array */
 	public static function email_summary() {
-		$cutoff   = time() - WEEK_IN_SECONDS;
-		$failures = array_filter(
-			ADVDW_Mail::failures(),
-			function ( $failure ) use ( $cutoff ) {
-				return isset( $failure['time'] ) && $failure['time'] >= $cutoff;
-			}
-		);
+		$failures = ADVDW_Mail::open_failures();
 		$mail = ADVDW_Mail::detect();
 		$auth = ! empty( $mail['from_domain'] ) ? ADVDW_DNS::email_auth( $mail['from_domain'] ) : null;
 		$last = (int) get_option( ADVDW_Mail::SUCCESS_OPTION, 0 );

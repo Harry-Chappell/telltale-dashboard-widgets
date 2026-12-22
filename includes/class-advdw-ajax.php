@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 class ADVDW_Ajax {
 
 	public static function init() {
-		$actions = array( 'changelog', 'update_core', 'update_translations', 'toggle_plugin', 'activate_theme', 'force_check', 'geo', 'domain', 'media_size', 'email_auth', 'test_email', 'log_exposure', 'site_health_start', 'site_health_save', 'cleanup', 'notices', 'security', 'security_core', 'pagespeed', 'live', 'db_clean' );
+		$actions = array( 'changelog', 'update_core', 'update_translations', 'toggle_plugin', 'activate_theme', 'force_check', 'geo', 'domain', 'media_size', 'email_auth', 'test_email', 'log_exposure', 'site_health_start', 'site_health_save', 'cleanup', 'notices', 'security', 'security_core', 'pagespeed', 'live', 'db_clean', 'mail_clear', 'ai_prompt' );
 		foreach ( $actions as $action ) {
 			add_action( 'wp_ajax_advdw_' . $action, array( __CLASS__, $action ) );
 		}
@@ -507,10 +507,27 @@ class ADVDW_Ajax {
 		$result = ADVDW_Mail::send_test( $to );
 		wp_send_json_success(
 			array(
-				'sent' => $result['sent'],
-				'html' => ADVDW_Dashboard::test_result_html( $result ),
+				'sent'    => $result['sent'],
+				'html'    => ADVDW_Dashboard::test_result_html( $result ),
+				'handler' => ADVDW_Dashboard::mail_handler_html(),
 			)
 		);
+	}
+
+	/** Everything the widgets flagged, as a prompt for an AI assistant. */
+	public static function ai_prompt() {
+		self::verify( 'manage_options' );
+		if ( ! ADVDW_Settings::enabled( 'ai_prompt' ) ) {
+			wp_send_json_error( array( 'errorMessage' => __( 'Copy AI prompt is turned off in Settings → Telltale Widgets.', 'telltale-dashboard-widgets' ) ) );
+		}
+		wp_send_json_success( ADVDW_Prompt::build() );
+	}
+
+	/** Forget the recorded failed emails. */
+	public static function mail_clear() {
+		self::verify( 'manage_options' );
+		ADVDW_Mail::clear_failures();
+		wp_send_json_success( array( 'handler' => ADVDW_Dashboard::mail_handler_html() ) );
 	}
 
 	public static function log_exposure() {
